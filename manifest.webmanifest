@@ -4,8 +4,8 @@
   "description": "Free, playful, 100% browser-local PDF tools. No uploads—your papers stay right inside your own barn.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FAF5EB",
-  "theme_color": "#C23B2B",
+  "background_color": "#EFE2C6",
+  "theme_color": "#9E2B1C",
   "icons": [
     {
       "src": "./assets/img/favicon.svg",

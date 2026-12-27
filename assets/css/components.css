@@ -1,28 +1,34 @@
 /* ==========================================================================
-   PorkFolio — Shared Storybook Barn Components
+   PorkFolio — Rustic Woodcut & Vintage Printshop UI Components
    ========================================================================== */
 
-/* ---- Top Barn Navigation Bar ---- */
+/* ---- Top Almanac Masthead Navigation ---- */
 .barn-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
   border-bottom: 3px solid var(--ink);
-  box-shadow: 0 4px 0 rgba(59, 40, 32, 0.08);
+  box-shadow: 0 4px 0 rgba(29, 21, 16, 0.16);
 }
 
 .barn-header::before {
   content: "";
   display: block;
-  height: 6px;
+  height: 7px;
   background: repeating-linear-gradient(
     90deg,
-    var(--barn-red) 0 38px,
-    var(--hay-gold) 38px 50px,
-    var(--pasture) 50px 88px,
-    var(--pig-blush) 88px 100px
+    var(--barn-red) 0 28px,
+    var(--ink) 28px 30px,
+    var(--hay-gold) 30px 46px,
+    var(--ink) 46px 48px,
+    var(--pasture) 48px 76px,
+    var(--ink) 76px 78px,
+    var(--wood) 78px 94px,
+    var(--ink) 94px 96px
   );
+  border-bottom: 2px solid var(--ink);
 }
 
 .barn-nav-inner {
@@ -30,7 +36,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 68px;
+  min-height: 70px;
   padding: 0.5rem 0;
 }
 
@@ -47,58 +53,66 @@
 }
 
 .barn-brand-logo {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
 }
 
 .barn-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .barn-brand-name {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-woodcut);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
 }
 
 .barn-brand-tag {
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--barn-red);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.09em;
 }
 
+/* Ink-Stamped Privacy Seal */
 .privacy-ribbon {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   background: var(--pasture-tint);
   color: var(--pasture-dark);
-  border: 2px solid var(--pasture);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.85rem;
-  font-size: 0.82rem;
+  border: 2px solid var(--pasture-dark);
+  outline: 1px dashed var(--pasture-dark);
+  outline-offset: -5px;
+  border-radius: 2px;
+  padding: 0.36rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
+  transform: rotate(-0.6deg);
+  box-shadow: 2px 2px 0 rgba(29, 21, 16, 0.28);
 }
 
 .privacy-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--pasture);
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--pasture-dark);
   flex-shrink: 0;
 }
 
 .barn-nav-links {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .barn-nav-link {
@@ -107,12 +121,15 @@
   gap: 0.35rem;
   text-decoration: none;
   color: var(--ink);
-  font-weight: 700;
-  font-size: 0.92rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.42rem 0.78rem;
+  border-radius: 2px;
   border: 2px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.12s steps(2, end), border-color 0.12s steps(2, end), transform 0.1s steps(2, end);
 }
 
 .barn-nav-link:hover,
@@ -120,155 +137,179 @@
   background: var(--hay-tint);
   border-color: var(--ink);
   color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .nav-toggle {
   display: none;
   background: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
   border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  padding: 0.45rem 0.65rem;
+  border-radius: 2px;
+  padding: 0.45rem 0.75rem;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--ink);
   cursor: pointer;
   box-shadow: var(--shadow-xs);
 }
 
-/* ---- Tactile Ink-Bordered Buttons ---- */
+/* ---- Tactile Woodblock / Rubber-Stamp Press Buttons ---- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.1;
-  padding: 0.72rem 1.3rem;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  padding: 0.72rem 1.28rem;
   border: var(--border-ink);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 2px rgba(247, 238, 219, 0.25), var(--shadow-sm);
   cursor: pointer;
   text-decoration: none;
   color: var(--ink);
-  background: var(--paper);
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
+  transition: transform 0.08s steps(2, end), box-shadow 0.08s steps(2, end), background-color 0.12s steps(2, end);
   user-select: none;
+  position: relative;
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 0 var(--ink);
+  transform: translate(-1px, -1px);
+  box-shadow: inset 0 0 0 2px rgba(247, 238, 219, 0.35), 5px 5px 0 var(--ink);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+  box-shadow: inset 0 0 0 2px rgba(29, 21, 16, 0.2), 1px 1px 0 var(--ink);
 }
 
 .btn:disabled {
-  opacity: 0.52;
+  opacity: 0.5;
   cursor: not-allowed;
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .btn-primary {
-  background: var(--pasture);
-  color: #FFFDF8;
+  background-color: var(--pasture);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 248, 232, 0.06) 0 1px, transparent 1px 5px);
+  color: var(--paper-bright);
+  text-shadow: 1px 1px 0 rgba(29, 21, 16, 0.45);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--pasture-dark);
-  color: #FFFDF8;
+  background-color: var(--pasture-dark);
+  color: var(--paper-bright);
 }
 
 .btn-barn {
-  background: var(--barn-red);
-  color: #FFFDF8;
+  background-color: var(--barn-red);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 248, 232, 0.07) 0 1px, transparent 1px 5px);
+  color: var(--paper-bright);
+  text-shadow: 1px 1px 0 rgba(29, 21, 16, 0.45);
 }
 .btn-barn:hover:not(:disabled) {
-  background: var(--barn-red-dark);
-  color: #FFFDF8;
+  background-color: var(--barn-red-dark);
+  color: var(--paper-bright);
 }
 
 .btn-hay {
-  background: var(--hay-bright);
+  background-color: var(--hay-bright);
+  background-image: var(--hatch-fine);
   color: var(--ink);
 }
 .btn-hay:hover:not(:disabled) {
-  background: var(--hay-gold);
+  background-color: var(--hay-gold);
   color: var(--ink);
 }
 
 .btn-pig {
-  background: var(--pig-blush);
-  color: var(--ink);
+  background-color: var(--pig-blush);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 248, 232, 0.07) 0 1px, transparent 1px 5px);
+  color: var(--paper-bright);
+  text-shadow: 1px 1px 0 rgba(29, 21, 16, 0.35);
 }
 .btn-pig:hover:not(:disabled) {
-  background: var(--pig-cheek);
-  color: #FFFDF8;
+  background-color: var(--pig-cheek);
+  color: var(--paper-bright);
 }
 
 .btn-paper {
-  background: var(--paper);
+  background-color: var(--paper-bright);
   color: var(--ink);
 }
 .btn-paper:hover:not(:disabled) {
-  background: var(--wood-plank);
+  background-color: var(--wood-plank);
   color: var(--ink);
 }
 
 .btn-sm {
-  font-size: 0.86rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-xs);
+  font-size: 0.84rem;
+  padding: 0.44rem 0.82rem;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(247, 238, 219, 0.25), var(--shadow-xs);
 }
 
 .btn-lg {
-  font-size: 1.15rem;
-  padding: 0.9rem 1.7rem;
+  font-size: 1.08rem;
+  padding: 0.88rem 1.65rem;
 }
 
 .btn-icon {
-  padding: 0.45rem 0.6rem;
+  padding: 0.42rem 0.58rem;
   min-width: 36px;
   min-height: 36px;
 }
 
-/* ---- Badges & Tags ---- */
+/* ---- Rubber-Stamped Ink Badges ---- */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.24rem 0.62rem;
+  border-radius: 2px;
   border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(29, 21, 16, 0.22);
   line-height: 1.2;
 }
 
-.badge-offline { background: var(--pasture-tint); color: var(--pasture-dark); }
-.badge-bonus { background: var(--pig-tint); color: var(--barn-red-dark); }
-.badge-scoped { background: var(--hay-tint); color: var(--ink); }
-.badge-wasm { background: #EDE7FF; color: #3D2878; }
+.badge-offline { background: var(--pasture-tint); color: var(--pasture-dark); border-color: var(--pasture-dark); }
+.badge-bonus { background: var(--pig-tint); color: var(--barn-red-dark); border-color: var(--barn-red-dark); }
+.badge-scoped { background: var(--hay-tint); color: var(--ink); border-color: var(--wood); }
+.badge-wasm { background: #E4DEC9; color: #3D2B1F; border-color: var(--ink); }
 
-/* ---- Breadcrumb Signpost ---- */
+/* ---- Wooden Breadcrumb Signpost ---- */
 .breadcrumb {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.88rem;
-  font-weight: 600;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--ink-soft);
-  margin: 1rem 0 0.75rem;
+  margin: 1rem 0 0.85rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .breadcrumb a {
-  color: var(--ink-soft);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -278,33 +319,48 @@
 }
 
 .breadcrumb-sep {
-  color: var(--wood-light);
+  color: var(--wood);
   user-select: none;
 }
 
-/* ---- Cards & Surfaces ---- */
+/* ---- Broadsheet Cards & Carved Signboards ---- */
 .barn-card {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, var(--ink) 2.2px, transparent 2.4px),
+    radial-gradient(circle, var(--ink) 2.2px, transparent 2.4px),
+    radial-gradient(circle, var(--ink) 2.2px, transparent 2.4px),
+    radial-gradient(circle, var(--ink) 2.2px, transparent 2.4px),
+    var(--hatch-fine);
+  background-position: 10px 10px, calc(100% - 10px) 10px, 10px calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), 0 0;
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   border: var(--border-ink);
-  border-radius: var(--radius-lg);
+  outline: 1px solid rgba(29, 21, 16, 0.38);
+  outline-offset: -7px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  padding: 1.5rem;
+  padding: 1.65rem;
 }
 
 .barn-panel {
-  background: var(--paper);
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
   padding: 1.25rem;
 }
 
 .wood-banner {
-  background: var(--wood-plank);
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1.15rem;
-  box-shadow: var(--shadow-xs);
+  outline: 1px solid rgba(92, 58, 33, 0.45);
+  outline-offset: -5px;
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.2rem;
+  box-shadow: var(--shadow-sm);
 }
 
 /* ---- Honest Scope Callout (for Category B tools) ---- */
@@ -312,12 +368,15 @@
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
-  background: var(--hay-tint);
+  background-color: var(--hay-tint);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-left: 7px solid var(--barn-red);
+  border-radius: 2px;
   padding: 0.9rem 1.15rem;
   margin-bottom: 1.25rem;
   font-size: 0.92rem;
+  box-shadow: var(--shadow-xs);
 }
 
 .scope-notice-icon {
@@ -331,17 +390,20 @@
   margin-bottom: 0.15rem;
 }
 
-/* ---- Tool Page Header / Hero ---- */
+/* ---- Broadsheet Tool Page Header / Hero ---- */
 .tool-hero {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 1.35rem;
-  background: var(--paper);
+  gap: 1.4rem;
+  background-color: var(--paper);
+  background-image: var(--hatch-cross);
   border: var(--border-ink);
-  border-radius: var(--radius-lg);
+  outline: 1.5px solid var(--ink);
+  outline-offset: -7px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  padding: 1.4rem 1.65rem;
+  padding: 1.55rem 1.75rem;
   margin-bottom: 1.5rem;
   position: relative;
   overflow: hidden;
@@ -353,14 +415,24 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 8px;
-  background: var(--barn-red);
+  height: 9px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--barn-red) 0 10px,
+    var(--barn-red-dark) 10px 14px
+  );
+  border-bottom: 2px solid var(--ink);
 }
 
 .tool-hero-mascot {
-  width: 108px;
-  height: 108px;
+  width: 112px;
+  height: 112px;
   flex-shrink: 0;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  padding: 4px;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .tool-hero-meta {
@@ -368,82 +440,99 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 
 .tool-hero h1 {
-  margin-bottom: 0.35rem;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.55rem, 2.9vw, 2.2rem);
 }
 
 .tool-hero-lead {
   color: var(--ink-soft);
-  font-size: 1.02rem;
+  font-size: 1rem;
   margin-bottom: 0;
   max-width: 68ch;
 }
 
-/* ---- Animated Barn-Door Dropzone ---- */
+/* ---- Engraved Timber Barn-Door Dropzone ---- */
 .barn-dropzone {
   position: relative;
-  background: linear-gradient(180deg, #FFFDF8 0%, #FAF1DF 100%);
+  background-color: var(--paper-bright);
+  background-image:
+    var(--hatch-cross),
+    linear-gradient(180deg, #FBF6EA 0%, #EFE2C6 100%);
   border: 3px dashed var(--wood);
-  border-radius: var(--radius-lg);
-  padding: 2rem 1.5rem;
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 3px;
+  padding: 2.1rem 1.5rem;
   text-align: center;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.14s steps(2, end), background-color 0.14s steps(2, end), transform 0.14s steps(2, end);
   cursor: pointer;
   overflow: hidden;
+  margin: 6px;
 }
 
 .barn-dropzone:hover {
   border-color: var(--barn-red);
-  background: linear-gradient(180deg, #FFFDF8 0%, #FCEEE9 100%);
+  background-color: #F6E6D6;
 }
 
 .barn-dropzone.is-dragover {
   border-style: solid;
-  border-color: var(--pasture);
-  background: linear-gradient(180deg, #F0FAEE 0%, #E3F4E2 100%);
-  transform: scale(1.01);
-  box-shadow: 0 0 0 5px rgba(58, 125, 68, 0.18);
+  border-color: var(--pasture-dark);
+  background-color: var(--pasture-tint);
+  transform: scale(1.008);
+  box-shadow: inset 0 0 0 4px rgba(62, 92, 58, 0.25);
 }
 
 .barn-door-stage {
   position: relative;
-  width: 168px;
-  height: 118px;
-  margin: 0 auto 1rem;
-  perspective: 520px;
+  width: 178px;
+  height: 124px;
+  margin: 0.5rem auto 1.15rem;
+  perspective: 540px;
 }
 
 .barn-door-frame {
   position: relative;
   width: 100%;
   height: 100%;
-  background: #5E2118;
-  border: 3px solid var(--ink);
-  border-radius: 14px 14px 6px 6px;
+  background: #2C1B12;
+  border: 3.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
   overflow: visible;
 }
 
 .barn-roof-cap {
   position: absolute;
-  top: -20px;
-  left: -12px;
-  right: -12px;
+  top: -22px;
+  left: -14px;
+  right: -14px;
   height: 24px;
-  background: var(--barn-red);
+  background-color: var(--wood);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(29, 21, 16, 0.35) 0 2px,
+    transparent 2px 14px
+  );
   border: 3px solid var(--ink);
-  border-radius: 12px 12px 4px 4px;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
   z-index: 4;
 }
 
 .barn-door-interior {
   position: absolute;
   inset: 4px;
-  background: radial-gradient(circle at 50% 60%, #FFF3C8, #EBB75B);
-  border-radius: 8px 8px 3px 3px;
+  background-color: var(--hay-tint);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(29, 21, 16, 0.08) 0 1.5px,
+    transparent 1.5px 6px
+  );
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -451,26 +540,36 @@
 }
 
 .barn-door-interior svg {
-  width: 96px;
-  height: 96px;
+  width: 98px;
+  height: 98px;
   transform: translateY(10px);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.28s steps(4, end);
 }
 
 .barn-dropzone:hover .barn-door-interior svg,
 .barn-dropzone.is-dragover .barn-door-interior svg {
-  transform: translateY(0) scale(1.06);
+  transform: translateY(0) scale(1.05);
 }
 
+/* Engraved Timber Barn Doors with Vertical Planks, X-Bracing & Wrought-Iron Strap Hinges */
 .barn-door-leaf {
   position: absolute;
   top: 3px;
   bottom: 3px;
   width: calc(50% - 4px);
-  background: var(--barn-red);
+  background-color: var(--barn-red);
+  background-image:
+    /* Wrought-iron top & bottom strap hinges */
+    linear-gradient(180deg, transparent 14%, var(--ink) 14%, var(--ink) 21%, transparent 21%, transparent 79%, var(--ink) 79%, var(--ink) 86%, transparent 86%),
+    /* Vertical hand-hewn timber planks */
+    repeating-linear-gradient(90deg, rgba(29, 21, 16, 0.42) 0 2px, transparent 2px 19px),
+    /* Woodcut diagonal grain hatching */
+    repeating-linear-gradient(-45deg, rgba(29, 21, 16, 0.14) 0 1px, transparent 1px 5px);
+  background-size: 46% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat, repeat, repeat;
   border: 2.5px solid var(--ink);
-  box-shadow: inset 0 0 0 3px #FFFDF8;
-  transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+  box-shadow: inset 0 0 0 3px var(--paper);
+  transition: transform 0.36s cubic-bezier(0.22, 1.15, 0.36, 1);
   z-index: 3;
 }
 
@@ -478,62 +577,66 @@
 .barn-door-leaf::after {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 5px;
   background: linear-gradient(
     to bottom right,
-    transparent calc(50% - 2px),
-    #FFFDF8 calc(50% - 2px),
-    #FFFDF8 calc(50% + 2px),
-    transparent calc(50% + 2px)
+    transparent calc(50% - 3px),
+    var(--ink) calc(50% - 3px),
+    var(--paper) calc(50% - 1.5px),
+    var(--paper) calc(50% + 1.5px),
+    var(--ink) calc(50% + 3px),
+    transparent calc(50% + 3px)
   );
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .barn-door-leaf::after {
   background: linear-gradient(
     to top right,
-    transparent calc(50% - 2px),
-    #FFFDF8 calc(50% - 2px),
-    #FFFDF8 calc(50% + 2px),
-    transparent calc(50% + 2px)
+    transparent calc(50% - 3px),
+    var(--ink) calc(50% - 3px),
+    var(--paper) calc(50% - 1.5px),
+    var(--paper) calc(50% + 1.5px),
+    var(--ink) calc(50% + 3px),
+    transparent calc(50% + 3px)
   );
 }
 
 .barn-door-left {
   left: 3px;
   transform-origin: left center;
-  border-radius: 6px 0 0 3px;
+  background-position: left center, 0 0, 0 0;
 }
 
 .barn-door-right {
   right: 3px;
   transform-origin: right center;
-  border-radius: 0 6px 3px 0;
+  background-position: right center, 0 0, 0 0;
 }
 
 .barn-dropzone:hover .barn-door-left {
-  transform: rotateY(-58deg);
+  transform: rotateY(-60deg);
 }
 .barn-dropzone:hover .barn-door-right {
-  transform: rotateY(58deg);
+  transform: rotateY(60deg);
 }
 .barn-dropzone.is-dragover .barn-door-left {
-  transform: rotateY(-122deg);
+  transform: rotateY(-126deg);
 }
 .barn-dropzone.is-dragover .barn-door-right {
-  transform: rotateY(122deg);
+  transform: rotateY(126deg);
 }
 
 .dropzone-title {
-  font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 700;
-  margin-bottom: 0.3rem;
+  font-family: var(--font-woodcut);
+  font-size: 1.22rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
 }
 
 .dropzone-sub {
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   margin-bottom: 1.15rem;
 }
 
@@ -545,18 +648,22 @@
 }
 
 .dropzone-fineprint {
-  margin-top: 0.85rem;
+  margin-top: 0.95rem;
   margin-bottom: 0;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--ink-muted);
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-/* ---- Trotting Pig Progress Trough ---- */
+/* ---- Woodcut Flipbook Trotting Pig Progress Trough ---- */
 .pig-progress {
-  background: var(--paper);
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: 3px;
   padding: 1rem 1.25rem;
   box-shadow: var(--shadow-sm);
   margin: 1rem 0;
@@ -567,49 +674,55 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .pig-trough-track {
   position: relative;
-  height: 22px;
-  background: var(--wood-plank);
+  height: 24px;
+  background-color: var(--wood-plank);
+  /* Inked hoof-print dots along the timber track */
+  background-image: radial-gradient(circle, rgba(29, 21, 16, 0.25) 2px, transparent 2.5px);
+  background-size: 20px 12px;
+  background-position: 8px 6px;
   border: 2.5px solid var(--ink);
-  border-radius: var(--radius-pill);
+  border-radius: 2px;
   overflow: visible;
 }
 
 .pig-trough-fill {
   height: 100%;
   width: 0%;
-  background: repeating-linear-gradient(
+  background-color: var(--hay-bright);
+  background-image: repeating-linear-gradient(
     -45deg,
-    var(--hay-bright) 0 12px,
-    var(--hay-gold) 12px 24px
+    var(--hay-bright) 0 8px,
+    var(--hay-gold) 8px 14px,
+    var(--ink) 14px 15.5px
   );
-  border-radius: var(--radius-pill);
-  transition: width 0.25s ease;
+  border-right: 2.5px solid var(--ink);
+  transition: width 0.22s steps(6, end);
 }
 
 .pig-trough-runner {
   position: absolute;
   top: 50%;
   left: 0%;
-  width: 38px;
-  height: 38px;
-  transform: translate(-50%, -56%);
-  transition: left 0.25s ease;
+  width: 42px;
+  height: 40px;
+  transform: translate(-50%, -58%);
+  transition: left 0.22s steps(6, end);
   pointer-events: none;
 }
 
-/* ---- Speech Bubble Helper Tip ---- */
+/* ---- Almanac Speech Bubble Helper Tip ---- */
 .pig-tip {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  margin: 1.25rem 0;
+  gap: 0.95rem;
+  margin: 1.35rem 0 0;
 }
 
 .pig-tip-avatar {
@@ -620,11 +733,12 @@
 
 .pig-tip-bubble {
   position: relative;
-  background: var(--pig-tint);
+  background-color: var(--pig-tint);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 1.05rem;
-  font-size: 0.93rem;
+  border-radius: 3px;
+  padding: 0.78rem 1.08rem;
+  font-size: 0.92rem;
   box-shadow: var(--shadow-xs);
   flex: 1;
 }
@@ -632,17 +746,17 @@
 .pig-tip-bubble::before {
   content: "";
   position: absolute;
-  left: -10px;
+  left: -9px;
   top: 50%;
   transform: translateY(-50%) rotate(45deg);
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   background: var(--pig-tint);
   border-left: var(--border-ink);
   border-bottom: var(--border-ink);
 }
 
-/* ---- Form Controls ---- */
+/* ---- Ink-Ruled Form Controls & Carved Timber Sliders ---- */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -651,8 +765,9 @@
 }
 
 .field-label {
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
   color: var(--ink);
   display: flex;
   align-items: center;
@@ -669,13 +784,14 @@
 .barn-textarea {
   width: 100%;
   font-family: var(--font-body);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--paper-bright);
   border: 2.5px solid var(--ink);
-  border-radius: var(--radius-sm);
-  padding: 0.62rem 0.85rem;
-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  border-radius: 2px;
+  padding: 0.6rem 0.82rem;
+  box-shadow: inset 2px 2px 0 rgba(29, 21, 16, 0.08);
+  transition: box-shadow 0.12s steps(2, end), border-color 0.12s steps(2, end);
 }
 
 .barn-input:focus,
@@ -683,12 +799,41 @@
 .barn-textarea:focus {
   outline: none;
   border-color: var(--barn-red);
-  box-shadow: 0 0 0 4px rgba(230, 168, 50, 0.35);
+  box-shadow: 3px 3px 0 var(--barn-red);
 }
 
+/* Carved Oak Range Slider with Wooden-Peg Thumb */
 .barn-range {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--barn-red);
+  height: 12px;
+  background: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.barn-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  background: var(--barn-red);
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.barn-range::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  background: var(--barn-red);
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
   cursor: pointer;
 }
 
@@ -698,10 +843,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.9rem 1.1rem;
-  background: var(--wood-plank);
+  padding: 0.85rem 1.05rem;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: 3px;
+  box-shadow: var(--shadow-xs);
   margin-bottom: 1.15rem;
 }
 
@@ -709,7 +856,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 /* ---- File & Page Thumbnail Grids ---- */
@@ -724,12 +871,13 @@
   grid-template-columns: 74px 1fr auto;
   align-items: center;
   gap: 1rem;
-  background: var(--paper);
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 0.95rem;
+  border-radius: 3px;
+  padding: 0.78rem 0.95rem;
   box-shadow: var(--shadow-xs);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s steps(2, end), box-shadow 0.12s steps(2, end), border-color 0.12s steps(2, end);
 }
 
 .file-item.is-dragging {
@@ -738,9 +886,10 @@
 }
 
 .file-item.is-drop-target {
-  border-color: var(--pasture);
-  background: var(--pasture-tint);
-  transform: scale(1.01);
+  border-color: var(--pasture-dark);
+  background-color: var(--pasture-tint);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--pasture-dark);
 }
 
 .file-thumb-box {
@@ -748,12 +897,13 @@
   height: 94px;
   background: var(--parchment-deep);
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 2px 2px 0 rgba(29, 21, 16, 0.25);
 }
 
 .file-thumb-box canvas,
@@ -770,8 +920,8 @@
 
 .file-item-name {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -782,9 +932,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 0.9rem;
-  font-size: 0.84rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   color: var(--ink-soft);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .file-item-actions {
@@ -801,28 +952,28 @@
 }
 
 .page-tile {
-  background: var(--paper);
+  background: var(--paper-bright);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: 3px;
   padding: 0.65rem;
   box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  transition: transform 0.12s ease, border-color 0.12s ease;
+  transition: transform 0.1s steps(2, end), border-color 0.1s steps(2, end);
 }
 
 .page-tile.is-selected {
-  border-color: var(--pasture);
+  border-color: var(--pasture-dark);
   background: var(--pasture-tint);
-  box-shadow: 0 4px 0 var(--pasture-dark);
+  box-shadow: 4px 4px 0 var(--pasture-dark);
 }
 
 .page-tile-canvas {
   aspect-ratio: 3 / 4;
   background: #fff;
-  border: 1.5px solid #D9C5AD;
-  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -843,9 +994,10 @@
 }
 
 .studio-canvas-stage {
-  background: var(--parchment-deep);
+  background-color: var(--parchment-deep);
+  background-image: var(--hatch-cross);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: 3px;
   padding: 1.15rem;
   min-height: 460px;
   display: flex;
@@ -855,7 +1007,7 @@
   overflow: auto;
 }
 
-/* ---- Stat Summary Strip ---- */
+/* ---- Almanac Stat Summary Strip ---- */
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -864,34 +1016,49 @@
 }
 
 .stat-box {
-  background: var(--parchment);
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
   border: 2px solid var(--ink);
-  border-radius: var(--radius-sm);
-  padding: 0.75rem 0.95rem;
+  border-radius: 2px;
+  padding: 0.72rem 0.95rem;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
 
 .stat-value {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-family: var(--font-woodcut);
+  font-size: 1.32rem;
+  font-weight: 400;
   color: var(--ink);
 }
 
-/* ---- Homepage Barn Hero & Directory ---- */
+/* ---- Homepage Vintage Broadsheet Hero & Directory ---- */
 .home-hero {
-  background: linear-gradient(180deg, #FFF5DC 0%, #FFFDF8 62%, #E8F4E7 100%);
-  border: var(--border-ink);
-  border-radius: var(--radius-lg);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, var(--ink) 2.5px, transparent 2.7px),
+    radial-gradient(circle, var(--ink) 2.5px, transparent 2.7px),
+    radial-gradient(circle, var(--ink) 2.5px, transparent 2.7px),
+    radial-gradient(circle, var(--ink) 2.5px, transparent 2.7px),
+    var(--hatch-cross),
+    linear-gradient(180deg, #F8F0DC 0%, #EFE2C6 100%);
+  background-position: 12px 12px, calc(100% - 12px) 12px, 12px calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), 0 0, 0 0;
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, auto, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  border: 3px solid var(--ink);
+  outline: 1.5px solid var(--ink);
+  outline-offset: -8px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  padding: 2rem;
+  padding: 2.1rem;
   margin-top: 1.35rem;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -905,11 +1072,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background: var(--parchment);
+  border: 2.5px solid var(--ink);
+  padding: 0.5rem;
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .home-hero-art svg {
   width: 100%;
-  max-width: 410px;
+  max-width: 420px;
 }
 
 .home-hero-kicker {
@@ -918,16 +1089,21 @@
   gap: 0.45rem;
   background: var(--hay-bright);
   border: 2px solid var(--ink);
-  border-radius: var(--radius-pill);
-  padding: 0.3rem 0.85rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.88rem;
-  margin-bottom: 0.85rem;
+  outline: 1px dashed var(--ink);
+  outline-offset: -4px;
+  border-radius: 2px;
+  padding: 0.34rem 0.9rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.95rem;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .home-hero-sub {
-  font-size: 1.1rem;
+  font-size: 1.03rem;
   color: var(--ink-soft);
   margin-bottom: 1.25rem;
   max-width: 54ch;
@@ -937,9 +1113,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  background: var(--paper);
+  background: var(--paper-bright);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: 3px;
   padding: 0.5rem;
   box-shadow: var(--shadow-sm);
 }
@@ -950,8 +1126,8 @@
   border: none;
   background: transparent;
   font-family: var(--font-body);
-  font-size: 1rem;
-  padding: 0.55rem 0.75rem;
+  font-size: 0.98rem;
+  padding: 0.52rem 0.72rem;
   color: var(--ink);
 }
 
@@ -959,64 +1135,81 @@
   outline: none;
 }
 
-/* Category Stall Filter Tabs */
+/* Ledger-Style Category Stall Tabs */
 .stall-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 1.35rem 0 1.25rem;
+  gap: 0.5rem;
+  margin: 1.35rem 0 1.35rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2.5px solid var(--ink);
 }
 
 .stall-tab {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.92rem;
-  padding: 0.5rem 0.95rem;
-  background: var(--wood-plank);
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  padding: 0.48rem 0.88rem;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
   color: var(--ink);
   border: 2.5px solid var(--ink);
-  border-radius: var(--radius-pill);
+  border-radius: 2px;
   box-shadow: var(--shadow-xs);
   cursor: pointer;
-  transition: transform 0.1s ease, background-color 0.15s ease;
+  transition: transform 0.08s steps(2, end), background-color 0.12s steps(2, end);
 }
 
 .stall-tab:hover {
-  transform: translateY(-1px);
-  background: var(--hay-tint);
+  transform: translate(-1px, -1px);
+  background-color: var(--hay-tint);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .stall-tab.is-active {
-  background: var(--barn-red);
-  color: #FFFDF8;
+  background-color: var(--barn-red);
+  background-image: var(--hatch-fine);
+  color: var(--paper-bright);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
-/* Tool Directory Cards */
+/* Weathered Broadsheet Placard Tool Cards */
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 1.15rem;
 }
 
 .tool-card {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.58rem;
   text-decoration: none;
   color: var(--ink);
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, var(--ink) 1.7px, transparent 1.9px),
+    radial-gradient(circle, var(--ink) 1.7px, transparent 1.9px),
+    var(--hatch-fine);
+  background-position: 8px 8px, calc(100% - 8px) 8px, 0 0;
+  background-size: 6px 6px, 6px 6px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  outline: 1px solid rgba(29, 21, 16, 0.28);
+  outline-offset: -5px;
+  border-radius: 3px;
   box-shadow: var(--shadow-sm);
-  padding: 1.1rem 1.15rem;
+  padding: 1.18rem 1.2rem 1.05rem;
   position: relative;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.1s steps(2, end), box-shadow 0.1s steps(2, end), background-color 0.12s steps(2, end);
 }
 
 .tool-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 0 var(--ink);
-  background: #FFFBF0;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+  background-color: var(--paper-bright);
   color: var(--ink);
 }
 
@@ -1027,12 +1220,17 @@
   gap: 0.5rem;
 }
 
+.tool-card-top .badge {
+  transform: rotate(-1.6deg);
+}
+
 .tool-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--pig-tint);
+  width: 48px;
+  height: 48px;
+  border-radius: 2px;
+  background: var(--parchment);
   border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1040,18 +1238,18 @@
 }
 
 .tool-card-icon svg {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
 }
 
 .tool-card h3 {
-  margin: 0.15rem 0 0;
-  font-size: 1.12rem;
+  margin: 0.2rem 0 0;
+  font-size: 1.08rem;
 }
 
 .tool-card p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--ink-soft);
   flex: 1;
 }
@@ -1060,36 +1258,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--barn-red);
-  padding-top: 0.45rem;
-  border-top: 1.5px dashed #E2D2BC;
+  padding-top: 0.5rem;
+  border-top: 2px double #A98E6C;
 }
 
-/* ---- AEO Direct-Answer Summary Box ---- */
+/* ---- AEO Direct-Answer Broadsheet Box ---- */
 .aeo-box {
-  background: linear-gradient(135deg, #FFFDF8 0%, #EEF7EE 100%);
+  background-color: var(--paper);
+  background-image: var(--hatch-cross);
   border: var(--border-ink);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 1.5rem;
+  outline: 1.5px solid var(--pasture-dark);
+  outline-offset: -7px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  padding: 1.6rem;
   margin: 2rem 0 1.5rem;
 }
 
 .aeo-kicker {
   display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   color: var(--pasture-dark);
   background: var(--pasture-tint);
-  border: 2px solid var(--pasture);
-  border-radius: var(--radius-pill);
-  padding: 0.2rem 0.7rem;
-  margin-bottom: 0.65rem;
+  border: 2px solid var(--pasture-dark);
+  border-radius: 2px;
+  padding: 0.22rem 0.68rem;
+  margin-bottom: 0.7rem;
 }
 
 .aeo-specs {
@@ -1098,32 +1302,34 @@
   gap: 0.75rem;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 2px dashed #C7D9C8;
+  border-top: 2px double var(--ink);
 }
 
 .aeo-spec-item {
-  background: var(--paper);
+  background: var(--paper-bright);
   border: 2px solid var(--ink);
-  border-radius: var(--radius-sm);
-  padding: 0.6rem 0.85rem;
+  border-radius: 2px;
+  padding: 0.62rem 0.85rem;
   font-size: 0.88rem;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .aeo-spec-item dt {
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
 
 .aeo-spec-item dd {
   margin: 0.15rem 0 0;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink);
 }
 
-/* ---- How-To Steps ---- */
+/* ---- How-To Almanac Steps ---- */
 .howto-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1134,28 +1340,30 @@
 }
 
 .howto-step {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
-  padding: 1.15rem;
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+  padding: 1.2rem;
 }
 
 .howto-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
   background: var(--hay-bright);
   border: 2.5px solid var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  margin-bottom: 0.6rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-woodcut);
+  font-weight: 400;
+  margin-bottom: 0.7rem;
 }
 
-/* ---- FAQ Accordion ---- */
+/* ---- FAQ Almanac Accordion ---- */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -1163,9 +1371,10 @@
 }
 
 .faq-item {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  border-radius: 3px;
   box-shadow: var(--shadow-xs);
   overflow: hidden;
 }
@@ -1175,8 +1384,8 @@
   cursor: pointer;
   padding: 1rem 1.2rem;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.05rem;
+  font-weight: 800;
+  font-size: 1.02rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1194,23 +1403,25 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
+  border-radius: 2px;
   background: var(--hay-tint);
   border: 2px solid var(--ink);
-  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
   flex-shrink: 0;
 }
 
 .faq-item[open] summary::after {
   content: "−";
-  background: var(--pig-blush);
+  background: var(--barn-red);
+  color: var(--paper-bright);
 }
 
 .faq-answer {
-  padding: 0 1.2rem 1.1rem;
+  padding: 0.85rem 1.2rem 1.1rem;
   color: var(--ink-soft);
-  border-top: 1.5px dashed #E2D2BC;
-  padding-top: 0.85rem;
+  border-top: 2px double #A98E6C;
 }
 
 .faq-answer p:last-child {
@@ -1219,11 +1430,14 @@
 
 /* ---- Barn Signpost Cross-Links ---- */
 .signpost-section {
-  background: var(--wood-plank);
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
   border: var(--border-ink);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 1.4rem 1.5rem;
+  outline: 1.5px solid var(--wood);
+  outline-offset: -6px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem 1.6rem;
   margin-top: 2rem;
 }
 
@@ -1231,32 +1445,34 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 0.85rem;
-  margin-top: 0.9rem;
+  margin-top: 0.95rem;
 }
 
 .signpost-card {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  background: var(--paper);
+  background: var(--paper-bright);
   border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  padding: 0.85rem 1rem;
+  border-radius: 2px;
+  padding: 0.88rem 1rem;
   text-decoration: none;
   color: var(--ink);
   box-shadow: var(--shadow-xs);
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition: transform 0.1s steps(2, end), background-color 0.1s steps(2, end);
 }
 
 .signpost-card:hover {
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
   background: var(--hay-tint);
   color: var(--ink);
 }
 
 .signpost-card strong {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.98rem;
+  font-weight: 800;
 }
 
 .signpost-card span {
@@ -1264,7 +1480,7 @@
   color: var(--ink-soft);
 }
 
-/* ---- Toast Notifications ---- */
+/* ---- Letterpress Toast Notifications ---- */
 .barn-toast-stack {
   position: fixed;
   bottom: 1.25rem;
@@ -1280,26 +1496,34 @@
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  background: var(--paper);
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
   border: var(--border-ink);
-  border-radius: var(--radius-md);
+  outline: 1px dashed rgba(29, 21, 16, 0.35);
+  outline-offset: -4px;
+  border-radius: 2px;
   box-shadow: var(--shadow-sm);
-  padding: 0.8rem 1rem;
-  font-size: 0.92rem;
-  font-weight: 600;
+  padding: 0.82rem 1.02rem;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
-.barn-toast.is-success { background: var(--pasture-tint); border-color: var(--pasture-dark); }
-.barn-toast.is-error { background: var(--barn-red-soft); border-color: var(--barn-red-dark); }
-.barn-toast.is-info { background: var(--hay-tint); }
+.barn-toast.is-success { background-color: var(--pasture-tint); border-color: var(--pasture-dark); }
+.barn-toast.is-error { background-color: var(--barn-red-soft); border-color: var(--barn-red-dark); }
+.barn-toast.is-info { background-color: var(--hay-tint); }
 
-/* ---- Footer ---- */
+/* ---- Vintage Woodblock Footer ---- */
 .barn-footer {
   margin-top: 3rem;
-  background: var(--ink);
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(247, 238, 219, 0.03) 0 1px,
+    transparent 1px 6px
+  );
   color: var(--parchment);
   border-top: 6px solid var(--barn-red);
-  padding: 2.25rem 0 2rem;
+  padding: 2.35rem 0 2rem;
 }
 
 .barn-footer a {
@@ -1314,9 +1538,11 @@
 }
 
 .barn-footer h3 {
+  font-family: var(--font-woodcut);
+  font-weight: 400;
   color: var(--hay-bright);
-  font-size: 1.05rem;
-  margin-bottom: 0.65rem;
+  font-size: 1.06rem;
+  margin-bottom: 0.7rem;
 }
 
 .barn-footer ul {
@@ -1325,20 +1551,21 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  font-size: 0.92rem;
+  gap: 0.42rem;
+  font-size: 0.9rem;
 }
 
 .barn-footer-bottom {
   margin-top: 1.75rem;
   padding-top: 1.15rem;
-  border-top: 1px solid rgba(250, 245, 235, 0.18);
+  border-top: 2px double rgba(247, 238, 219, 0.25);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.85rem;
-  color: #D8C9B8;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #D7C4A3;
 }
 
 /* ---- Responsive Breakpoints ---- */

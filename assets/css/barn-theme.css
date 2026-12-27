@@ -1,59 +1,90 @@
 /* ==========================================================================
-   PorkFolio — Warm Storybook Barn Design Tokens & Base Typography
+   PorkFolio — Rustic Woodcut & Vintage Farmhouse Almanac Design Tokens
    ========================================================================== */
 
 :root {
-  /* Core Barn & Piglet Palette */
-  --barn-red: #C23B2B;
-  --barn-red-dark: #97281C;
-  --barn-red-soft: #FCE8E5;
-  --terracotta: #DF5A43;
+  /* Woodblock Print & Aged Rag Parchment Palette */
+  --barn-red: #9E2B1C;
+  --barn-red-dark: #741D12;
+  --barn-red-soft: #EED5C7;
+  --terracotta: #B8422A;
 
-  --pig-blush: #F6B4C4;
-  --pig-snout: #FBD3DD;
-  --pig-cheek: #E5839C;
-  --pig-tint: #FFF0F4;
+  --pig-blush: #C86D5B;
+  --pig-snout: #E1A493;
+  --pig-cheek: #A94D3E;
+  --pig-tint: #EFE0D2;
 
-  --pasture: #3A7D44;
-  --pasture-dark: #295C31;
-  --pasture-light: #64A46B;
-  --pasture-tint: #E7F4E8;
+  --pasture: #3E5C3A;
+  --pasture-dark: #2B4228;
+  --pasture-light: #5C7B54;
+  --pasture-tint: #DDE4D0;
 
-  --hay-gold: #E6A832;
-  --hay-bright: #F4C44E;
-  --hay-tint: #FFF5D8;
+  --hay-gold: #C48829;
+  --hay-bright: #D69E3B;
+  --hay-tint: #EEDCB4;
 
-  --wood: #8B5E3C;
-  --wood-light: #C6986B;
-  --wood-plank: #F2E4CE;
+  --wood: #5C3A21;
+  --wood-light: #8A5E3B;
+  --wood-plank: #E5D2B0;
 
-  --parchment: #FAF5EB;
-  --parchment-deep: #F2E9D8;
-  --paper: #FFFDF8;
+  --parchment: #EFE2C6;
+  --parchment-deep: #E2CFA9;
+  --paper: #F7EEDB;
+  --paper-bright: #FBF6EA;
 
-  --ink: #3B2820;
-  --ink-soft: #6B4E40;
-  --ink-muted: #8E7162;
+  --ink: #1D1510;
+  --ink-soft: #4B382A;
+  --ink-muted: #6E5643;
 
-  /* Borders, Radii & Tactile Shadows */
+  /* Carved Woodblock Borders, Crisp Corners & Hard Letterpress Shadows */
   --border-w: 2.5px;
   --border-ink: var(--border-w) solid var(--ink);
-  --border-soft: 2px solid #DFD0BA;
+  --border-soft: 1.5px solid #B79E7B;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+  --radius-pill: 3px;
 
-  --shadow-xs: 0 2px 0 var(--ink);
-  --shadow-sm: 0 4px 0 var(--ink);
-  --shadow-md: 0 6px 0 var(--ink);
-  --shadow-soft: 0 10px 28px rgba(59, 40, 32, 0.08);
+  --shadow-xs: 2px 2px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-soft: 5px 5px 0 rgba(29, 21, 16, 0.22);
 
-  /* Typography */
-  --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', 'Quicksand', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Authentic Rustic Woodcut & Almanac Typography */
+  --font-woodcut: 'Rye', 'Rockwell', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bitter', 'Rockwell', Georgia, Cambria, 'Times New Roman', serif;
+  --font-body: 'Bitter', Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+
+  /* Woodgrain & Cross-Hatch Pure CSS Patterns */
+  --hatch-fine: repeating-linear-gradient(
+    -45deg,
+    rgba(29, 21, 16, 0.045) 0 1px,
+    transparent 1px 5px
+  );
+  --hatch-cross: repeating-linear-gradient(
+      45deg,
+      rgba(29, 21, 16, 0.04) 0 1px,
+      transparent 1px 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(29, 21, 16, 0.04) 0 1px,
+      transparent 1px 7px
+    );
+  --woodgrain-bg: repeating-linear-gradient(
+      90deg,
+      rgba(92, 58, 33, 0.06) 0 2px,
+      transparent 2px 18px,
+      rgba(29, 21, 16, 0.04) 18px 19px,
+      transparent 19px 36px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(92, 58, 33, 0.04) 0 1px,
+      transparent 1px 6px
+    );
 
   /* Layout */
   --container-max: 1180px;
@@ -81,14 +112,20 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink);
   background-color: var(--parchment);
+  /* Antique laid rag paper texture + subtle printshop speckle */
   background-image:
-    radial-gradient(rgba(139, 94, 60, 0.09) 1.25px, transparent 1.25px),
-    radial-gradient(rgba(194, 59, 43, 0.04) 1px, transparent 1px);
-  background-size: 26px 26px;
-  background-position: 0 0, 13px 13px;
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 58, 33, 0.032) 0 1px,
+      transparent 1px 22px
+    ),
+    radial-gradient(rgba(29, 21, 16, 0.065) 0.9px, transparent 0.9px),
+    radial-gradient(rgba(158, 43, 28, 0.035) 0.8px, transparent 0.8px);
+  background-size: 100% 22px, 31px 31px, 47px 47px;
+  background-position: 0 0, 0 0, 17px 13px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -105,17 +142,27 @@ svg {
   display: block;
 }
 
-h1, h2, h3, h4 {
+h1, h2 {
+  font-family: var(--font-woodcut);
+  color: var(--ink);
+  line-height: 1.2;
+  margin-top: 0;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+h3, h4 {
   font-family: var(--font-display);
   color: var(--ink);
-  line-height: 1.18;
+  line-height: 1.24;
   margin-top: 0;
+  font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: clamp(1.95rem, 4vw, 3rem); font-weight: 700; }
-h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 700; }
-h3 { font-size: clamp(1.12rem, 1.8vw, 1.35rem); font-weight: 600; }
+h1 { font-size: clamp(1.75rem, 3.6vw, 2.65rem); }
+h2 { font-size: clamp(1.32rem, 2.3vw, 1.8rem); }
+h3 { font-size: clamp(1.08rem, 1.6vw, 1.28rem); }
 
 p {
   margin-top: 0;
@@ -124,7 +171,7 @@ p {
 
 a {
   color: var(--barn-red);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
@@ -136,10 +183,18 @@ code, pre, .mono {
   font-family: var(--font-mono);
 }
 
+code {
+  background: var(--hay-tint);
+  border: 1px solid #B79E7B;
+  border-radius: 2px;
+  padding: 0.08em 0.32em;
+  font-size: 0.9em;
+}
+
 :focus-visible {
-  outline: 3px solid var(--hay-gold);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline: 3px solid var(--barn-red);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* Accessibility skip link */
@@ -149,10 +204,12 @@ code, pre, .mono {
   top: 0;
   background: var(--hay-bright);
   color: var(--ink);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 800;
   padding: 0.75rem 1.25rem;
   border: var(--border-ink);
   border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-xs);
   z-index: 9999;
 }
 

@@ -1,89 +1,114 @@
 /* ==========================================================================
-   PorkFolio — Playful Pig & Barn Micro-Animations (Motion-Safe)
+   PorkFolio — Stepped Woodcut & Letterpress Printshop Animations
    ========================================================================== */
 
-@keyframes pig-bob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+/* Stepped stop-motion / flipbook relief-print cadence */
+@keyframes woodcut-pig-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-1deg); }
 }
 
-@keyframes pig-ear-wiggle {
-  0%, 86%, 100% { transform: rotate(0deg); }
-  90% { transform: rotate(-10deg); }
-  95% { transform: rotate(8deg); }
+@keyframes woodcut-ear-twitch {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  89% { transform: rotate(-11deg); }
+  94% { transform: rotate(7deg); }
 }
 
-@keyframes pig-tail-wag {
+@keyframes woodcut-tail-flick {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(12deg); }
-  75% { transform: rotate(-10deg); }
+  33% { transform: rotate(12deg); }
+  66% { transform: rotate(-10deg); }
 }
 
-@keyframes pig-snout-sniff {
-  0%, 82%, 100% { transform: scale(1); }
-  88% { transform: scale(1.07, 0.94); }
-  94% { transform: scale(0.97, 1.04); }
+@keyframes woodcut-snout-sniff {
+  0%, 80%, 100% { transform: translateY(0px); }
+  86% { transform: translateY(-1.5px); }
+  93% { transform: translateY(1px); }
 }
 
-@keyframes pig-trot {
-  0%, 100% { transform: translate(-50%, -56%) rotate(-5deg); }
-  50% { transform: translate(-50%, -68%) rotate(5deg); }
+@keyframes woodcut-trot {
+  0%, 100% { transform: translate(-50%, -56%) rotate(-6deg); }
+  50% { transform: translate(-50%, -68%) rotate(6deg); }
 }
 
-@keyframes cloud-drift {
+@keyframes woodcut-cloud-step {
   0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(8px); }
+  50% { transform: translateX(7px); }
 }
 
-@keyframes toast-pop {
-  from {
+@keyframes woodcut-windmill-tick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Heavy letterpress rubber-stamp impact */
+@keyframes letterpress-stamp-in {
+  0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.96);
+    transform: translateY(-10px) scale(1.08) rotate(-2.5deg);
   }
-  to {
+  70% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(1px) scale(0.98) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
   }
 }
 
 .anim-pig-bob {
-  animation: pig-bob 3.4s ease-in-out infinite;
+  animation: woodcut-pig-bob 1.8s steps(2, end) infinite;
 }
 
 .pig-ear-left {
   transform-box: fill-box;
   transform-origin: bottom right;
-  animation: pig-ear-wiggle 4.2s ease-in-out infinite;
+  animation: woodcut-ear-twitch 3.8s steps(3, end) infinite;
 }
 
 .pig-ear-right {
   transform-box: fill-box;
   transform-origin: bottom left;
-  animation: pig-ear-wiggle 4.2s ease-in-out 0.18s infinite;
+  animation: woodcut-ear-twitch 3.8s steps(3, end) 0.2s infinite;
 }
 
 .pig-snout {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pig-snout-sniff 5s ease-in-out infinite;
+  animation: woodcut-snout-sniff 4.4s steps(2, end) infinite;
 }
 
 .pig-tail {
   transform-box: fill-box;
   transform-origin: left center;
-  animation: pig-tail-wag 1.4s ease-in-out infinite;
+  animation: woodcut-tail-flick 1.2s steps(3, end) infinite;
 }
 
 .barn-cloud {
-  animation: cloud-drift 8s ease-in-out infinite;
+  animation: woodcut-cloud-step 7.2s steps(6, end) infinite;
+}
+
+.woodcut-windmill-blades {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: woodcut-windmill-tick 9s steps(12, end) infinite;
 }
 
 .pig-trough-runner.is-trotting {
-  animation: pig-trot 0.42s ease-in-out infinite;
+  animation: woodcut-trot 0.38s steps(2, end) infinite;
 }
 
 .barn-toast {
-  animation: toast-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: letterpress-stamp-in 0.24s steps(4, end);
+}
+
+.wood-banner:not(.hidden) {
+  animation: letterpress-stamp-in 0.26s steps(4, end);
+}
+
+.home-hero-kicker {
+  animation: letterpress-stamp-in 0.32s steps(4, end);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,15 +121,21 @@
   .pig-snout,
   .pig-tail,
   .barn-cloud,
+  .woodcut-windmill-blades,
   .pig-trough-runner.is-trotting,
-  .barn-toast {
+  .barn-toast,
+  .wood-banner,
+  .home-hero-kicker {
     animation: none !important;
   }
   .barn-door-leaf,
   .barn-door-interior svg,
   .btn,
   .tool-card,
-  .signpost-card {
+  .signpost-card,
+  .stall-tab,
+  .pig-trough-fill,
+  .pig-trough-runner {
     transition: none !important;
   }
 }
