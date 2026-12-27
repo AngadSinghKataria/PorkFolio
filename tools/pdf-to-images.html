@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convert PDF to JPG / PNG Free Offline — Up to 300 DPI + ZIP | PorkFolio</title>
+  <meta name="description" content="Convert PDF pages to crisp PNG or JPG images up to 300 DPI completely offline. Pick specific pages, preview thumbnails, and download solo or as a ZIP.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/pdf-to-images.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Convert PDF to JPG / PNG Free Offline — No Server Uploads | PorkFolio">
+  <meta property="og:description" content="Render all or selected PDF pages to sharp PNG or JPG pictures right inside your browser, with 1-click ZIP bundling.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/pdf-to-images.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert PDF to JPG / PNG Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Export PDF pages as high-DPI PNG or JPG images with zero uploads.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .p2i-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    .page-tile-selectable {
+      cursor: pointer;
+      position: relative;
+    }
+    .page-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .page-tile-head input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--pasture);
+      cursor: pointer;
+    }
+    .exported-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .exported-card {
+      background: var(--paper);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 0.7rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .exported-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      background: #fff;
+      border: 1.5px solid #D9C5AD;
+      border-radius: 6px;
+    }
+    .exported-meta {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Convert PDF to JPG / PNG",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/pdf-to-images.html",
+        "description": "Free offline PDF to image converter supporting PNG and JPG export at 72, 150, 200, or 300 DPI with selectable pages, live thumbnails, per-page downloads, and 1-click ZIP archiving.",
+        "featureList": [
+          "Export all or selected PDF pages to crisp PNG or JPG",
+          "Selectable sharpness: 72, 150, 200, or 300 DPI",
+          "Adjustable JPEG quality slider",
+          "Interactive thumbnail page picker and page range input",
+          "Per-page download buttons plus 1-click Download All as ZIP via JSZip"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to convert PDF pages to PNG or JPG images offline",
+        "description": "Turn PDF pages into high-resolution PNG or JPG pictures right in your browser without uploading.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open your PDF in the barn",
+            "text": "Drop a PDF file into the dropzone or click Try with a Sample PDF to load live page thumbnails."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick pages, format, and DPI",
+            "text": "Click thumbnails (or type a page range) to choose pages, then select PNG or JPG, DPI (72 to 300), and optional JPEG quality."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export solo images or a ZIP bundle",
+            "text": "Click Convert Pages to Images to render every selected page, then save individual images or click Download All as ZIP."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I choose PNG or JPG when converting PDF pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick PNG for crisp diagrams, screenshots, slides, and sharp text with zero compression artifacts. Pick JPG for smaller file sizes on photo-heavy pages or fast sharing on messaging apps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which DPI setting is best?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "72 DPI is great for tiny web previews, 150 DPI is ideal for crisp screen viewing and slides, 200 DPI works nicely for sharp retina displays, and 300 DPI gives print-ready clarity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert only specific pages instead of the whole PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click any page thumbnail to check or uncheck it, or type a page range like 1-2, 4 in the selection box."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my PDFs get uploaded to create the ZIP archive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Rendering runs locally via PDF.js and ZIP bundling happens right inside your browser with vendored JSZip."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Convert & Compress",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=convert#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Convert PDF to JPG / PNG",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/pdf-to-images.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Convert PDF to JPG / PNG tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">Up to 300 DPI + ZIP</span>
+          </div>
+          <h1 id="tool-title">Convert PDF to JPG / PNG</h1>
+          <p class="tool-hero-lead">
+            Snap crisp PNG or JPG snapshots of every page — or only the pages you pick — at 72 to 300 DPI, ready to download one by one or bundled in a neat ZIP.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="PDF to images workspace">
+        <div id="p2i-dropzone"></div>
+
+        <div id="p2i-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <strong id="loaded-title" style="font-family:var(--font-display);">document.pdf</strong>
+              <span class="badge badge-offline" id="selection-badge">0 of 0 selected</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="select-all-btn">☑️ Select All</button>
+              <button type="button" class="btn btn-sm btn-paper" id="deselect-all-btn">⬜ Clear Selection</button>
+              <button type="button" class="btn btn-sm btn-paper" id="swap-pdf-btn">📂 Swap PDF</button>
+            </div>
+          </div>
+
+          <div class="barn-panel mb-2">
+            <div class="p2i-controls-grid">
+              <div class="field-group mb-0">
+                <label class="field-label" for="img-format">Image Format</label>
+                <select id="img-format" class="barn-select">
+                  <option value="png" selected>PNG (Lossless &amp; crisp text)</option>
+                  <option value="jpeg">JPG (Smaller photo files)</option>
+                </select>
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="img-dpi">Resolution (DPI)</label>
+                <select id="img-dpi" class="barn-select">
+                  <option value="72">72 DPI (Screen / Web)</option>
+                  <option value="150" selected>150 DPI (Balanced Sharp)</option>
+                  <option value="200">200 DPI (High Detail)</option>
+                  <option value="300">300 DPI (Print Quality)</option>
+                </select>
+              </div>
+              <div class="field-group mb-0" id="jpg-quality-group" style="opacity:0.48;">
+                <label class="field-label" for="jpg-quality">
+                  JPG Quality: <span class="mono" id="jpg-quality-val">88%</span>
+                </label>
+                <input id="jpg-quality" class="barn-range" type="range" min="50" max="100" step="1" value="88" disabled>
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="page-range-input">Page Range (optional)</label>
+                <div style="display:flex; gap:0.4rem;">
+                  <input id="page-range-input" class="barn-input mono" type="text" placeholder="e.g. 1-3, 5">
+                  <button type="button" class="btn btn-sm btn-paper" id="apply-range-btn">Apply</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-2" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+              <span class="field-hint">Tip: Click any page thumbnail below to toggle it on or off before rendering.</span>
+              <button type="button" class="btn btn-primary btn-lg" id="convert-now-btn">
+                🖼️ Convert Selected Pages
+              </button>
+            </div>
+          </div>
+
+          <div id="p2i-progress"></div>
+
+          <div id="p2i-results" class="wood-banner mt-2 mb-3 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.18rem;" id="result-headline">🎉 Rendered images ready!</strong>
+                <p class="mb-0 text-soft" id="result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="download-zip-btn">📦 Download All as ZIP</button>
+              </div>
+            </div>
+            <div class="exported-grid" id="exported-grid" aria-label="Converted page images"></div>
+          </div>
+
+          <h2 style="font-size:1.2rem;" class="mb-1">Page Selector Thumbnails</h2>
+          <div class="page-grid" id="thumb-grid" aria-label="PDF pages to convert"></div>
+        </div>
+
+        <div id="p2i-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF to Image Converter</span>
+        <h2 id="aeo-heading">How to export PDF pages as high-resolution PNG or JPG images locally</h2>
+        <p>
+          Drop your document into <strong>PorkFolio Convert PDF to JPG / PNG</strong>, select all pages or click individual thumbnails, pick <strong>PNG</strong> or <strong>JPG</strong> at <strong>72–300 DPI</strong>, and click <strong>Convert Selected Pages</strong>. Each page renders via <code>PDF.js</code> right inside your browser so you can save individual pictures or download every page together in a single ZIP file with zero server uploads.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Uploads to Server</dt><dd>Never (100% Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Formats</dt><dd>PNG (Lossless) &amp; JPG</dd></div>
+          <div class="aeo-spec-item"><dt>Resolution</dt><dd>72 · 150 · 200 · 300 DPI</dd></div>
+          <div class="aeo-spec-item"><dt>Batch Export</dt><dd>Individual + 1-Click ZIP</dd></div>
+        </dl>
+      </section>
+
+      <!-- 3-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Turn PDFs into Pictures</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Load Your PDF</h3>
+            <p class="text-soft mb-0">Drop any PDF into the barn doors or click <strong>Try with a Sample PDF</strong> to generate live thumbnails right away.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Select Pages &amp; DPI</h3>
+            <p class="text-soft mb-0">Check the exact pages you want, choose PNG or JPG, and set DPI from 72 (fast) up to 300 (print sharp).</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Save Solo or ZIP</h3>
+            <p class="text-soft mb-0">Click <strong>Convert Selected Pages</strong>, then download individual images or grab the whole batch in one ZIP archive.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ PDF to Images — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Will 300 DPI make sharp images for printing or presentations?</summary>
+            <div class="faq-answer">
+              <p>Yes! At 300 DPI, an A4 PDF page renders at roughly <code>2480 × 3508</code> pixels — crisp enough for full-bleed printing, slide decks, and posters.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I combine images back into a PDF later?</summary>
+            <div class="faq-answer">
+              <p>You bet! Trot right over to our <a href="./images-to-pdf.html">Convert Images to PDF</a> stall to pack JPG, PNG, and WebP photos back into a neat PDF.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why is my browser taking a moment on a 50-page PDF at 300 DPI?</summary>
+            <div class="faq-answer">
+              <p>Each 300 DPI page allocates a large canvas in device RAM. For huge documents, use <strong>150 DPI</strong> or convert pages in smaller ranges like <code>1-20</code> at a time.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/pdf-to-images.js"></script>
+</body>
+</html>
