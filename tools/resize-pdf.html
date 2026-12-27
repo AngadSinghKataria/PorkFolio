@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resize PDF Pages Free Offline — A4, Letter &amp; Custom | PorkFolio</title>
+  <meta name="description" content="Resize PDF pages to A4, US Letter, Legal, A3, A5, Square, or custom mm, inch, and pt sizes 100% locally. Choose scale-to-fit or center mode with live preview.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/resize-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Resize PDF Pages Free Offline — A4, Letter &amp; Custom | PorkFolio">
+  <meta property="og:description" content="Scale or center PDF pages onto A4, Letter, Legal, A3, A5, Square, or custom paper sizes locally inside your browser.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/resize-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resize PDF Pages Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Convert PDF page sizes to A4, Letter, Legal, or custom dimensions with zero uploads.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .rz-preview-wrap {
+      display: inline-block;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+    .rz-preview-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .rz-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .rz-preset-btn {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.48rem 0.35rem;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--wood-plank);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .rz-preset-btn:hover {
+      background: var(--hay-tint);
+    }
+    .rz-preset-btn.is-active {
+      background: var(--barn-red);
+      color: #FFFDF8;
+    }
+    .rz-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .rz-dims-compare {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+    }
+    .rz-dim-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+    .rz-dim-pill.is-target {
+      background: var(--pasture-tint);
+      border-color: var(--pasture);
+      color: var(--pasture-dark);
+    }
+    .rz-pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Resize PDF Page Dimensions",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/resize-pdf.html",
+        "description": "Resize PDF pages to A4, US Letter, Legal, A3, A5, Square, or custom mm/in/pt dimensions offline with portrait/landscape and scale-to-fit vs center modes.",
+        "featureList": [
+          "Standard paper presets: A4, US Letter, Legal, A3, A5, Square",
+          "Custom width and height in millimeters, inches, or points",
+          "Portrait, Landscape, or Auto-Match orientation modes",
+          "Scale to Fit, Scale to Fill, or Center Original placement",
+          "Vector-preserving pdf-lib page embedding with zero server uploads"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to resize PDF pages to A4 or US Letter offline",
+        "description": "Change PDF page dimensions locally in your browser using PorkFolio.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load your PDF",
+            "text": "Drop your PDF through the barn doors or click Try with a Sample PDF."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick target size, orientation, and fit mode",
+            "text": "Select a preset like A4 or US Letter (or type custom mm/in/pt dimensions), choose Portrait or Landscape, and pick Scale to Fit or Center Original."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Resize and download",
+            "text": "Check the live sheet preview and click Resize PDF & Download to save your resized document."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does resizing a PDF blur my vector text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PorkFolio embeds each original PDF page as a crisp vector Form XObject onto the new target sheet using pdf-lib, preserving sharp fonts and lines at any zoom level."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Scale to Fit and Center Original?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scale to Fit proportionally enlarges or shrinks your page so it fills the new paper size cleanly without distortion. Center Original keeps your content at 100% original size and centers it on the new sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert US Letter pages to A4 for international printing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click the A4 preset, leave Fit Mode on Scale to Fit, and click Resize PDF & Download for instant A4-ready pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my PDFs uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Everything happens 100% inside your browser tab."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Stamp & Layout",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=stamp#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Resize Page Dimensions",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/resize-pdf.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Resize PDF tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">Vector-Sharp Scaling</span>
+          </div>
+          <h1 id="tool-title">Resize Page Dimensions</h1>
+          <p class="tool-hero-lead">
+            Refit every page cleanly onto A4, US Letter, Legal, A3, A5, Square, or custom millimeter/inch/point paper sizes — with scale-to-fit or centered layouts.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Resize PDF workspace">
+        <div id="rz-dropzone"></div>
+
+        <div id="rz-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <span class="badge badge-offline" id="rz-file-badge">No file loaded</span>
+              <button type="button" class="btn btn-sm btn-paper" id="rz-change-file">📂 Switch PDF</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-primary" id="rz-apply-btn">📐 Resize PDF &amp; Download</button>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <!-- Live Sheet Preview -->
+            <div class="studio-canvas-stage">
+              <div class="rz-preview-wrap">
+                <canvas id="rz-preview-canvas" aria-label="Live resized page preview"></canvas>
+              </div>
+              <div class="rz-dims-compare">
+                <span class="rz-dim-pill" id="rz-before-pill">Original: 210 × 297 mm</span>
+                <span aria-hidden="true" style="font-weight:800;">→</span>
+                <span class="rz-dim-pill is-target" id="rz-after-pill">Target: 215.9 × 279.4 mm</span>
+              </div>
+              <div class="rz-pager">
+                <button type="button" class="btn btn-sm btn-paper" id="rz-prev-page">◀ Prev</button>
+                <span class="mono" id="rz-page-indicator" style="font-weight:700; font-size:0.9rem;">Page 1 / 1</span>
+                <button type="button" class="btn btn-sm btn-paper" id="rz-next-page">Next ▶</button>
+              </div>
+            </div>
+
+            <!-- Controls Sidebar -->
+            <aside class="barn-panel" aria-label="Resize settings">
+              <span class="field-label mb-1">Standard Paper Presets</span>
+              <div class="rz-preset-grid" role="group" aria-label="Standard paper sizes">
+                <button type="button" class="rz-preset-btn" data-preset="a4">A4</button>
+                <button type="button" class="rz-preset-btn is-active" data-preset="letter">US Letter</button>
+                <button type="button" class="rz-preset-btn" data-preset="legal">US Legal</button>
+                <button type="button" class="rz-preset-btn" data-preset="a3">A3</button>
+                <button type="button" class="rz-preset-btn" data-preset="a5">A5</button>
+                <button type="button" class="rz-preset-btn" data-preset="square">Square</button>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="rz-unit">Dimension Unit</label>
+                <select id="rz-unit" class="barn-select">
+                  <option value="mm" selected>Millimeters (mm)</option>
+                  <option value="in">Inches (in)</option>
+                  <option value="pt">Points (pt)</option>
+                </select>
+              </div>
+
+              <div class="rz-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="rz-width">Width</label>
+                  <input id="rz-width" class="barn-input mono" type="number" step="0.1" min="10" value="215.9">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="rz-height">Height</label>
+                  <input id="rz-height" class="barn-input mono" type="number" step="0.1" min="10" value="279.4">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="rz-orientation">Orientation</label>
+                <select id="rz-orientation" class="barn-select">
+                  <option value="portrait" selected>Portrait (Tall)</option>
+                  <option value="landscape">Landscape (Wide)</option>
+                  <option value="auto">Auto (Match Each Page)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="rz-fit-mode">Content Placement Mode</label>
+                <select id="rz-fit-mode" class="barn-select">
+                  <option value="fit" selected>Scale to Fit (Keep Proportions)</option>
+                  <option value="center">Center Original (No Scaling)</option>
+                  <option value="fill">Scale to Fill (Cover Page)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="rz-padding">Extra Breathing Margin: <span id="rz-padding-val" class="mono">0</span>pt</label>
+                <input id="rz-padding" class="barn-range" type="range" min="0" max="72" value="0">
+              </div>
+
+              <div class="field-group mb-0">
+                <label class="field-label" for="rz-filename">Output Filename</label>
+                <input id="rz-filename" class="barn-input mono" type="text" value="porkfolio-resized.pdf">
+              </div>
+            </aside>
+          </div>
+
+          <div id="rz-progress"></div>
+
+          <div id="rz-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="rz-result-headline">🎉 Resized PDF ready!</strong>
+                <p class="mb-0 text-soft" id="rz-result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="rz-download-again">⬇️ Download Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="rz-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF Page Resizer</span>
+        <h2 id="aeo-heading">How to resize a PDF to A4, US Letter, or custom dimensions offline</h2>
+        <p>
+          To change PDF page dimensions without cloud uploads, drop your file into <strong>PorkFolio Resize Page Dimensions</strong>, click a paper preset (A4, US Letter, Legal, A3, A5, Square) or type custom mm/in/pt values, pick Portrait or Landscape and <strong>Scale to Fit</strong> or <strong>Center Original</strong>, and click <strong>Resize PDF &amp; Download</strong>.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Paper Presets</dt><dd>A4, Letter, Legal, A3, A5, Square</dd></div>
+          <div class="aeo-spec-item"><dt>Custom Units</dt><dd>mm, inches, or PDF points</dd></div>
+          <div class="aeo-spec-item"><dt>Quality</dt><dd>Vector Page Embedding (Sharp)</dd></div>
+          <div class="aeo-spec-item"><dt>Privacy</dt><dd>100% Browser-Local</dd></div>
+        </dl>
+      </section>
+
+      <!-- Friendly Step-by-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Resize PDF Pages</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Open Your PDF</h3>
+            <p class="text-soft mb-0">Drop your file into the barn doors or click <strong>Try with a Sample PDF</strong>.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Choose Paper Size &amp; Mode</h3>
+            <p class="text-soft mb-0">Tap A4, Letter, Legal, A3, A5, Square, or enter custom dimensions, and check the live sheet preview.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Resize &amp; Save</h3>
+            <p class="text-soft mb-0">Click <strong>Resize PDF &amp; Download</strong> to embed every page crisply onto your new paper size.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Resize PDF Pages — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What happens when my PDF mixes portrait and landscape pages?</summary>
+            <div class="faq-answer">
+              <p>Pick <strong>Auto (Match Each Page)</strong> under Orientation so portrait pages stay portrait and wide landscape slides stay landscape at your chosen paper size.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>When should I use Center Original instead of Scale to Fit?</summary>
+            <div class="faq-answer">
+              <p>Use <strong>Center Original</strong> when printing scale drawings, sewing patterns, or architectural plans where physical measurements must stay at exact 1:1 scale on a larger sheet.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I crop extra margins before resizing?</summary>
+            <div class="faq-answer">
+              <p>Yes! Trim whitespace first in <a href="./crop-pdf.html">Crop Page Margins</a>, then bring the trimmed file here to scale it up neatly onto A4 or US Letter.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Is any part of my PDF uploaded to a server?</summary>
+            <div class="faq-answer">
+              <p>Never. All page embedding and resizing happens inside your browser using vendored <code>pdf-lib</code>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/resize-pdf.js"></script>
+</body>
+</html>
