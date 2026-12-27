@@ -31,6 +31,8 @@ import {
   PIPELINE_STEPS,
   STUDIO_RECIPES,
   isPipelineSupported,
+  stepSupportsSeparateOutput,
+  deriveSeparatePdfFilename,
   validatePipeline,
   autoOrderPipelineSteps,
   executePipelineStep,
@@ -384,14 +386,14 @@ async function refreshPdfJsForDoc(doc) {
   return pdfJsDoc;
 }
 
-async function openPdfAsTab(name, rawBytes, { activate = true } = {}) {
+async function openPdfAsTab(name, rawBytes, { activate = true, initialLabel = 'Original immutable PDF' } = {}) {
   const safeName = String(name || 'studio-document.pdf');
   const cleanBytes = rawBytes instanceof Uint8Array ? rawBytes.slice() : new Uint8Array(rawBytes).slice();
   const meta = await inspectPdfDocument(cleanBytes);
   const ckpt0 = {
     id: uid('ck'),
     version: 0,
-    label: 'Original immutable PDF',
+    label: initialLabel,
     bytes: cleanBytes.slice(),
     pageCount: meta.pageCount || 1,
     deltaBytes: 0,
@@ -2585,6 +2587,10 @@ function renderPipelinePreflight() {
     ? 'Preflight Safety Check: Warnings'
     : 'Preflight Passed — Safe Sequence Ready';
 
+  const sepNoteHtml = res.separateOutputSteps?.length
+    ? `<div class="ps-preflight-sep-note"><strong>Separate PDF Tab:</strong> ${escapeHtml(res.separateOutputSteps.join(', '))} will open as a new tab (source PDF stays untouched).</div>`
+    : '';
+
   pipePreflightEl.innerHTML = `
     <div class="ps-preflight-head">
       <strong>${title}</strong>
@@ -2595,6 +2601,7 @@ function renderPipelinePreflight() {
         ? `<ul class="ps-preflight-issues">${res.issues.map((i) => `<li>${escapeHtml(i.message)}</li>`).join('')}</ul>`
         : '<div style="font-size:0.72rem;">Cloned-buffer execution &amp; per-step checkpoints armed.</div>'
     }
+    ${sepNoteHtml}
   `;
 
   $('ps-auto-order-btn')?.addEventListener('click', () => {
@@ -2640,6 +2647,20 @@ function renderPipelineQueue() {
         })
         .join('');
 
+      const canSeparate = stepSupportsSeparateOutput(step.slug);
+      const isSeparate = canSeparate && Boolean(step.config?.createSeparatePdf);
+      const separateHtml = canSeparate
+        ? `
+          <label class="ps-pipe-separate-opt${isSeparate ? ' is-separate' : ''}">
+            <input type="checkbox" data-step-separate="${step.id}"${isSeparate ? ' checked' : ''}>
+            <span class="ps-pipe-separate-copy">
+              <strong>Create &amp; open as separate PDF tab</strong>
+              <span>${isSeparate ? 'Source PDF stays untouched · opens new tab' : 'Unchecked: updates current PDF in place'}</span>
+            </span>
+          </label>
+        `
+        : '';
+
       return `
         <div class="ps-pipe-step${step.enabled ? '' : ' is-disabled'}" data-pipe-id="${step.id}">
           <div class="ps-pipe-step-head">
@@ -2655,10 +2676,22 @@ function renderPipelineQueue() {
             </div>
           </div>
           ${fieldsHtml ? `<div class="ps-pipe-fields">${fieldsHtml}</div>` : ''}
+          ${separateHtml}
         </div>
       `;
     })
     .join('');
+
+  pipeQueueEl.querySelectorAll('[data-step-separate]').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const s = pipelineSteps.find((x) => x.id === chk.getAttribute('data-step-separate'));
+      if (s) {
+        if (!s.config) s.config = {};
+        s.config.createSeparatePdf = chk.checked;
+        renderPipelineQueue();
+      }
+    });
+  });
 
   pipeQueueEl.querySelectorAll('[data-step-toggle]').forEach((chk) => {
     chk.addEventListener('change', () => {
@@ -2736,10 +2769,25 @@ runPipeBtn.addEventListener('click', async () => {
     return;
   }
 
-  // Auto-bake any unsaved canvas annotations before pipeline runs so nothing is lost
-  if (doc.annotations.length || doc.dirty) {
-    const baked = await exportStudioDocument(doc);
-    await commitBytesAsCheckpoint(doc, baked, 'Pre-pipeline canvas snapshot', { clearAnnotations: true });
+  let targetDoc = doc;
+  const firstSpawnsSeparate =
+    activeSteps.length > 0 &&
+    stepSupportsSeparateOutput(activeSteps[0].slug) &&
+    Boolean(activeSteps[0].config?.createSeparatePdf);
+
+  // If running in-place on the active tab, auto-bake live canvas edits first.
+  // If the first step spawns a separate PDF tab, export into an isolated buffer so the source tab stays 100% untouched!
+  let curBytes;
+  if (targetDoc.annotations.length || targetDoc.dirty) {
+    const baked = await exportStudioDocument(targetDoc);
+    if (firstSpawnsSeparate) {
+      curBytes = baked.slice();
+    } else {
+      await commitBytesAsCheckpoint(targetDoc, baked, 'Pre-pipeline canvas snapshot', { clearAnnotations: true });
+      curBytes = targetDoc.bytes.slice();
+    }
+  } else {
+    curBytes = targetDoc.bytes.slice();
   }
 
   isRunningPipeline = true;
@@ -2756,8 +2804,8 @@ runPipeBtn.addEventListener('click', async () => {
     pipeLogEl.scrollTop = pipeLogEl.scrollHeight;
   };
 
-  let curBytes = doc.bytes.slice();
   const vaultFiles = docs.map((d) => ({ name: d.name, bytes: d.bytes.slice() }));
+  const spawnedTabNames = [];
 
   try {
     for (let i = 0; i < activeSteps.length; i++) {
@@ -2774,27 +2822,53 @@ runPipeBtn.addEventListener('click', async () => {
       const t0 = performance.now();
 
       try {
-        const res = await executePipelineStep(step, curBytes.slice(), { vaultFiles, baseFilename: doc.name });
+        const res = await executePipelineStep(step, curBytes.slice(), { vaultFiles, baseFilename: targetDoc.name });
         const dt = Math.round(performance.now() - t0);
         const delta = res.bytes.byteLength - curBytes.byteLength;
         const sign = delta >= 0 ? '+' : '';
         curBytes = res.bytes.slice();
-        const ckpt = await commitBytesAsCheckpoint(doc, curBytes, `Pipeline: ${meta.label}`);
+
+        const spawnSeparate = stepSupportsSeparateOutput(step.slug) && Boolean(step.config?.createSeparatePdf);
+        if (spawnSeparate) {
+          const derivedName = deriveSeparatePdfFilename(
+            targetDoc.name,
+            step.slug,
+            docs.map((d) => d.name)
+          );
+          const sourceName = targetDoc.name;
+          const newDoc = await openPdfAsTab(derivedName, curBytes.slice(), {
+            activate: true,
+            initialLabel: `Created from ${sourceName} via ${meta.label}`,
+          });
+          targetDoc = newDoc;
+          spawnedTabNames.push(newDoc.name);
+          log(`[NEW TAB "${newDoc.name}"] ${meta.label} (${dt} ms, ${sign}${formatBytes(delta)}) — ${res.note}`);
+        } else {
+          const ckpt = await commitBytesAsCheckpoint(targetDoc, curBytes, `Pipeline: ${meta.label}`);
+          log(`[OK v${ckpt.version}] ${meta.label} (${dt} ms, ${sign}${formatBytes(delta)}) — ${res.note}`);
+        }
+
         if (res.extraArtifacts?.length) {
           extraArtifacts.push(...res.extraArtifacts);
           renderExtraArtifacts();
         }
-        log(`[OK v${ckpt.version}] ${meta.label} (${dt} ms, ${sign}${formatBytes(delta)}) — ${res.note}`);
       } catch (err) {
         log(`[ERROR] ${meta.label} failed: ${err?.message || err}`);
-        log('[SAFE] Prior checkpoints untouched — roll back anytime in Checkpoint Ledger.');
-        showToast(`Step "${meta.label}" failed safely. Prior checkpoints intact.`, 'error');
+        log('[SAFE] Prior tabs & checkpoints untouched — roll back anytime in Checkpoint Ledger.');
+        showToast(`Step "${meta.label}" failed safely. Prior tabs & checkpoints intact.`, 'error');
         break;
       }
     }
-    pipeProgress.done('Pipeline complete — new checkpoints saved!');
-    pipeStatusEl.textContent = `Completed ${activeSteps.length} step(s)`;
-    showToast('Safe Multi-Tool Pipeline complete! Checkpoints updated.', 'success');
+    pipeProgress.done('Pipeline complete — results saved!');
+    pipeStatusEl.textContent = spawnedTabNames.length
+      ? `Completed ${activeSteps.length} step(s) · Opened ${spawnedTabNames.length} separate tab(s)`
+      : `Completed ${activeSteps.length} step(s)`;
+    showToast(
+      spawnedTabNames.length
+        ? `Pipeline complete — opened separate tab: ${spawnedTabNames[spawnedTabNames.length - 1]}!`
+        : 'Safe Multi-Tool Pipeline complete! Checkpoints updated.',
+      'success'
+    );
   } finally {
     isRunningPipeline = false;
     cancelPipeBtn.classList.add('hidden');

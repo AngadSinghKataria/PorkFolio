@@ -1367,6 +1367,68 @@ body.studio-page {
   border-top: 1px dashed #B79E7B;
 }
 
+.ps-pipe-separate-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.38rem;
+  margin-top: 0.35rem;
+  padding: 0.36rem 0.46rem;
+  background: var(--parchment);
+  border: 1.5px solid #B79E7B;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.ps-pipe-separate-opt:hover {
+  border-color: var(--ink);
+}
+
+.ps-pipe-separate-opt.is-separate {
+  background: var(--pasture-tint);
+  border-color: var(--pasture-dark);
+}
+
+.ps-pipe-separate-opt input[type="checkbox"] {
+  margin-top: 0.14rem;
+  accent-color: var(--pasture-dark);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ps-pipe-separate-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  min-width: 0;
+}
+
+.ps-pipe-separate-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.ps-pipe-separate-copy span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  line-height: 1.25;
+}
+
+.ps-preflight-sep-note {
+  margin-top: 0.32rem;
+  padding: 0.28rem 0.42rem;
+  background: rgba(62, 92, 58, 0.14);
+  border: 1px solid var(--pasture-dark);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--pasture-dark);
+}
+
 .ps-pipe-actions {
   display: flex;
   flex-wrap: wrap;

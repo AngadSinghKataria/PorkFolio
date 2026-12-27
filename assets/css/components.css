@@ -2288,7 +2288,7 @@
 .barn-toast-slot {
   width: 100%;
   background: var(--timber-dark);
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .barn-toast-slot:empty {

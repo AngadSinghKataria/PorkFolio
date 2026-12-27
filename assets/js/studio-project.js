@@ -285,11 +285,25 @@ export async function parseStudioProjectArchive(fileOrBytes) {
     });
   }
 
+  const normalizedPipelineSteps = Array.isArray(manifest.pipelineSteps)
+    ? manifest.pipelineSteps.map((s) => ({
+        id: String(s.id || `step-${Math.random().toString(36).slice(2, 7)}`),
+        slug: String(s.slug || ''),
+        enabled: s.enabled !== false,
+        config: {
+          ...(s.config && typeof s.config === 'object' ? s.config : {}),
+          ...(s.config && Object.prototype.hasOwnProperty.call(s.config, 'createSeparatePdf')
+            ? { createSeparatePdf: Boolean(s.config.createSeparatePdf) }
+            : {}),
+        },
+      }))
+    : [];
+
   return {
     name: String(manifest.name || 'porkfolio-workspace'),
     savedAt: manifest.savedAt || null,
     ui: manifest.ui || {},
-    pipelineSteps: Array.isArray(manifest.pipelineSteps) ? manifest.pipelineSteps : [],
+    pipelineSteps: normalizedPipelineSteps,
     docs: restoredDocs,
   };
 }

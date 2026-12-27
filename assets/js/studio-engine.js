@@ -25,44 +25,56 @@ export const PIPELINE_STEPS = {
   'repair-pdf': {
     rank: 10,
     category: 'prep',
+    supportsSeparateOutput: true,
+    outputSuffix: 'repaired',
     label: 'Repair Corrupted PDF (WASM)',
-    defaults: {},
+    defaults: { createSeparatePdf: false },
     fields: [],
   },
   'unlock-pdf': {
     rank: 15,
     category: 'prep',
+    supportsSeparateOutput: true,
+    outputSuffix: 'unlocked',
     label: 'Unlock Password PDF (WASM)',
-    defaults: { password: '' },
+    defaults: { password: '', createSeparatePdf: false },
     fields: [{ key: 'password', label: 'Current Password', type: 'password', placeholder: 'Known PDF password' }],
   },
   'merge-pdf': {
     rank: 20,
     category: 'structure',
     requiresMulti: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'merged',
     label: 'Merge All Vault PDFs',
-    defaults: {},
+    defaults: { createSeparatePdf: false },
     fields: [],
   },
   'extract-pages': {
     rank: 24,
     category: 'structure',
+    supportsSeparateOutput: true,
+    outputSuffix: 'extracted',
     label: 'Extract Page Range',
-    defaults: { range: '1-2' },
+    defaults: { range: '1-2', createSeparatePdf: false },
     fields: [{ key: 'range', label: 'Pages to keep', type: 'text', placeholder: 'e.g. 1-2, 4' }],
   },
   'split-pdf': {
     rank: 25,
     category: 'structure',
+    supportsSeparateOutput: true,
+    outputSuffix: 'split',
     label: 'Split First Range + ZIP All',
-    defaults: { range: '1-2' },
+    defaults: { range: '1-2', createSeparatePdf: false },
     fields: [{ key: 'range', label: 'Primary range', type: 'text', placeholder: 'e.g. 1-2' }],
   },
   'rotate-pdf': {
     rank: 28,
     category: 'structure',
+    supportsSeparateOutput: true,
+    outputSuffix: 'rotated',
     label: 'Rotate Pages',
-    defaults: { angle: '90', range: '' },
+    defaults: { angle: '90', range: '', createSeparatePdf: false },
     fields: [
       {
         key: 'angle',
@@ -82,8 +94,10 @@ export const PIPELINE_STEPS = {
     category: 'text-edit',
     needsTextLayer: true,
     destructiveRaster: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'redacted',
     label: 'PII Auto-Redact (Aadhaar/PAN/SSN/Email)',
-    defaults: { dpi: '180' },
+    defaults: { dpi: '180', createSeparatePdf: false },
     fields: [
       {
         key: 'dpi',
@@ -111,15 +125,19 @@ export const PIPELINE_STEPS = {
   'crop-pdf': {
     rank: 40,
     category: 'geometry',
+    supportsSeparateOutput: true,
+    outputSuffix: 'cropped',
     label: 'Crop Page Margins',
-    defaults: { marginPt: '24' },
+    defaults: { marginPt: '24', createSeparatePdf: false },
     fields: [{ key: 'marginPt', label: 'Trim all margins (pt)', type: 'number', min: 0, max: 180 }],
   },
   'resize-pdf': {
     rank: 42,
     category: 'geometry',
+    supportsSeparateOutput: true,
+    outputSuffix: 'resized',
     label: 'Resize Paper Dimensions',
-    defaults: { paper: 'A4' },
+    defaults: { paper: 'A4', createSeparatePdf: false },
     fields: [
       {
         key: 'paper',
@@ -206,8 +224,10 @@ export const PIPELINE_STEPS = {
     rank: 50,
     category: 'finalize',
     destructiveRaster: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'flattened',
     label: 'Flatten Forms & Layers',
-    defaults: { mode: 'acroform' },
+    defaults: { mode: 'acroform', createSeparatePdf: false },
     fields: [
       {
         key: 'mode',
@@ -224,8 +244,10 @@ export const PIPELINE_STEPS = {
     rank: 52,
     category: 'finalize',
     destructiveRaster: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'grayscale',
     label: 'Convert to Grayscale',
-    defaults: { dpi: '150' },
+    defaults: { dpi: '150', createSeparatePdf: false },
     fields: [
       {
         key: 'dpi',
@@ -243,8 +265,10 @@ export const PIPELINE_STEPS = {
     rank: 53,
     category: 'finalize',
     destructiveRaster: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'cleaned',
     label: 'Clean Scan Shadows & Contrast',
-    defaults: { strength: 'medium' },
+    defaults: { strength: 'medium', createSeparatePdf: false },
     fields: [
       {
         key: 'strength',
@@ -262,8 +286,10 @@ export const PIPELINE_STEPS = {
     rank: 55,
     category: 'compress',
     destructiveRaster: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'compressed',
     label: 'Compress File Size',
-    defaults: { mode: 'lossless', quality: '0.72' },
+    defaults: { mode: 'lossless', quality: '0.72', createSeparatePdf: false },
     fields: [
       {
         key: 'mode',
@@ -280,8 +306,10 @@ export const PIPELINE_STEPS = {
     rank: 56,
     category: 'compress',
     destructiveRaster: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'capped',
     label: 'Target-Cap Compressor (WhatsApp/Portal)',
-    defaults: { targetKb: '500' },
+    defaults: { targetKb: '500', createSeparatePdf: false },
     fields: [
       {
         key: 'targetKb',
@@ -333,8 +361,10 @@ export const PIPELINE_STEPS = {
     rank: 70,
     category: 'lock',
     isTerminalLock: true,
+    supportsSeparateOutput: true,
+    outputSuffix: 'protected',
     label: 'AES-256 Password Protect (WASM)',
-    defaults: { userPassword: 'barn2026', restrictPrint: 'yes' },
+    defaults: { userPassword: 'barn2026', restrictPrint: 'yes', createSeparatePdf: false },
     fields: [
       { key: 'userPassword', label: 'Open Password', type: 'password', placeholder: 'Required password' },
       {
@@ -352,6 +382,23 @@ export const PIPELINE_STEPS = {
 
 export function isPipelineSupported(slug) {
   return Object.prototype.hasOwnProperty.call(PIPELINE_STEPS, slug);
+}
+
+export function stepSupportsSeparateOutput(slug) {
+  return Boolean(PIPELINE_STEPS[slug]?.supportsSeparateOutput);
+}
+
+export function deriveSeparatePdfFilename(baseFilename, slug, existingNames = []) {
+  const stem = String(baseFilename || 'studio-document.pdf').replace(/\.pdf$/i, '');
+  const suffix = PIPELINE_STEPS[slug]?.outputSuffix || slug.replace(/-pdf$/i, '');
+  const taken = new Set(existingNames.map((n) => String(n || '').toLowerCase()));
+  let candidate = `${stem}-${suffix}.pdf`;
+  let counter = 2;
+  while (taken.has(candidate.toLowerCase())) {
+    candidate = `${stem}-${suffix}-${counter}.pdf`;
+    counter += 1;
+  }
+  return candidate;
 }
 
 /**
@@ -532,7 +579,16 @@ export function validatePipeline(steps, { vaultFileCount = 0 } = {}) {
 
   const hasBlocker = issues.some((i) => i.severity === 'error');
   const canAutoOrder = issues.some((i) => i.autoFixable) || isOutOfRank;
-  return { ok: !hasBlocker, issues, canAutoOrder };
+  const separateOutputSteps = active
+    .filter((s) => stepSupportsSeparateOutput(s.slug) && Boolean(s.config?.createSeparatePdf))
+    .map((s) => PIPELINE_STEPS[s.slug]?.label || s.slug);
+
+  return {
+    ok: !hasBlocker,
+    issues,
+    canAutoOrder,
+    separateOutputSteps,
+  };
 }
 
 /**
