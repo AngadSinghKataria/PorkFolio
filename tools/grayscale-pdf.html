@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convert Color PDF to Grayscale Free Offline — Ink-Saver Black &amp; White | PorkFolio</title>
+  <meta name="description" content="Convert color PDFs into true grayscale locally in your browser. Preview color vs black-and-white side by side, boost print contrast, and save ink offline.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/grayscale-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Convert Color PDF to Grayscale Free Offline | PorkFolio">
+  <meta property="og:description" content="Turn color PDFs into sharp ink-saving monochrome documents with live side-by-side preview and contrast tuning.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/grayscale-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert Color PDF to Grayscale Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Ink-saving grayscale PDF converter with live before/after preview and zero uploads.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .compare-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .compare-pane {
+      background: var(--parchment-deep);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    .compare-pane-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .compare-pane canvas {
+      max-width: 100%;
+      max-height: 410px;
+      width: auto;
+      height: auto;
+      background: #fff;
+      border: 1.5px solid #C8B49B;
+      border-radius: 6px;
+      box-shadow: var(--shadow-xs);
+    }
+    .gs-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1rem;
+    }
+    .gs-action-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: end;
+    }
+    @media (max-width: 760px) {
+      .compare-stage,
+      .gs-action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Convert Color PDF to Grayscale",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/grayscale-pdf.html",
+        "description": "Free offline PDF grayscale converter using high-DPI Rec.709 canvas luminance conversion with live contrast and brightness controls and side-by-side preview.",
+        "featureList": [
+          "True Rec.709 pixel luminance grayscale conversion",
+          "Side-by-side original color vs grayscale live page preview",
+          "Tunable contrast and brightness sliders plus print-ready presets",
+          "Selectable export resolution (110 to 300 DPI) for sharp ink-saving prints",
+          "100% browser-local with zero uploads"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to convert a color PDF to grayscale offline",
+        "description": "Turn color PDF documents into ink-saving black-and-white PDFs inside your browser.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load your color PDF",
+            "text": "Drop a color PDF into the barn doors or click Try with a Colorful Sample PDF to see the side-by-side preview immediately."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Tune contrast, brightness, and DPI",
+            "text": "Pick a preset like Crisp Text Print or slide Contrast and Brightness while inspecting the live Color vs Grayscale comparison."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Build and download your grayscale PDF",
+            "text": "Click Convert to Grayscale PDF to process every page locally and download your print-ready monochrome PDF."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does converting to grayscale really save printer ink?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Removing cyan, magenta, and yellow color channels prevents inkjet and laser printers from blending expensive color cartridges for shaded charts, banners, and backgrounds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the contrast and brightness boost help?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Boosting contrast darkens pale colored text (like light blue or yellow highlights) into legible dark gray and brightens muddy paper backgrounds toward clean white for crisp black-and-white printing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will converting to grayscale also reduce my PDF file size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often yes — monochrome JPEG streams compress more efficiently than full-color pages, especially on colorful brochures and photo slides."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my PDFs uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Pixel luminance conversion and PDF rebuilding run completely inside your own browser."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Convert & Compress",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=convert#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Convert Color PDF to Grayscale",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/grayscale-pdf.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Convert Color PDF to Grayscale tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">Ink-Saver Contrast Boost</span>
+          </div>
+          <h1 id="tool-title">Convert Color PDF to Grayscale</h1>
+          <p class="tool-hero-lead">
+            Turn bright color PDFs into sharp black-and-white documents built for ink-saving printing. Compare original vs grayscale live side by side and dial in contrast before downloading.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Grayscale PDF converter workspace">
+        <div id="gs-dropzone"></div>
+
+        <div id="gs-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <strong id="loaded-title" style="font-family:var(--font-display);">document.pdf</strong>
+              <span class="badge badge-offline" id="page-indicator">Page 1 of 1</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="prev-page-btn">← Prev Page</button>
+              <button type="button" class="btn btn-sm btn-paper" id="next-page-btn">Next Page →</button>
+              <button type="button" class="btn btn-sm btn-paper" id="swap-pdf-btn">📂 Swap PDF</button>
+            </div>
+          </div>
+
+          <!-- Side-by-side live comparison -->
+          <div class="compare-stage">
+            <div class="compare-pane">
+              <div class="compare-pane-head">
+                <span>🎨 Original Color</span>
+                <span class="badge badge-scoped">Before</span>
+              </div>
+              <canvas id="preview-color-canvas" aria-label="Original color PDF page preview"></canvas>
+            </div>
+            <div class="compare-pane">
+              <div class="compare-pane-head">
+                <span>🖨️ Grayscale Preview</span>
+                <span class="badge badge-offline">After (Live)</span>
+              </div>
+              <canvas id="preview-gray-canvas" aria-label="Grayscale converted PDF page preview"></canvas>
+            </div>
+          </div>
+
+          <div class="barn-panel">
+            <div class="toolbar-group mb-2">
+              <span style="font-weight:700; font-size:0.88rem;">Quick Presets:</span>
+              <button type="button" class="btn btn-sm btn-paper" data-preset="natural">Balanced Grayscale</button>
+              <button type="button" class="btn btn-sm btn-hay" data-preset="crisp">🖨️ Crisp Print (Ink Saver)</button>
+              <button type="button" class="btn btn-sm btn-paper" data-preset="photocopy">High-Contrast Copy</button>
+            </div>
+
+            <div class="gs-controls-grid">
+              <div class="field-group mb-0">
+                <label class="field-label" for="contrast-slider">
+                  Contrast Boost: <span class="mono" id="contrast-val">+12%</span>
+                </label>
+                <input id="contrast-slider" class="barn-range" type="range" min="-30" max="60" step="2" value="12">
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="brightness-slider">
+                  Brightness: <span class="mono" id="brightness-val">+4%</span>
+                </label>
+                <input id="brightness-slider" class="barn-range" type="range" min="-30" max="30" step="2" value="4">
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="dpi-select">Export Resolution</label>
+                <select id="dpi-select" class="barn-select">
+                  <option value="110">110 DPI (Smallest file)</option>
+                  <option value="150" selected>150 DPI (Balanced sharp)</option>
+                  <option value="200">200 DPI (Crisp office print)</option>
+                  <option value="300">300 DPI (High-res print)</option>
+                </select>
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="quality-slider">
+                  JPEG Quality: <span class="mono" id="quality-val">84%</span>
+                </label>
+                <input id="quality-slider" class="barn-range" type="range" min="55" max="95" step="1" value="84">
+              </div>
+            </div>
+
+            <div class="gs-action-row">
+              <div class="field-group mb-0">
+                <label class="field-label" for="output-filename">Grayscale PDF filename</label>
+                <input id="output-filename" class="barn-input mono" type="text" value="porkfolio-grayscale.pdf">
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="convert-now-btn">
+                🖨️ Convert to Grayscale PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="gs-progress"></div>
+
+          <div id="gs-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="result-headline">🎉 Grayscale PDF ready for printing!</strong>
+                <p class="mb-0 text-soft" id="result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="download-again-btn">⬇️ Download Grayscale PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gs-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline Grayscale PDF Converter</span>
+        <h2 id="aeo-heading">How to convert a color PDF to black and white without uploading it</h2>
+        <p>
+          Drop your PDF into <strong>PorkFolio Convert Color PDF to Grayscale</strong>, compare the live <strong>Original Color</strong> vs <strong>Grayscale Preview</strong> side by side, tweak contrast and brightness for ink-saving printing, and click <strong>Convert to Grayscale PDF</strong>. Every page is converted locally using Rec.709 luminance pixels and rebuilt into a clean PDF via <code>pdf-lib</code>.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Uploads to Server</dt><dd>Never (100% Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Grayscale Formula</dt><dd>Rec.709 Luminance + Contrast/Brightness</dd></div>
+          <div class="aeo-spec-item"><dt>Resolution</dt><dd>110 · 150 · 200 · 300 DPI</dd></div>
+          <div class="aeo-spec-item"><dt>Preview</dt><dd>Live Side-by-Side Comparison</dd></div>
+        </dl>
+      </section>
+
+      <!-- 3-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Go Monochrome</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Open Your Color PDF</h3>
+            <p class="text-soft mb-0">Drop any PDF into the barn doors or click <strong>Try with a Colorful Sample PDF</strong> to test right away.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Preview &amp; Boost Contrast</h3>
+            <p class="text-soft mb-0">Flip through pages and adjust <strong>Contrast</strong> and <strong>Brightness</strong> until light colors read razor-sharp in black and white.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Export Monochrome PDF</h3>
+            <p class="text-soft mb-0">Hit <strong>Convert to Grayscale PDF</strong> to save a clean, ink-friendly black-and-white PDF straight to your device.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Grayscale PDF — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Which DPI should I pick for printing black-and-white handouts?</summary>
+            <div class="faq-answer">
+              <p><strong>150–200 DPI</strong> looks great on standard office laser printers while keeping file sizes light. Choose <strong>300 DPI</strong> if your PDF contains tiny footnotes or fine technical schematics.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What if my scan also has phone shadows or dark grey paper backgrounds?</summary>
+            <div class="faq-answer">
+              <p>Nudging <strong>Brightness</strong> up by +8% to +16% and <strong>Contrast</strong> up by +20% washes out tinted backgrounds cleanly — or check out our <a href="./scan-glare-remover.html">Camera Glare &amp; Shadow Remover</a> stall!</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I compress the grayscale PDF even further?</summary>
+            <div class="faq-answer">
+              <p>Yes! Lower the DPI to <strong>110 DPI</strong> right here, or pass the result to <a href="./whatsapp-telegram-compress.html">WhatsApp &amp; Telegram Compressor</a> to hit an exact KB/MB cap.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/grayscale-pdf.js"></script>
+</body>
+</html>

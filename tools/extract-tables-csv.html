@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extract Tables from PDF to CSV / JSON Free Offline — Interactive Editor | PorkFolio</title>
+  <meta name="description" content="Extract tables from digital PDFs to CSV, TSV, or JSON locally in your browser. Tune column tolerance live, edit cells inline, and export solo or ZIP.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/extract-tables-csv.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Extract Tables from PDF to CSV / JSON Free Offline | PorkFolio">
+  <meta property="og:description" content="Detect rows and columns from digital PDFs using geometric X/Y clustering, edit cells live, and export clean CSV, TSV, JSON, or ZIP.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/extract-tables-csv.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Extract Tables to CSV / JSON Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Interactive browser-local PDF table extractor to CSV, TSV, and JSON.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .tuning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 0.9rem;
+    }
+    .table-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0;
+    }
+    .table-tab-btn {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--wood-plank);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .table-tab-btn.is-active {
+      background: var(--barn-red);
+      color: #FFFDF8;
+    }
+    .editable-table-wrap {
+      overflow-x: auto;
+      background: #FFFFFF;
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 1.15rem;
+    }
+    .editable-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .editable-table th,
+    .editable-table td {
+      border: 1.5px solid #D3C0AA;
+      padding: 0.48rem 0.65rem;
+      min-width: 90px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .editable-table th {
+      background: var(--wood-plank);
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .editable-table td[contenteditable="true"]:focus,
+    .editable-table th[contenteditable="true"]:focus {
+      outline: 3px solid var(--hay-gold);
+      background: #FFFDF0;
+    }
+    .editable-table .row-num-col {
+      width: 42px;
+      min-width: 42px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--parchment);
+      user-select: none;
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .check-inline input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--barn-red);
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Extract Tables to CSV / JSON",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/extract-tables-csv.html",
+        "description": "Free offline PDF table extractor using geometric X/Y coordinate clustering over PDF.js text items with live column-tolerance slider, inline editable spreadsheet preview, and CSV/TSV/JSON/ZIP export.",
+        "featureList": [
+          "Geometric X/Y coordinate clustering per page via PDF.js",
+          "Real-time Column Tolerance and Row Tolerance sliders",
+          "Interactive inline editable preview table per detected page",
+          "Export RFC-4180 CSV, TSV, or structured JSON (objects or arrays)",
+          "1-click ZIP bundle of all multi-page CSVs via JSZip"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to extract PDF tables to CSV or JSON offline",
+        "description": "Reconstruct rows and columns from digital PDF tables and export spreadsheets locally inside your browser.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load your digital table PDF",
+            "text": "Drop a PDF into the barn doors or click Try with a Sample Table PDF to test multi-page table extraction instantly."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Tune column tolerance & edit cells inline",
+            "text": "Drag the Column Tolerance slider until columns snap cleanly into alignment, and click any cell in the preview table to polish values."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export CSV, TSV, JSON, or ZIP",
+            "text": "Click Download CSV, Download TSV, Download JSON, Copy CSV, or Download All Tables (ZIP) for multi-page spreadsheets."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does geometric X/Y coordinate clustering detect PDF tables?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PDFs store positioned text fragments rather than spreadsheet cells. PorkFolio reads each fragment's exact X and Y coordinates from PDF.js, groups fragments on the same baseline into rows, clusters column X-anchors within your chosen tolerance, and maps every cell into a clean editable grid."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do if two neighboring columns merge together or split apart?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Slide the Column Tolerance control down (tighter tolerance) to separate closely spaced columns, or slide it up (wider tolerance) to merge slightly jittery column alignments. The preview updates live as you drag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this work on photographed or scanned paper tables?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Geometric extraction requires selectable digital PDF text. For scanned images, run your document through our offline OCR Text Recognition stall first to add a text layer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my bank statements or financial tables uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never! Every coordinate calculation, cell edit, and CSV/JSON export happens 100% inside your browser."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Convert & Compress",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=convert#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Extract Tables to CSV / JSON",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/extract-tables-csv.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Extract Tables to CSV / JSON tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-scoped">Scoped Local Tool</span>
+            <span class="badge badge-offline">X/Y Clustering · CSV / TSV / JSON</span>
+          </div>
+          <h1 id="tool-title">Extract Tables to CSV / JSON</h1>
+          <p class="tool-hero-lead">
+            Turn stubborn PDF tables into clean Excel-ready spreadsheets completely offline. Tune the column-tolerance slider live, click any cell to edit, and export CSV, TSV, JSON, or a multi-page ZIP.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="PDF table extractor workspace">
+        <!-- Honest Category B1 Scope Notice -->
+        <div class="scope-notice" role="note">
+          <span class="scope-notice-icon" aria-hidden="true">🔍</span>
+          <div>
+            <strong>Digital-Text Table Extraction Scope</strong>
+            This stall detects rows and columns from <strong>digital PDFs with selectable text</strong> using geometric X/Y coordinate clustering. For scanned image PDFs, run <a href="./ocr-pdf.html">OCR Text Recognition</a> first. Complex merged cells can be tuned live with the Column Tolerance slider and polished directly in the editable preview below.
+          </div>
+        </div>
+
+        <div id="tbl-dropzone"></div>
+        <div id="tbl-progress"></div>
+
+        <div id="tbl-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <strong id="loaded-title" style="font-family:var(--font-display);">document.pdf</strong>
+              <span class="badge badge-offline" id="tables-summary-badge">0 tables</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="swap-pdf-btn">📂 Swap PDF</button>
+            </div>
+          </div>
+
+          <div class="barn-panel mb-2">
+            <div class="tuning-grid">
+              <div class="field-group mb-0">
+                <label class="field-label" for="col-tol-slider">
+                  Column Tolerance: <span class="mono" id="col-tol-val">18 pt</span>
+                </label>
+                <input id="col-tol-slider" class="barn-range" type="range" min="4" max="50" step="1" value="18">
+                <span class="field-hint">Lower splits nearby columns · Higher merges slightly shifted columns</span>
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="row-tol-slider">
+                  Row Tolerance: <span class="mono" id="row-tol-val">6 pt</span>
+                </label>
+                <input id="row-tol-slider" class="barn-range" type="range" min="2" max="16" step="1" value="6">
+                <span class="field-hint">Vertical baseline grouping threshold in PDF points</span>
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="min-cols-select">Table Row Filter</label>
+                <select id="min-cols-select" class="barn-select">
+                  <option value="2" selected>Rows with ≥ 2 columns (Skip titles)</option>
+                  <option value="3">Rows with ≥ 3 columns (Strict tables)</option>
+                  <option value="1">Include all lines (≥ 1 column)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toolbar-group" style="gap:1.1rem;">
+              <label class="check-inline">
+                <input type="checkbox" id="header-row-chk" checked>
+                <span>Treat first row as column headers</span>
+              </label>
+              <button type="button" class="btn btn-sm btn-paper" id="add-row-btn">➕ Add Row</button>
+              <button type="button" class="btn btn-sm btn-paper" id="delete-last-row-btn">➖ Remove Last Row</button>
+            </div>
+          </div>
+
+          <!-- Per-page table selector tabs -->
+          <div class="table-tabs" id="table-tabs" role="tablist" aria-label="Detected tables by page"></div>
+
+          <div id="empty-tables-notice" class="scope-notice hidden" role="status">
+            <span class="scope-notice-icon" aria-hidden="true">🐷</span>
+            <div>
+              <strong>No multi-column rows matched the current filter!</strong>
+              Try switching <strong>Table Row Filter</strong> to “Include all lines” or adjusting <strong>Column Tolerance</strong>. If this PDF is a flat scan, run <a href="./ocr-pdf.html">OCR Text Recognition</a> first.
+            </div>
+          </div>
+
+          <div id="active-table-section">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.5rem;">
+              <strong style="font-family:var(--font-display);" id="active-table-title">Page 1 Table</strong>
+              <span class="field-hint">Click any cell below to edit text directly before exporting.</span>
+            </div>
+
+            <div class="editable-table-wrap">
+              <table class="editable-table" id="preview-table" aria-label="Editable extracted table preview"></table>
+            </div>
+
+            <div class="wood-banner">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem;">
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-primary" id="dl-csv-btn">⬇️ Download CSV</button>
+                  <button type="button" class="btn btn-hay" id="dl-tsv-btn">⬇️ Download TSV</button>
+                  <button type="button" class="btn btn-paper" id="dl-json-btn">⬇️ Download JSON</button>
+                  <button type="button" class="btn btn-paper" id="copy-csv-btn">📋 Copy CSV</button>
+                </div>
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-barn" id="dl-zip-btn">📦 Download All Pages (ZIP)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tbl-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF Table to CSV / JSON Extractor</span>
+        <h2 id="aeo-heading">How to extract tables from a PDF to CSV or JSON without uploading</h2>
+        <p>
+          Drop any digital PDF into <strong>PorkFolio Extract Tables to CSV / JSON</strong>. Your browser reads text coordinates with <code>PDF.js</code>, clusters rows and columns geometrically, lets you refine column alignment with a live <strong>Column Tolerance</strong> slider and inline cell editing, and exports clean <strong>CSV</strong>, <strong>TSV</strong>, <strong>JSON</strong>, or a multi-page <strong>ZIP</strong> archive with zero server uploads.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Uploads to Server</dt><dd>Never (100% Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Algorithm</dt><dd>Geometric X/Y Coordinate Clustering</dd></div>
+          <div class="aeo-spec-item"><dt>Interactive</dt><dd>Live Tolerance Sliders + Editable Cells</dd></div>
+          <div class="aeo-spec-item"><dt>Exports</dt><dd>CSV · TSV · JSON · Multi-Page ZIP</dd></div>
+        </dl>
+      </section>
+
+      <!-- 3-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Pull PDF Tables into Spreadsheets</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Drop Your Table PDF</h3>
+            <p class="text-soft mb-0">Drop any digital report, statement, or invoice PDF, or click <strong>Try with a Sample Table PDF</strong> to test 2 multi-column tables.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Tune &amp; Polish Cells</h3>
+            <p class="text-soft mb-0">Slide <strong>Column Tolerance</strong> to snap misaligned columns into place and click any cell to fix typos inline.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Export CSV, TSV, JSON or ZIP</h3>
+            <p class="text-soft mb-0">Download the current page as CSV, TSV, or JSON, or pack every detected table across all pages into one ZIP archive.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Extract Tables to CSV / JSON — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Will the exported CSV open cleanly in Excel and Google Sheets?</summary>
+            <div class="faq-answer">
+              <p>Yes! PorkFolio writes RFC-4180 quoted UTF-8 CSV files with a BOM prefix so commas, quotes, currency signs, and international characters open cleanly in Excel, Numbers, and Google Sheets.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How is the JSON structured when I export?</summary>
+            <div class="faq-answer">
+              <p>When <strong>Treat first row as column headers</strong> is checked, PorkFolio exports an array of JSON objects keyed by your header names. Uncheck it to export a raw 2D array of row arrays.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Want to extract full prose paragraphs instead of tables?</summary>
+            <div class="faq-answer">
+              <p>Head over to our <a href="./pdf-to-text.html">Convert PDF to Plain Text</a> stall for clean paragraph reconstruction.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/extract-tables-csv.js"></script>
+</body>
+</html>
