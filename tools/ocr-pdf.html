@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR Text Recognition Free Offline — Searchable PDF &amp; Scan to Text | PorkFolio</title>
+  <meta name="description" content="Extract editable text from scanned PDFs or images and build genuine searchable PDFs locally in your browser using lazy-loaded Tesseract.js WASM with zero uploads.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/ocr-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="OCR Text Recognition Free Offline — Searchable PDF | PorkFolio">
+  <meta property="og:description" content="Turn scanned PDFs and photos into editable text and genuine searchable PDFs using browser-local Tesseract.js WASM.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/ocr-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OCR Text Recognition Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Scan-to-text and searchable PDF creation 100% locally in your browser.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .ocr-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    .ocr-split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.25rem;
+      margin-top: 1.15rem;
+    }
+    .ocr-preview-frame {
+      background: var(--parchment-deep);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .ocr-preview-canvas-wrap {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      max-height: 460px;
+    }
+    .ocr-preview-canvas-wrap canvas {
+      max-width: 100%;
+      max-height: 440px;
+      height: auto;
+    }
+    .ocr-page-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .ocr-page-pill {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      cursor: pointer;
+    }
+    .ocr-page-pill.is-active {
+      background: var(--barn-red);
+      color: #FFFDF8;
+    }
+    .ocr-page-pill.is-done::after {
+      content: " ✓";
+    }
+    .ocr-output-area {
+      min-height: 310px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    @media (max-width: 860px) {
+      .ocr-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio OCR Text Recognition",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/ocr-pdf.html",
+        "description": "Free browser-local OCR tool powered by lazy-loaded Tesseract.js WASM. Extracts editable text from scanned PDFs and photos and builds genuine searchable PDFs.",
+        "featureList": [
+          "Lazy-loaded Tesseract.js WASM runs locally in your browser",
+          "Supports English, Hindi, Spanish, French, and German OCR",
+          "Works on both scanned PDFs and JPG/PNG/WebP images",
+          "Builds genuine searchable PDFs with invisible aligned text layers",
+          "Editable plain-text export and one-click clipboard copy"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to run OCR on a scanned PDF offline in your browser",
+        "description": "Extract text and create a searchable PDF locally without uploading your scans.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop a scanned PDF or photo",
+            "text": "Upload a scanned PDF, JPG, PNG, or WebP document, or click Try with a Sample Scanned PDF."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick your language and start OCR",
+            "text": "Select English, Hindi, Spanish, French, or German, choose optional page ranges, and click Run OCR Recognition."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Copy text or download a searchable PDF",
+            "text": "Review or edit the extracted text, download a .txt file, or click Build Searchable PDF to embed an invisible selectable text layer."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my scanned documents sent to an OCR server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When you click Run OCR Recognition, your browser downloads the open-source Tesseract.js WASM engine and language pack once, then reads every page strictly on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes the output a genuine searchable PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PorkFolio embeds an invisible selectable text layer positioned over each recognized word's bounding box on top of your scanned page image, so Ctrl+F search and copy-paste work in any PDF viewer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which OCR languages are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can choose English, Hindi (Devanagari), Spanish, French, or German directly from the language picker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I improve OCR accuracy on dim phone photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run shadowed or glare-heavy photos through our Camera Glare & Shadow Remover stall first, then bring the cleaned high-contrast PDF back here."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "OCR & Security", "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=security#stalls" },
+          { "@type": "ListItem", "position": 3, "name": "OCR Text Recognition", "item": "https://angadsinghkataria.github.io/PorkFolio/tools/ocr-pdf.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to OCR Text Recognition tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-wasm">Lazy WASM Offline</span>
+            <span class="badge badge-offline">Searchable PDF + TXT</span>
+          </div>
+          <h1 id="tool-title">OCR Text Recognition</h1>
+          <p class="tool-hero-lead">
+            Turn flat scanned PDFs and document photos into editable text and genuine searchable PDFs — powered locally by Tesseract.js WASM with zero document uploads.
+          </p>
+        </div>
+      </section>
+
+      <section class="barn-card" aria-label="OCR Text Recognition workspace">
+        <div class="scope-notice">
+          <span class="scope-notice-icon" aria-hidden="true">🔍</span>
+          <div>
+            <strong>Honest Lazy-WASM Notice:</strong>
+            Nothing heavy loads until you click <em>Run OCR Recognition</em>. On your first run, your browser fetches the Tesseract.js WASM engine (~2 MB) plus your chosen language model (~4–15 MB) from jsDelivr and caches it locally. Your scanned pages never leave your computer. Note: invisible searchable PDF text layers align Latin-script words via standard PDF fonts, while non-Latin scripts like Hindi are exported in full UTF-8 inside the editable <code>.txt</code> output.
+          </div>
+        </div>
+
+        <div id="ocr-dropzone"></div>
+
+        <div id="ocr-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <strong id="ocr-file-name" class="mono"></strong>
+              <span class="badge badge-offline" id="ocr-file-meta">0 pages</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="ocr-change-file-btn">📂 Pick Another File</button>
+            </div>
+          </div>
+
+          <div class="barn-panel">
+            <div class="ocr-controls-grid">
+              <div class="field-group mb-0">
+                <label class="field-label" for="ocr-lang">Document Language</label>
+                <select id="ocr-lang" class="barn-select">
+                  <option value="eng" selected>English (eng)</option>
+                  <option value="hin">Hindi / हिन्दी (hin)</option>
+                  <option value="spa">Spanish / Español (spa)</option>
+                  <option value="fra">French / Français (fra)</option>
+                  <option value="deu">German / Deutsch (deu)</option>
+                </select>
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="ocr-pages">Pages to OCR</label>
+                <input id="ocr-pages" class="barn-input mono" type="text" placeholder="All pages (e.g. 1-3)">
+              </div>
+              <div class="field-group mb-0">
+                <label class="field-label" for="ocr-dpi">Render Sharpness</label>
+                <select id="ocr-dpi" class="barn-select">
+                  <option value="1.6">Fast (115 DPI)</option>
+                  <option value="2.1" selected>Balanced (150 DPI)</option>
+                  <option value="2.8">Sharp (200 DPI)</option>
+                </select>
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary btn-lg" id="ocr-start-btn" style="width:100%;">
+                  🔎 Run OCR Recognition
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ocr-progress"></div>
+
+          <div class="stat-strip hidden" id="ocr-stats">
+            <div class="stat-box">
+              <div class="stat-label">Pages Scanned</div>
+              <div class="stat-value" id="stat-pages">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Words Found</div>
+              <div class="stat-value" id="stat-words">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Avg Confidence</div>
+              <div class="stat-value" id="stat-conf">—</div>
+            </div>
+          </div>
+
+          <div class="ocr-split-grid">
+            <div class="ocr-preview-frame">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <strong style="font-family:var(--font-display);">📄 Page Preview</strong>
+                <span class="field-hint" id="ocr-preview-info">Page 1</span>
+              </div>
+              <div class="ocr-preview-canvas-wrap">
+                <canvas id="ocr-preview-canvas"></canvas>
+              </div>
+              <div class="ocr-page-pills" id="ocr-page-pills"></div>
+            </div>
+
+            <div class="barn-panel" style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <label class="field-label mb-0" for="ocr-text-output">📝 Extracted &amp; Editable Text</label>
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-sm btn-paper" id="ocr-copy-btn" disabled>📋 Copy Text</button>
+                  <button type="button" class="btn btn-sm btn-paper" id="ocr-txt-btn" disabled>⬇️ Save .TXT</button>
+                </div>
+              </div>
+              <textarea id="ocr-text-output" class="barn-textarea ocr-output-area" placeholder="Click 'Run OCR Recognition' to sniff out text from your scan…"></textarea>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding-top:0.4rem; border-top:1.5px dashed #E2D2BC;">
+                <span class="field-hint">Embeds an invisible selectable text layer over every scanned page.</span>
+                <button type="button" class="btn btn-hay" id="ocr-build-pdf-btn" disabled>
+                  ✨ Build Searchable PDF
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ocr-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.12rem;" id="ocr-result-headline">🎉 Searchable PDF ready!</strong>
+                <p class="mb-0 text-soft" id="ocr-result-meta"></p>
+              </div>
+              <button type="button" class="btn btn-primary" id="ocr-download-pdf-btn">⬇️ Download Searchable PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ocr-tip"></div>
+      </section>
+
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Browser WASM OCR</span>
+        <h2 id="aeo-heading">How to OCR a scanned PDF without uploading it to a server</h2>
+        <p>
+          Drop your scanned PDF or document photo into <strong>PorkFolio OCR Text Recognition</strong>, pick your language, and click <strong>Run OCR Recognition</strong>. Your browser lazy-loads <code>Tesseract.js</code> WebAssembly locally, extracts editable plain text, and can rebuild a genuine <strong>searchable PDF</strong> by embedding an invisible selectable text layer aligned with every recognized word.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>OCR Engine</dt><dd>Tesseract.js v5 (Lazy WASM)</dd></div>
+          <div class="aeo-spec-item"><dt>Languages</dt><dd>EN, HI, ES, FR, DE</dd></div>
+          <div class="aeo-spec-item"><dt>Document Uploads</dt><dd>Zero (100% On-Device)</dd></div>
+          <div class="aeo-spec-item"><dt>Outputs</dt><dd>Searchable .PDF &amp; .TXT</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Make Scans Searchable</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Drop Scan or Photo</h3>
+            <p class="text-soft mb-0">Upload any scanned PDF, JPG, PNG, or WebP file — or click <strong>Try with a Sample Scanned PDF</strong>.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Choose Language &amp; Run OCR</h3>
+            <p class="text-soft mb-0">Pick English, Hindi, Spanish, French, or German and let Barnaby’s local WASM engine read every word.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Export Text or Searchable PDF</h3>
+            <p class="text-soft mb-0">Copy or save clean <code>.txt</code>, or click <strong>Build Searchable PDF</strong> for a Ctrl+F searchable document.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ OCR Text Recognition — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are my scanned PDFs uploaded anywhere during OCR?</summary>
+            <div class="faq-answer">
+              <p>Never. Only the open-source Tesseract.js WASM code and trained language data download from the CDN when you click start; your actual document pixels are processed strictly inside your browser tab.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does Build Searchable PDF let me highlight and Ctrl+F text?</summary>
+            <div class="faq-answer">
+              <p>Yes! Each scanned page image is preserved visually while an invisible text layer is placed directly over each recognized word’s bounding box, making search and copy-paste work in standard PDF readers.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>My phone scan has dark shadows — how do I get cleaner OCR?</summary>
+            <div class="faq-answer">
+              <p>Brighten uneven lighting first in our <a href="./scan-glare-remover.html">Camera Glare &amp; Shadow Remover</a> stall, then run OCR on the cleaned result for noticeably higher confidence scores.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I run OCR on just a few pages of a huge PDF?</summary>
+            <div class="faq-answer">
+              <p>Yes. Enter a range such as <code>1-3, 5</code> in the <strong>Pages to OCR</strong> field so you don’t have to wait for pages you don’t need.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/ocr-pdf.js"></script>
+</body>
+</html>
