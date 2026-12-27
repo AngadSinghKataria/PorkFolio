@@ -1,0 +1,17 @@
+{
+  "name": "PorkFolio — The Offline PDF Barn",
+  "short_name": "PorkFolio",
+  "description": "Free, playful, 100% browser-local PDF tools. No uploads—your papers stay right inside your own barn.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF5EB",
+  "theme_color": "#C23B2B",
+  "icons": [
+    {
+      "src": "./assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

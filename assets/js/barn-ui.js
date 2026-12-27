@@ -1,0 +1,463 @@
+/**
+ * PorkFolio — Shared Barn UI Shell, Animated Dropzone, Progress Trough & Helpers
+ */
+
+import { TOOLS, CATEGORIES, getToolBySlug, getCategoryById, getRelatedTools, BADGE_META } from './tools-registry.js';
+import { getMiniPigAvatar, getPigMascot, getTrottingPigSvg } from './mascots.js';
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function formatBytes(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+let toastStack = null;
+function ensureToastStack() {
+  if (toastStack && document.body.contains(toastStack)) return toastStack;
+  toastStack = document.createElement('div');
+  toastStack.className = 'barn-toast-stack';
+  toastStack.setAttribute('aria-live', 'polite');
+  toastStack.setAttribute('aria-atomic', 'false');
+  document.body.appendChild(toastStack);
+  return toastStack;
+}
+
+/**
+ * Show a friendly toast message in the corner.
+ * @param {string} message
+ * @param {'info'|'success'|'error'} type
+ * @param {number} durationMs
+ */
+export function showToast(message, type = 'info', durationMs = 4200) {
+  const stack = ensureToastStack();
+  const icons = { success: '🎉', error: '🐷', info: '🌾' };
+  const toast = document.createElement('div');
+  toast.className = `barn-toast is-${type}`;
+  toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  toast.innerHTML = `<span aria-hidden="true">${icons[type] || '🌾'}</span><span>${escapeHtml(message)}</span>`;
+  stack.appendChild(toast);
+  window.setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.2s ease';
+    window.setTimeout(() => toast.remove(), 220);
+  }, durationMs);
+}
+
+/**
+ * Render Barnaby's friendly speech-bubble tip inside a container.
+ */
+export function renderSpeechTip(container, htmlOrText) {
+  const el = typeof container === 'string' ? document.querySelector(container) : container;
+  if (!el) return;
+  el.innerHTML = `
+    <div class="pig-tip">
+      <div class="pig-tip-avatar">${getMiniPigAvatar(56)}</div>
+      <div class="pig-tip-bubble">${htmlOrText}</div>
+    </div>
+  `;
+}
+
+/**
+ * Initialize shared Barn Header, Breadcrumbs, Related Signposts, and Footer.
+ * @param {{ slug?: string, basePath?: string }} options
+ */
+export function initBarnPage({ slug = null, basePath = null } = {}) {
+  const isToolPage = Boolean(slug);
+  const rootPrefix = basePath !== null ? basePath : isToolPage ? '../' : './';
+  const currentTool = slug ? getToolBySlug(slug) : null;
+
+  // 1. Header
+  const headerMount = document.getElementById('barn-header');
+  if (headerMount) {
+    headerMount.className = 'barn-header';
+    headerMount.innerHTML = `
+      <div class="container barn-nav-inner">
+        <a class="barn-brand" href="${rootPrefix}index.html">
+          <span class="barn-brand-logo">${getMiniPigAvatar(44)}</span>
+          <span class="barn-brand-text">
+            <span class="barn-brand-name">PorkFolio</span>
+            <span class="barn-brand-tag">The Offline PDF Barn</span>
+          </span>
+        </a>
+        <div class="privacy-ribbon" title="Every tool runs inside your browser with zero server uploads">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <span>No uploads! Your papers stay right inside your own barn.</span>
+        </div>
+        <button type="button" class="nav-toggle" id="barn-nav-toggle" aria-expanded="false" aria-controls="barn-nav-links">
+          ☰ Stalls
+        </button>
+        <nav class="barn-nav-links" id="barn-nav-links" aria-label="Main navigation">
+          <a class="barn-nav-link" href="${rootPrefix}index.html#stalls" ${!isToolPage ? 'aria-current="page"' : ''}>All 42 Tools</a>
+          <a class="barn-nav-link" href="${rootPrefix}tools/merge-pdf.html" ${slug === 'merge-pdf' ? 'aria-current="page"' : ''}>Merge</a>
+          <a class="barn-nav-link" href="${rootPrefix}tools/compress-pdf.html" ${slug === 'compress-pdf' ? 'aria-current="page"' : ''}>Compress</a>
+          <a class="barn-nav-link" href="${rootPrefix}tools/redact-pdf.html" ${slug === 'redact-pdf' ? 'aria-current="page"' : ''}>Redact</a>
+        </nav>
+      </div>
+    `;
+
+    const toggle = headerMount.querySelector('#barn-nav-toggle');
+    const navLinks = headerMount.querySelector('#barn-nav-links');
+    if (toggle && navLinks) {
+      toggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    }
+  }
+
+  // 2. Breadcrumbs (on tool pages)
+  const crumbMount = document.getElementById('barn-breadcrumbs');
+  if (crumbMount && currentTool) {
+    const cat = getCategoryById(currentTool.category);
+    crumbMount.innerHTML = `
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="${rootPrefix}index.html">🏠 Home Barn</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="${rootPrefix}index.html?cat=${encodeURIComponent(cat.id)}#stalls">${escapeHtml(cat.shortLabel)}</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">${escapeHtml(currentTool.title)}</span>
+      </nav>
+    `;
+  }
+
+  // 3. Inject Mascot in Hero if mount exists
+  const mascotMount = document.getElementById('tool-hero-mascot');
+  if (mascotMount && currentTool) {
+    mascotMount.innerHTML = getPigMascot(currentTool.mascot, {
+      size: 108,
+      label: `Barnaby the pig helping with ${currentTool.title}`,
+    });
+  }
+
+  // 4. Related Barn-Signpost Cross-Links
+  const relatedMount = document.getElementById('related-stalls');
+  if (relatedMount && currentTool) {
+    const related = getRelatedTools(slug);
+    if (related.length) {
+      relatedMount.innerHTML = `
+        <section class="signpost-section" aria-labelledby="signpost-heading">
+          <h2 id="signpost-heading">🪵 Nearby Barn Stalls</h2>
+          <p class="text-soft mb-0">Done here? Trot over to another offline PDF stall — still zero uploads.</p>
+          <div class="signpost-grid">
+            ${related
+              .map(
+                (t) => `
+              <a class="signpost-card" href="${rootPrefix}${t.file}">
+                <strong>${escapeHtml(t.title)} →</strong>
+                <span>${escapeHtml(t.shortDesc)}</span>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+  }
+
+  // 5. Shared Footer
+  const footerMount = document.getElementById('barn-footer');
+  if (footerMount) {
+    footerMount.className = 'barn-footer';
+    footerMount.innerHTML = `
+      <div class="container">
+        <div class="barn-footer-inner">
+          <div>
+            <h3>🐷 PorkFolio — The Offline PDF Barn</h3>
+            <p class="mb-1" style="color:#EAE0D2;">
+              42 friendly PDF tools that run 100% inside your own browser. No servers, no cloud queues, no sign-ups, and no sneaking peeks at your papers.
+            </p>
+            <p class="mb-0" style="font-size:0.86rem; color:#D8C9B8;">
+              Your original files are never overwritten — PorkFolio always hands back a fresh copy.
+            </p>
+          </div>
+          <div>
+            <h3>Popular Stalls</h3>
+            <ul>
+              <li><a href="${rootPrefix}tools/merge-pdf.html">Merge PDFs</a></li>
+              <li><a href="${rootPrefix}tools/split-pdf.html">Split PDF by Page Range</a></li>
+              <li><a href="${rootPrefix}tools/compress-pdf.html">Compress PDF Size</a></li>
+              <li><a href="${rootPrefix}tools/redact-pdf.html">Permanently Redact PDF</a></li>
+              <li><a href="${rootPrefix}tools/sign-pdf.html">Sign PDF Electronically</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Clever Bonus Stalls</h3>
+            <ul>
+              <li><a href="${rootPrefix}tools/pii-auto-redact.html">PII Auto-Redaction Scanner</a></li>
+              <li><a href="${rootPrefix}tools/whatsapp-telegram-compress.html">WhatsApp &amp; Telegram Compressor</a></li>
+              <li><a href="${rootPrefix}tools/dark-mode-reader.html">Nighttime Dark-Mode Reader</a></li>
+              <li><a href="${rootPrefix}tools/scan-glare-remover.html">Camera Glare &amp; Shadow Remover</a></li>
+              <li><a href="${rootPrefix}tools/csv-mail-merge-pdf.html">Bulk CSV Mail-Merge PDF</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="barn-footer-bottom">
+          <span>Built as a zero-backend static site for GitHub Pages · ${TOOLS.length} Offline Stalls</span>
+          <span><a href="${rootPrefix}index.html">Back to Home Barn</a> · <a href="${rootPrefix}sitemap.xml">Sitemap</a></span>
+        </div>
+      </div>
+    `;
+  }
+}
+
+/**
+ * Mount the animated 3D barn-door dropzone with built-in "Try with a sample PDF" action.
+ * @param {HTMLElement|string} container
+ * @param {{
+ *   accept?: string,
+ *   multiple?: boolean,
+ *   title?: string,
+ *   subtitle?: string,
+ *   buttonText?: string,
+ *   sampleLabel?: string,
+ *   mascot?: string,
+ *   onFiles: (files: File[]) => void,
+ *   onSample?: () => void|Promise<void>
+ * }} options
+ */
+export function mountDropzone(container, options) {
+  const root = typeof container === 'string' ? document.querySelector(container) : container;
+  if (!root) return null;
+
+  const {
+    accept = '.pdf,application/pdf',
+    multiple = false,
+    title = multiple ? 'Drop your PDFs through the barn doors' : 'Drop your PDF through the barn doors',
+    subtitle = 'No uploads! Everything happens right here in your browser.',
+    buttonText = multiple ? 'Choose PDF Files' : 'Choose a PDF File',
+    sampleLabel = 'Try with a Sample PDF',
+    mascot = 'wave',
+    onFiles,
+    onSample = null,
+  } = options;
+
+  const inputId = `barn-file-input-${Math.random().toString(36).slice(2, 8)}`;
+
+  root.innerHTML = `
+    <div class="barn-dropzone" role="region" aria-label="File upload dropzone" tabindex="0">
+      <input
+        id="${inputId}"
+        type="file"
+        accept="${escapeHtml(accept)}"
+        ${multiple ? 'multiple' : ''}
+        class="sr-only"
+      />
+      <div class="barn-door-stage" aria-hidden="true">
+        <div class="barn-roof-cap"></div>
+        <div class="barn-door-frame">
+          <div class="barn-door-interior">
+            ${getPigMascot(mascot, { size: 96, label: '' })}
+          </div>
+          <div class="barn-door-leaf barn-door-left"></div>
+          <div class="barn-door-leaf barn-door-right"></div>
+        </div>
+      </div>
+      <div class="dropzone-title">${escapeHtml(title)}</div>
+      <p class="dropzone-sub">${escapeHtml(subtitle)}</p>
+      <div class="dropzone-actions">
+        <button type="button" class="btn btn-primary" data-dz-pick>📂 ${escapeHtml(buttonText)}</button>
+        ${
+          onSample
+            ? `<button type="button" class="btn btn-hay" data-dz-sample>🐷 ${escapeHtml(sampleLabel)}</button>`
+            : ''
+        }
+      </div>
+      <p class="dropzone-fineprint">Works completely offline · Original files are never altered</p>
+    </div>
+  `;
+
+  const zone = root.querySelector('.barn-dropzone');
+  const fileInput = root.querySelector(`#${inputId}`);
+  const pickBtn = root.querySelector('[data-dz-pick]');
+  const sampleBtn = root.querySelector('[data-dz-sample]');
+
+  const filterAndDispatch = (fileList) => {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+
+    const acceptTokens = accept
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+
+    const valid = incoming.filter((file) => {
+      if (!acceptTokens.length || acceptTokens.includes('*/*')) return true;
+      const name = file.name.toLowerCase();
+      const type = (file.type || '').toLowerCase();
+      return acceptTokens.some((tok) => {
+        if (tok.startsWith('.')) return name.endsWith(tok);
+        if (tok.endsWith('/*')) return type.startsWith(tok.slice(0, -1));
+        return type === tok;
+      });
+    });
+
+    if (!valid.length) {
+      showToast(`Barnaby couldn't use that file type. Please pick: ${accept}`, 'error');
+      return;
+    }
+
+    if (valid.length < incoming.length) {
+      showToast(`Skipped ${incoming.length - valid.length} unsupported file(s).`, 'info');
+    }
+
+    const finalFiles = multiple ? valid : [valid[0]];
+    onFiles(finalFiles);
+  };
+
+  pickBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+
+  if (sampleBtn && onSample) {
+    sampleBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      sampleBtn.disabled = true;
+      try {
+        await onSample();
+      } catch (err) {
+        showToast(err?.message || 'Could not create the sample file.', 'error');
+      } finally {
+        sampleBtn.disabled = false;
+      }
+    });
+  }
+
+  zone.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    fileInput.click();
+  });
+
+  zone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (document.activeElement === zone) {
+        e.preventDefault();
+        fileInput.click();
+      }
+    }
+  });
+
+  fileInput.addEventListener('change', () => {
+    filterAndDispatch(fileInput.files);
+    fileInput.value = '';
+  });
+
+  let dragDepth = 0;
+  zone.addEventListener('dragenter', (e) => {
+    e.preventDefault();
+    dragDepth += 1;
+    zone.classList.add('is-dragover');
+  });
+  zone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+  });
+  zone.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) zone.classList.remove('is-dragover');
+  });
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragDepth = 0;
+    zone.classList.remove('is-dragover');
+    filterAndDispatch(e.dataTransfer?.files);
+  });
+
+  return {
+    openPicker: () => fileInput.click(),
+    element: zone,
+  };
+}
+
+/**
+ * Create a trotting-pig progress trough controller inside a container.
+ */
+export function createProgressTrough(container) {
+  const el = typeof container === 'string' ? document.querySelector(container) : container;
+  if (!el) {
+    return { start() {}, update() {}, done() {}, hide() {} };
+  }
+
+  el.innerHTML = `
+    <div class="pig-progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="pig-progress-head">
+        <span data-prog-label>Barnaby is warming up…</span>
+        <span class="mono" data-prog-pct>0%</span>
+      </div>
+      <div class="pig-trough-track">
+        <div class="pig-trough-fill" data-prog-fill></div>
+        <div class="pig-trough-runner" data-prog-runner>${getTrottingPigSvg()}</div>
+      </div>
+    </div>
+  `;
+
+  const box = el.querySelector('.pig-progress');
+  const labelEl = el.querySelector('[data-prog-label]');
+  const pctEl = el.querySelector('[data-prog-pct]');
+  const fillEl = el.querySelector('[data-prog-fill]');
+  const runnerEl = el.querySelector('[data-prog-runner]');
+
+  const setPct = (pct, label) => {
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    box.classList.remove('hidden');
+    box.setAttribute('aria-valuenow', String(clamped));
+    fillEl.style.width = `${clamped}%`;
+    runnerEl.style.left = `${Math.max(4, Math.min(96, clamped))}%`;
+    pctEl.textContent = `${clamped}%`;
+    if (label) labelEl.textContent = label;
+  };
+
+  return {
+    start(label = 'Barnaby is getting your barn tools ready…') {
+      runnerEl.classList.add('is-trotting');
+      setPct(6, label);
+    },
+    update(pct, label) {
+      runnerEl.classList.add('is-trotting');
+      setPct(pct, label);
+    },
+    done(label = 'All done! Fresh out of the barn.') {
+      runnerEl.classList.remove('is-trotting');
+      setPct(100, label);
+    },
+    hide() {
+      runnerEl.classList.remove('is-trotting');
+      box.classList.add('hidden');
+    },
+  };
+}
+
+/**
+ * Helper to render tool cards (used on homepage directory).
+ */
+export function renderToolCardHtml(tool, rootPrefix = './') {
+  const badge = BADGE_META[tool.badge] || BADGE_META.offline;
+  return `
+    <a class="tool-card" href="${rootPrefix}${tool.file}" data-category="${tool.category}" data-slug="${tool.slug}">
+      <div class="tool-card-top">
+        <span class="tool-card-icon">${getPigMascot(tool.mascot, { size: 36, label: '' })}</span>
+        <span class="badge ${badge.className}">${escapeHtml(badge.label)}</span>
+      </div>
+      <h3>${escapeHtml(tool.title)}</h3>
+      <p>${escapeHtml(tool.shortDesc)}</p>
+      <div class="tool-card-footer">
+        <span>Open stall</span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </a>
+  `;
+}
+
+export { TOOLS, CATEGORIES, BADGE_META };

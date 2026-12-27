@@ -1,0 +1,110 @@
+/* ==========================================================================
+   PorkFolio — Playful Pig & Barn Micro-Animations (Motion-Safe)
+   ========================================================================== */
+
+@keyframes pig-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes pig-ear-wiggle {
+  0%, 86%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-10deg); }
+  95% { transform: rotate(8deg); }
+}
+
+@keyframes pig-tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(12deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+@keyframes pig-snout-sniff {
+  0%, 82%, 100% { transform: scale(1); }
+  88% { transform: scale(1.07, 0.94); }
+  94% { transform: scale(0.97, 1.04); }
+}
+
+@keyframes pig-trot {
+  0%, 100% { transform: translate(-50%, -56%) rotate(-5deg); }
+  50% { transform: translate(-50%, -68%) rotate(5deg); }
+}
+
+@keyframes cloud-drift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(8px); }
+}
+
+@keyframes toast-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-pig-bob {
+  animation: pig-bob 3.4s ease-in-out infinite;
+}
+
+.pig-ear-left {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: pig-ear-wiggle 4.2s ease-in-out infinite;
+}
+
+.pig-ear-right {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: pig-ear-wiggle 4.2s ease-in-out 0.18s infinite;
+}
+
+.pig-snout {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pig-snout-sniff 5s ease-in-out infinite;
+}
+
+.pig-tail {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: pig-tail-wag 1.4s ease-in-out infinite;
+}
+
+.barn-cloud {
+  animation: cloud-drift 8s ease-in-out infinite;
+}
+
+.pig-trough-runner.is-trotting {
+  animation: pig-trot 0.42s ease-in-out infinite;
+}
+
+.barn-toast {
+  animation: toast-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-pig-bob,
+  .pig-ear-left,
+  .pig-ear-right,
+  .pig-snout,
+  .pig-tail,
+  .barn-cloud,
+  .pig-trough-runner.is-trotting,
+  .barn-toast {
+    animation: none !important;
+  }
+  .barn-door-leaf,
+  .barn-door-interior svg,
+  .btn,
+  .tool-card,
+  .signpost-card {
+    transition: none !important;
+  }
+}
