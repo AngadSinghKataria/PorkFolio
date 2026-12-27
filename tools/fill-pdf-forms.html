@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fill Interactive PDF Forms Free Offline — AcroForm Editor | PorkFolio</title>
+  <meta name="description" content="Inspect and fill interactive PDF AcroForm fields (text, checkboxes, radio buttons, dropdowns, option lists) 100% locally in your browser with optional flatten.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/fill-pdf-forms.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Fill Interactive PDF Forms Free Offline | PorkFolio">
+  <meta property="og:description" content="Fill AcroForm text inputs, checkboxes, radio groups, dropdowns, and option lists offline with live PDF preview and optional flattening.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/fill-pdf-forms.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fill Interactive PDF Forms Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Complete PDF forms privately offline with zero server uploads.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .fill-preview-wrap {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+    .fill-preview-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .fill-pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .fill-fields-scroll {
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .fill-field-card {
+      background: var(--parchment);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+    }
+    .fill-field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .fill-field-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+    .fill-type-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      background: var(--hay-tint);
+      white-space: nowrap;
+    }
+    .fill-radio-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+    }
+    .fill-radio-opt,
+    .fill-check-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fill-radio-opt input,
+    .fill-check-opt input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--barn-red);
+    }
+    .fill-empty-notice {
+      background: var(--hay-tint);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem;
+      font-size: 0.9rem;
+    }
+    .fill-flatten-box {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.8rem;
+      background: var(--wood-plank);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Fill Interactive PDF Forms",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/fill-pdf-forms.html",
+        "description": "Free offline AcroForm PDF filler that inspects and completes text fields, checkboxes, radio button groups, dropdown menus, and option lists with live preview and optional flattening.",
+        "featureList": [
+          "Full AcroForm support: PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, PDFOptionList",
+          "Live PDF page preview reflecting entered form values",
+          "Optional Flatten Form Fields toggle to permanently lock answers",
+          "Built-in 1-click sample fillable PDF generator with all 5 field types",
+          "100% browser-local processing via pdf-lib with zero server uploads"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to fill out an interactive PDF form offline",
+        "description": "Inspect, fill, and optionally flatten PDF AcroForm fields locally in your browser using PorkFolio.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open your fillable PDF",
+            "text": "Drop your PDF form into the barn doors or click Try with a Sample Fillable PDF to test every field type right away."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Fill each detected form field",
+            "text": "Type into text boxes, check boxes, select radio buttons, or pick dropdown and list items while watching the live preview update."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Save editable or flattened PDF",
+            "text": "Optionally toggle Flatten Form Fields to lock your answers into the page, then click Save Filled PDF & Download."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which interactive PDF form field types are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PorkFolio inspects and fills all five standard AcroForm field types via pdf-lib: Text Fields (single and multiline), Checkboxes, Radio Button Groups, Dropdown Menus, and Option Lists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I flatten the PDF form after filling it out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leave Flatten unchecked if someone else still needs to edit fields later. Check Flatten Form Fields if you are submitting a final application and want your answers baked permanently into the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my PDF has lines to fill in, but no interactive AcroForm fields?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flat scanned forms have no interactive AcroForm fields yet. You can either add real fillable fields using Create Fillable PDF Forms or type text directly onto the page in Edit PDF Studio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my personal form data uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Tax forms, applications, and medical questionnaires stay 100% inside your own browser tab with zero server requests."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Forms & Sign",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=forms#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Fill Interactive PDF Forms",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/fill-pdf-forms.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Fill PDF Forms tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">All 5 AcroForm Field Types</span>
+          </div>
+          <h1 id="tool-title">Fill Interactive PDF Forms</h1>
+          <p class="tool-hero-lead">
+            Detect and fill AcroForm text inputs, checkboxes, radio groups, dropdowns, and multi-select lists right in your browser — with live page preview and one-click flattening.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Fill PDF Forms workspace">
+        <div id="fill-dropzone"></div>
+
+        <div id="fill-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <span class="badge badge-offline" id="fill-file-badge">No file loaded</span>
+              <span class="badge badge-scoped" id="fill-count-badge">0 fields</span>
+              <button type="button" class="btn btn-sm btn-paper" id="fill-change-file">📂 Switch PDF</button>
+              <button type="button" class="btn btn-sm btn-paper" id="fill-clear-fields">🧹 Clear Values</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-primary" id="fill-save-btn">🪶 Save Filled PDF &amp; Download</button>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <!-- Live Page Preview -->
+            <div class="studio-canvas-stage">
+              <div class="fill-preview-wrap">
+                <canvas id="fill-preview-canvas" aria-label="Live filled PDF form preview"></canvas>
+              </div>
+              <div class="fill-pager">
+                <button type="button" class="btn btn-sm btn-paper" id="fill-prev-page">◀ Prev</button>
+                <span class="mono" id="fill-page-indicator" style="font-weight:700; font-size:0.9rem;">Page 1 / 1</span>
+                <button type="button" class="btn btn-sm btn-paper" id="fill-next-page">Next ▶</button>
+              </div>
+            </div>
+
+            <!-- Form Inspector Sidebar -->
+            <aside class="barn-panel" aria-label="Detected AcroForm fields">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
+                <h3 class="mb-0">📝 Form Fields</h3>
+                <button type="button" class="btn btn-sm btn-paper" id="fill-refresh-preview">🔄 Preview</button>
+              </div>
+
+              <div id="fill-fields-list" class="fill-fields-scroll"></div>
+
+              <div class="fill-flatten-box">
+                <label class="fill-check-opt">
+                  <input id="fill-flatten-toggle" type="checkbox">
+                  <span>Flatten form fields (lock answers permanently)</span>
+                </label>
+                <p class="field-hint mb-0 mt-1">Leave unchecked to keep fields editable in Acrobat and other PDF readers.</p>
+              </div>
+
+              <div class="field-group mt-2 mb-0">
+                <label class="field-label" for="fill-filename">Output Filename</label>
+                <input id="fill-filename" class="barn-input mono" type="text" value="porkfolio-filled-form.pdf">
+              </div>
+            </aside>
+          </div>
+
+          <div id="fill-progress"></div>
+
+          <div id="fill-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="fill-result-headline">🎉 Filled form saved!</strong>
+                <p class="mb-0 text-soft" id="fill-result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="fill-download-again">⬇️ Download Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fill-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF Form Filler</span>
+        <h2 id="aeo-heading">How to fill interactive PDF forms privately without uploading</h2>
+        <p>
+          To complete an interactive PDF form without sending personal information to a third-party website, open it in <strong>PorkFolio Fill Interactive PDF Forms</strong>, fill every detected AcroForm text input, checkbox, radio group, dropdown, or option list while checking the live page preview, and click <strong>Save Filled PDF &amp; Download</strong>. Toggle <strong>Flatten</strong> if you want your entries baked permanently into the page.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Supported Fields</dt><dd>Text, Checkbox, Radio, Dropdown, List</dd></div>
+          <div class="aeo-spec-item"><dt>Live Preview</dt><dd>Real PDF.js Re-Render</dd></div>
+          <div class="aeo-spec-item"><dt>Output Option</dt><dd>Editable AcroForm or Flattened</dd></div>
+          <div class="aeo-spec-item"><dt>Privacy</dt><dd>100% Local (Zero Uploads)</dd></div>
+        </dl>
+      </section>
+
+      <!-- Friendly Step-by-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Fill a PDF Form</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Open Your Form</h3>
+            <p class="text-soft mb-0">Drop any fillable PDF into the barn doors, or click <strong>Try with a Sample Fillable PDF</strong> to generate a full 5-field-type sample form instantly.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Complete the Fields</h3>
+            <p class="text-soft mb-0">Fill out each detected field in the inspector panel and watch your answers appear right on the live PDF preview.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Save Editable or Flattened</h3>
+            <p class="text-soft mb-0">Choose whether to keep fields editable or flatten them permanently, then download your completed PDF.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Fill PDF Forms — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What if my PDF doesn’t have fillable fields yet?</summary>
+            <div class="faq-answer">
+              <p>If your PDF is a flat scan or printout, hop over to <a href="./create-pdf-forms.html">Create Fillable PDF Forms</a> to add real interactive AcroForm fields, or use <a href="./edit-pdf.html">Edit PDF Studio</a> to type text directly onto the page.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I sign the form after filling it out?</summary>
+            <div class="faq-answer">
+              <p>Yes! Save your filled PDF here (flattened or editable), then open <a href="./sign-pdf.html">Sign PDF Electronically</a> to place a crisp drawn, typed, or uploaded signature.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does PorkFolio support multi-select option lists and radio button groups?</summary>
+            <div class="faq-answer">
+              <p>Yes! PorkFolio handles all five standard <code>pdf-lib</code> AcroForm types: <code>PDFTextField</code>, <code>PDFCheckBox</code>, <code>PDFRadioGroup</code>, <code>PDFDropdown</code>, and <code>PDFOptionList</code>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are tax, banking, or government forms safe to fill here?</summary>
+            <div class="faq-answer">
+              <p>Yes. Everything runs 100% locally inside your browser tab — zero form values or PDF bytes are ever sent over the network.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/fill-pdf-forms.js"></script>
+</body>
+</html>

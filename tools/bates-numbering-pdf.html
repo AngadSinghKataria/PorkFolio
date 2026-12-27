@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Bates Numbering to PDF Free Offline — Legal Stamp | PorkFolio</title>
+  <meta name="description" content="Stamp sequential legal Bates numbers across one or multiple PDFs offline. Set prefix, suffix, zero-padded digits, live preview, and export a CSV index.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/bates-numbering-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Add Bates Numbering to PDF Free Offline | PorkFolio">
+  <meta property="og:description" content="Continuous sequential Bates stamping across multiple PDFs with custom prefix, suffix, zero-padding, live preview, and CSV index.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/bates-numbering-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Add Bates Numbering to PDF Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Legal and archival Bates numbering across multiple PDFs with zero uploads.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .bates-preview-wrap {
+      display: inline-block;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      max-width: 100%;
+    }
+    .bates-preview-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .bates-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+    .bates-sample-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 0.75rem;
+      background: var(--hay-tint);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+    }
+    .bates-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .bates-color-input {
+      width: 44px;
+      height: 36px;
+      padding: 2px;
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    .bates-check-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 0.75rem;
+    }
+    .bates-check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--barn-red);
+    }
+    .bates-queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+    .bates-queue-table th,
+    .bates-queue-table td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1.5px solid #E2D2BC;
+    }
+    .bates-queue-table th {
+      font-family: var(--font-display);
+      background: var(--wood-plank);
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .bates-queue-table tr.is-active-row {
+      background: var(--hay-tint);
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Add Bates Numbering to PDF",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/bates-numbering-pdf.html",
+        "description": "Free offline legal and archival Bates numbering stamper supporting multi-PDF continuous sequential codes, zero-padded digits, live preview, and CSV index export.",
+        "featureList": [
+          "Continuous sequential Bates numbering across multiple PDF files",
+          "Custom prefix, suffix, zero-padded digit count, and starting number",
+          "6 stamp positions with optional opaque white backing box",
+          "Live PDF page preview and Bates range schedule table",
+          "One-click CSV Bates index export and 100% browser-local privacy"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to add Bates numbering to PDFs offline",
+        "description": "Stamp sequential legal Bates codes across one or more PDF files locally using PorkFolio.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Queue one or multiple PDF exhibits",
+            "text": "Drop your PDF files into the barn doors (or click Try with 2 Sample Exhibits) and arrange their exact discovery order."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Configure prefix, digits, and position",
+            "text": "Set your prefix (e.g. FARM-), zero-padded digits, starting number, suffix, corner position, and inspect the live preview."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Stamp PDFs and download CSV index",
+            "text": "Click Stamp Bates Numbers to download your stamped PDF (or ZIP bundle for multiple files) plus an optional CSV Bates index log."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Bates numbering continue seamlessly across multiple PDF files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. If Exhibit A ends on FARM-0002, Exhibit B automatically starts on FARM-0003. You can reorder files at any time and watch the range schedule update live."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are sensitive legal discovery PDFs uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. PorkFolio stamps every Bates code locally inside your browser using vendored pdf-lib and JSZip. Confidential case files never leave your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export a CSV Bates index log of every stamped file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click Export CSV Index to download a ready-to-open spreadsheet listing every file's start code, end code, and page-by-page Bates mapping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep Bates codes readable on dark or busy scans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the White Background Pill option checked so each Bates code is printed inside a crisp opaque white badge over the page margin."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Stamp & Layout",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=stamp#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Add Bates Numbering",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/bates-numbering-pdf.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Add Bates Numbering tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">Multi-PDF Legal Discovery</span>
+          </div>
+          <h1 id="tool-title">Add Bates Numbering</h1>
+          <p class="tool-hero-lead">
+            Stamp sequential legal &amp; archival Bates codes like <code>FARM-0001</code> continuously across one or dozens of PDF exhibits — plus export a clean CSV index with zero uploads.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Bates Numbering workspace">
+        <div id="bates-dropzone"></div>
+
+        <div id="bates-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="bates-add-more">➕ Add More PDFs</button>
+              <button type="button" class="btn btn-sm btn-paper" id="bates-export-csv">📊 Export CSV Index</button>
+              <button type="button" class="btn btn-sm btn-paper" id="bates-clear-all">🧹 Clear All</button>
+            </div>
+            <div class="toolbar-group">
+              <span class="badge badge-offline" id="bates-summary-badge">0 files · 0 pages</span>
+              <button type="button" class="btn btn-primary" id="bates-apply-btn">⚖️ Stamp Bates Numbers</button>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <!-- Left: Preview + File Queue Table -->
+            <div>
+              <div class="studio-canvas-stage">
+                <div class="bates-preview-wrap">
+                  <canvas id="bates-preview-canvas" aria-label="Live Bates stamp preview"></canvas>
+                </div>
+                <div class="bates-pager">
+                  <button type="button" class="btn btn-sm btn-paper" id="bates-prev-page">◀ Prev Page</button>
+                  <span class="mono" id="bates-page-indicator" style="font-weight:700; font-size:0.88rem;">File 1 · Page 1 / 1</span>
+                  <button type="button" class="btn btn-sm btn-paper" id="bates-next-page">Next Page ▶</button>
+                </div>
+              </div>
+
+              <div class="barn-panel mt-2" style="overflow-x:auto;">
+                <h3 style="margin-bottom:0.35rem;">📋 Exhibit Order &amp; Live Bates Schedule</h3>
+                <p class="field-hint mb-0">Numbers flow continuously from top to bottom. Click any row to preview its pages.</p>
+                <table class="bates-queue-table" aria-label="Bates numbering file schedule">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>PDF File</th>
+                      <th>Pages</th>
+                      <th>Bates Range</th>
+                      <th>Order</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bates-queue-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Bates Stamp Configuration -->
+            <aside class="barn-panel" aria-label="Bates numbering options">
+              <div class="field-group">
+                <span class="field-label">First Code Preview</span>
+                <div><span class="bates-sample-pill" id="bates-live-sample">FARM-0001</span></div>
+              </div>
+
+              <div class="bates-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="bates-prefix">Prefix</label>
+                  <input id="bates-prefix" class="barn-input mono" type="text" value="FARM-" maxlength="32">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bates-suffix">Suffix</label>
+                  <input id="bates-suffix" class="barn-input mono" type="text" placeholder="Optional" maxlength="32">
+                </div>
+              </div>
+
+              <div class="bates-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="bates-start">Start Number</label>
+                  <input id="bates-start" class="barn-input mono" type="number" min="0" max="99999999" value="1">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bates-digits">Digits (Zero-Pad)</label>
+                  <select id="bates-digits" class="barn-select mono">
+                    <option value="3">3 (001)</option>
+                    <option value="4" selected>4 (0001)</option>
+                    <option value="5">5 (00001)</option>
+                    <option value="6">6 (000001)</option>
+                    <option value="7">7 (0000001)</option>
+                    <option value="8">8 (00000001)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="bates-position">Stamp Position</label>
+                <select id="bates-position" class="barn-select">
+                  <option value="bottom-right" selected>Bottom Right (Legal Standard)</option>
+                  <option value="bottom-center">Bottom Center</option>
+                  <option value="bottom-left">Bottom Left</option>
+                  <option value="top-right">Top Right</option>
+                  <option value="top-center">Top Center</option>
+                  <option value="top-left">Top Left</option>
+                </select>
+              </div>
+
+              <div class="bates-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="bates-font">Font</label>
+                  <select id="bates-font" class="barn-select">
+                    <option value="CourierBold" selected>Courier Bold</option>
+                    <option value="HelveticaBold">Helvetica Bold</option>
+                    <option value="Helvetica">Helvetica</option>
+                    <option value="TimesRoman">Times Roman</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bates-size">Size: <span id="bates-size-val" class="mono">10</span>pt</label>
+                  <input id="bates-size" class="barn-range" type="range" min="7" max="20" value="10">
+                </div>
+              </div>
+
+              <div class="bates-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="bates-margin">Margin: <span id="bates-margin-val" class="mono">22</span>pt</label>
+                  <input id="bates-margin" class="barn-range" type="range" min="10" max="64" value="22">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bates-color">Ink Color</label>
+                  <div style="display:flex; align-items:center; gap:0.45rem;">
+                    <input id="bates-color" class="bates-color-input" type="color" value="#1D1D1D">
+                    <span id="bates-color-hex" class="mono" style="font-weight:700; font-size:0.8rem;">#1D1D1D</span>
+                  </div>
+                </div>
+              </div>
+
+              <label class="bates-check-row">
+                <input id="bates-white-bg" type="checkbox" checked>
+                <span>Add white background pill for legibility</span>
+              </label>
+
+              <div class="field-group mb-0">
+                <label class="field-label" for="bates-output-mode">Multi-File Output</label>
+                <select id="bates-output-mode" class="barn-select">
+                  <option value="zip" selected>Separate Stamped PDFs (ZIP + CSV)</option>
+                  <option value="merged">Single Combined Stamped PDF</option>
+                </select>
+              </div>
+            </aside>
+          </div>
+
+          <div id="bates-progress"></div>
+
+          <div id="bates-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="bates-result-headline">🎉 Bates stamping complete!</strong>
+                <p class="mb-0 text-soft" id="bates-result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="bates-download-again">⬇️ Download Output Again</button>
+                <button type="button" class="btn btn-paper" id="bates-result-csv">📊 Download CSV Index</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bates-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline Legal Bates Stamper</span>
+        <h2 id="aeo-heading">How to add sequential Bates numbers to multiple PDFs privately</h2>
+        <p>
+          To Bates-stamp legal discovery exhibits without uploading privileged case files, drop one or more PDFs into <strong>PorkFolio Add Bates Numbering</strong>, order your exhibits, configure prefix, suffix, zero-padded digits, and starting number, and click <strong>Stamp Bates Numbers</strong>. Your browser numbers every page continuously and can export both the stamped PDFs and a CSV Bates index locally.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Multi-File Sequence</dt><dd>Continuous Across All PDFs</dd></div>
+          <div class="aeo-spec-item"><dt>Padding</dt><dd>3 to 8 Zero-Padded Digits</dd></div>
+          <div class="aeo-spec-item"><dt>Index Export</dt><dd>CSV Bates Schedule Included</dd></div>
+          <div class="aeo-spec-item"><dt>Privacy</dt><dd>100% Local (Privileged-Safe)</dd></div>
+        </dl>
+      </section>
+
+      <!-- Friendly Step-by-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Bates-Stamp PDFs</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Load One or More Exhibits</h3>
+            <p class="text-soft mb-0">Drop your case PDFs into the barn doors or click <strong>Try with 2 Sample Exhibits</strong> to see continuous numbering in action.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Set Code Format &amp; Order</h3>
+            <p class="text-soft mb-0">Pick your prefix, suffix, zero-padding, starting number, and corner position while checking the live range schedule.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Stamp &amp; Export Index</h3>
+            <p class="text-soft mb-0">Click <strong>Stamp Bates Numbers</strong> to download stamped PDFs (separate ZIP or single combined PDF) plus an optional CSV index.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Bates Numbering — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is it safe to Bates-stamp confidential legal exhibits in PorkFolio?</summary>
+            <div class="faq-answer">
+              <p>Yes. Every byte stays strictly inside your browser's local memory — zero files ever touch an external server, making PorkFolio safe for privileged discovery productions.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I get each exhibit back as its own stamped PDF instead of one merged file?</summary>
+            <div class="faq-answer">
+              <p>Yes! Leave <strong>Multi-File Output</strong> on <strong>Separate Stamped PDFs (ZIP + CSV)</strong> to receive a ZIP archive containing every individual exhibit stamped in continuous sequence alongside a <code>bates-index.csv</code> log.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Should I redact sensitive data before or after Bates stamping?</summary>
+            <div class="faq-answer">
+              <p>Always redact first! Use our <a href="./redact-pdf.html">Permanently Redact PDF</a> stall to burn away sensitive text, then stamp your final Bates sequence here.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I only load a single PDF?</summary>
+            <div class="faq-answer">
+              <p>When you load one PDF, PorkFolio downloads your freshly stamped <code>.pdf</code> directly (no ZIP wrapper needed), and you can still download the CSV index anytime.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/bates-numbering-pdf.js"></script>
+</body>
+</html>
