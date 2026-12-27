@@ -1,0 +1,2473 @@
+/* ==========================================================================
+   PorkFolio — Unorthodox Cartoon Rustic & Woodcut Storybook Components
+   ========================================================================== */
+
+/* ---- Weathered Timber Barn-Beam Marquee Header ---- */
+.barn-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--timber-dark);
+  background-image:
+    radial-gradient(circle, #140D09 3px, #7A583E 3.5px, #140D09 4.5px, transparent 5px),
+    radial-gradient(circle, #140D09 3px, #7A583E 3.5px, #140D09 4.5px, transparent 5px),
+    var(--timber-beam-bg);
+  background-position: 18px center, calc(100% - 18px) center, 0 0;
+  background-size: 12px 12px, 12px 12px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+  border-bottom: 3.5px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(29, 21, 16, 0.28);
+}
+
+/* Carved Woodcut Bunting / Scalloped Eaves Edge along Beam Bottom */
+.barn-header::after {
+  content: "";
+  display: block;
+  height: 7px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--barn-red) 0 22px,
+    var(--ink) 22px 24px,
+    var(--hay-bright) 24px 42px,
+    var(--ink) 42px 44px,
+    var(--pasture) 44px 66px,
+    var(--ink) 66px 68px
+  );
+  border-top: 2px solid var(--ink);
+}
+
+.barn-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-height: 62px;
+  padding: 0.38rem 0;
+}
+
+.barn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--paper-bright);
+  flex-shrink: 0;
+}
+
+.barn-brand:hover {
+  color: var(--hay-bright);
+}
+
+.barn-brand-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+.barn-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.barn-brand-name {
+  font-family: var(--font-woodcut);
+  font-size: 1.42rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--paper-bright);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.barn-brand-tag {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--hay-bright);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Hanging Parchment Privacy Luggage-Tag */
+.privacy-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
+  color: var(--pasture-dark);
+  border: 2.5px solid var(--ink);
+  outline: 1px dashed var(--pasture-dark);
+  outline-offset: -5px;
+  border-radius: 3px;
+  padding: 0.3rem 0.85rem 0.3rem 0.68rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: rotate(-0.8deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.privacy-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--timber-dark);
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.barn-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.barn-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.78rem;
+  border-radius: 2px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 3px 0 var(--ink);
+  transform-origin: top center;
+  white-space: nowrap;
+  transition: transform 0.14s steps(3, end), background-color 0.12s steps(2, end);
+}
+
+.barn-nav-link:hover {
+  background-color: var(--hay-bright);
+  color: var(--ink);
+}
+
+.barn-nav-link[aria-current="page"] {
+  background-color: var(--barn-red);
+  background-image: var(--hatch-fine);
+  color: var(--paper-bright);
+}
+
+/* Distinct Carved-Timber PorkFolio Studio Navbar Button */
+.barn-studio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--hay-bright);
+  background-image: var(--hatch-fine);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.82rem;
+  border-radius: 2px;
+  border: 2.5px solid var(--ink);
+  outline: 1px dashed rgba(29, 21, 16, 0.45);
+  outline-offset: -4px;
+  box-shadow: 2px 3px 0 var(--ink);
+  white-space: nowrap;
+  transition: transform 0.1s steps(2, end), background-color 0.1s steps(2, end);
+}
+
+.barn-studio-btn:hover {
+  background-color: var(--paper-bright);
+  color: var(--barn-red);
+  transform: translateY(-1px);
+}
+
+.barn-studio-btn[aria-current="page"] {
+  background-color: var(--barn-red);
+  color: var(--paper-bright);
+  outline-color: rgba(247, 238, 219, 0.55);
+}
+
+/* Dedicated PorkFolio Studio Showcase Section on Homepage (distinct from Pig Pens) */
+.studio-showcase {
+  margin: 1.75rem 0 0.75rem;
+  background-color: var(--timber-dark);
+  background-image:
+    radial-gradient(circle, #140D09 3px, #8B6544 3.5px, #140D09 4.8px, transparent 5.2px),
+    radial-gradient(circle, #140D09 3px, #8B6544 3.5px, #140D09 4.8px, transparent 5.2px),
+    var(--timber-beam-bg);
+  background-position: 16px 16px, calc(100% - 16px) 16px, 0 0;
+  background-size: 12px 12px, 12px 12px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+  border: 3.5px solid var(--ink);
+  outline: 2px dashed rgba(217, 160, 60, 0.55);
+  outline-offset: -9px;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.65rem 1.85rem;
+  color: var(--paper-bright);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.45rem;
+}
+
+.studio-showcase-seal {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--hay-tint);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.studio-showcase-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--barn-red);
+  color: var(--paper-bright);
+  border: 2px solid var(--ink);
+  padding: 0.16rem 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.studio-showcase h2 {
+  color: var(--hay-bright);
+  text-shadow: 2px 2px 0 var(--ink);
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.studio-showcase p {
+  color: #ECDDC5;
+  margin-bottom: 0.6rem;
+  font-size: 0.94rem;
+}
+
+.studio-showcase-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.studio-showcase-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(247, 238, 219, 0.14);
+  color: var(--paper-bright);
+  border: 1.5px solid rgba(217, 160, 60, 0.65);
+  padding: 0.16rem 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .studio-showcase {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 1.35rem 1.2rem;
+  }
+  .studio-showcase-pills {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .barn-top-actions .barn-studio-btn {
+    display: none;
+  }
+}
+
+/* Second Carved Timber Menu Rail — All 7 Grouped Tool Dropdowns (Desktop >= 1024px) */
+.barn-menu-rail {
+  background-color: #492A17;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 240, 215, 0.04) 0 2px,
+    transparent 2px 26px
+  );
+  border-top: 2px solid var(--ink);
+}
+
+.barn-dd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.34rem 0;
+}
+
+.nav-dd {
+  position: relative;
+}
+
+.nav-dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--ink);
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.3rem 0.62rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.1s steps(2, end), transform 0.1s steps(2, end);
+}
+
+.nav-dd-trigger:hover,
+.nav-dd.is-open .nav-dd-trigger {
+  background-color: var(--hay-bright);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.nav-dd-trigger.has-active {
+  background-color: var(--barn-red);
+  background-image: var(--hatch-fine);
+  color: var(--paper-bright);
+}
+
+.nav-dd-caret {
+  font-size: 0.68rem;
+  line-height: 1;
+  transition: transform 0.12s steps(2, end);
+}
+
+.nav-dd.is-open .nav-dd-caret {
+  transform: rotate(180deg);
+}
+
+/* Rustic Woodcut Parchment Dropdown Panel */
+.nav-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 268px;
+  max-width: min(310px, calc(100vw - 24px));
+  max-height: min(70vh, 460px);
+  overflow-y: auto;
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
+  border: 2.5px solid var(--ink);
+  outline: 1px solid rgba(29, 21, 16, 0.3);
+  outline-offset: -5px;
+  border-radius: 3px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 0.45rem;
+  z-index: 120;
+  display: none;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.nav-dd.align-right .nav-dd-menu {
+  left: auto;
+  right: 0;
+}
+
+.nav-dd.is-open .nav-dd-menu {
+  display: flex;
+}
+
+.nav-dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 700;
+  padding: 0.36rem 0.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  transition: background-color 0.08s steps(2, end), border-color 0.08s steps(2, end);
+}
+
+.nav-dd-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.nav-dd-item-left span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-dd-item:hover {
+  background-color: var(--hay-tint);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.nav-dd-item.is-current {
+  background-color: var(--barn-red);
+  border-color: var(--ink);
+  color: var(--paper-bright);
+}
+
+.nav-dd-item.is-current .pen-tag {
+  background: var(--hay-bright);
+  color: var(--ink);
+}
+
+/* Mobile Stalls Toggle & Collapsible Woodcut Drawer (< 1024px) */
+.nav-toggle {
+  display: none;
+  background: var(--hay-bright);
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.42rem 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.barn-mobile-drawer {
+  display: none;
+  background-color: var(--timber-dark);
+  border-top: 2px solid var(--ink);
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem 1.15rem;
+}
+
+.barn-mobile-drawer.is-open {
+  display: block;
+}
+
+.mob-dd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  margin-top: 0.6rem;
+}
+
+.mob-dd-group {
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.mob-dd-group summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.58rem 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  color: var(--ink);
+}
+
+.mob-dd-group summary::-webkit-details-marker { display: none; }
+
+.mob-dd-group[open] summary {
+  background-color: var(--barn-red);
+  background-image: var(--hatch-fine);
+  color: var(--paper-bright);
+  border-bottom: 2px solid var(--ink);
+}
+
+.mob-dd-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.45rem;
+}
+
+@media (max-width: 1120px) {
+  .nav-dd-trigger {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.46rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .barn-menu-rail,
+  .barn-desktop-home-btn {
+    display: none !important;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+}
+
+/* ---- Carved Woodblock & Rubber-Stamp Press Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  padding: 0.72rem 1.32rem;
+  border: var(--border-ink);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px rgba(251, 246, 234, 0.28),
+    inset 0 -3px 0 rgba(29, 21, 16, 0.18),
+    4px 4px 0 var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--paper-bright);
+  background-image:
+    radial-gradient(circle, rgba(29, 21, 16, 0.35) 1.4px, transparent 1.6px),
+    radial-gradient(circle, rgba(29, 21, 16, 0.35) 1.4px, transparent 1.6px),
+    var(--hatch-fine);
+  background-position: 6px 6px, calc(100% - 6px) 6px, 0 0;
+  background-size: 5px 5px, 5px 5px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+  transition: transform 0.09s steps(2, end), box-shadow 0.09s steps(2, end), background-color 0.12s steps(2, end);
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -2px) rotate(-0.4deg);
+  box-shadow:
+    inset 0 0 0 2px rgba(251, 246, 234, 0.38),
+    inset 0 -3px 0 rgba(29, 21, 16, 0.2),
+    5px 6px 0 var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(3px, 3px) scale(0.98, 0.96);
+  box-shadow:
+    inset 0 0 0 2px rgba(29, 21, 16, 0.25),
+    1px 1px 0 var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-primary {
+  background-color: var(--pasture);
+  color: var(--paper-bright);
+  text-shadow: 1px 1px 0 rgba(29, 21, 16, 0.55);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--pasture-dark);
+  color: var(--paper-bright);
+}
+
+.btn-barn {
+  background-color: var(--barn-red);
+  color: var(--paper-bright);
+  text-shadow: 1px 1px 0 rgba(29, 21, 16, 0.55);
+}
+.btn-barn:hover:not(:disabled) {
+  background-color: var(--barn-red-dark);
+  color: var(--paper-bright);
+}
+
+.btn-hay {
+  background-color: var(--hay-bright);
+  color: var(--ink);
+}
+.btn-hay:hover:not(:disabled) {
+  background-color: var(--hay-gold);
+  color: var(--ink);
+}
+
+.btn-pig {
+  background-color: var(--pig-cheek);
+  color: var(--paper-bright);
+  text-shadow: 1px 1px 0 rgba(29, 21, 16, 0.45);
+}
+.btn-pig:hover:not(:disabled) {
+  background-color: var(--barn-red-dark);
+  color: var(--paper-bright);
+}
+
+.btn-paper {
+  background-color: var(--paper-bright);
+  color: var(--ink);
+}
+.btn-paper:hover:not(:disabled) {
+  background-color: var(--wood-plank);
+  color: var(--ink);
+}
+
+.btn-sm {
+  font-size: 0.83rem;
+  padding: 0.44rem 0.82rem;
+  box-shadow: inset 0 0 0 1px rgba(251, 246, 234, 0.25), 2px 2px 0 var(--ink);
+}
+
+.btn-lg {
+  font-size: 1.06rem;
+  padding: 0.88rem 1.68rem;
+}
+
+.btn-icon {
+  padding: 0.42rem 0.58rem;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+/* ---- Rubber-Stamped Ink Badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.24rem 0.6rem;
+  border-radius: 2px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(29, 21, 16, 0.25);
+  line-height: 1.2;
+}
+
+.badge-offline { background: var(--pasture-tint); color: var(--pasture-dark); border-color: var(--pasture-dark); }
+.badge-bonus { background: var(--pig-tint); color: var(--barn-red-dark); border-color: var(--barn-red-dark); }
+.badge-scoped { background: var(--hay-tint); color: var(--ink); border-color: var(--wood); }
+.badge-wasm { background: #E4DEC9; color: #3D2B1F; border-color: var(--ink); }
+
+/* ---- Carved Timber Breadcrumb Signpost ---- */
+.breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 1rem 0 0.85rem;
+  padding: 0.34rem 1.1rem 0.34rem 0.78rem;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+}
+
+.breadcrumb a {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--barn-red);
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  color: var(--wood);
+  user-select: none;
+}
+
+/* ---- FULL-BLEED CARTOON WOODCUT FARMSTEAD PANORAMA HERO (Homepage) ---- */
+.farmstead-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #F2E4C8;
+  border-bottom: 4px solid var(--ink);
+  min-height: 465px;
+  display: flex;
+  align-items: center;
+}
+
+.farmstead-panorama-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.farmstead-panorama-bg .panorama-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.farmstead-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2.35rem 0 3.1rem;
+  max-width: 630px;
+}
+
+/* Hand-Carved Swallowtail Woodcut Ribbon Banner */
+.woodcut-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--barn-red);
+  background-image: var(--hatch-fine);
+  color: var(--paper-bright);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.45rem 1.45rem;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 1rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 10px 50%);
+}
+
+.farmstead-hero h1 {
+  font-size: clamp(2rem, 4.1vw, 3.05rem);
+  line-height: 1.14;
+  color: var(--ink);
+  text-shadow:
+    2px 2px 0 var(--paper-bright),
+    -1px -1px 0 var(--paper-bright),
+    4px 4px 0 rgba(29, 21, 16, 0.22);
+  margin-bottom: 0.85rem;
+}
+
+.farmstead-hero-lead {
+  display: inline-block;
+  background: rgba(247, 238, 219, 0.92);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.68rem 1rem;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  max-width: 54ch;
+}
+
+/* Carved Wooden Feed-Trough Search Signboard */
+.feed-trough-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  background-color: var(--timber-mid);
+  background-image: var(--timber-beam-bg);
+  border: 3px solid var(--ink);
+  padding: 0.58rem;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.feed-trough-search input {
+  flex: 1;
+  min-width: 215px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper-bright);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  padding: 0.6rem 0.85rem;
+  color: var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(29, 21, 16, 0.14);
+}
+
+.feed-trough-search input:focus {
+  outline: none;
+  border-color: var(--hay-bright);
+}
+
+/* ---- Split-Rail Fence County-Fair Quick-Ticket Strip ---- */
+.fence-rail-bar {
+  background-color: var(--timber-warm);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(255, 240, 215, 0.08) 0 2px, transparent 2px 10px),
+    linear-gradient(180deg, #8B5B35 0%, #6B4223 100%);
+  border-bottom: 3.5px solid var(--ink);
+  padding: 0.85rem 0;
+  box-shadow: 0 4px 0 rgba(29, 21, 16, 0.16);
+}
+
+.fence-rail-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fence-rail-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--paper-bright);
+  font-family: var(--font-woodcut);
+  font-size: 0.95rem;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.ticket-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* Notched County-Fair Wooden Ticket */
+.wood-ticket {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.44rem 0.95rem;
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s steps(2, end), background-color 0.1s steps(2, end);
+}
+
+.wood-ticket:hover {
+  transform: translate(-1px, -2px) rotate(-1deg);
+  background-color: var(--hay-bright);
+  color: var(--ink);
+}
+
+.wood-ticket.is-red {
+  background-color: var(--barn-red);
+  color: var(--paper-bright);
+}
+.wood-ticket.is-red:hover {
+  background-color: var(--barn-red-dark);
+  color: var(--paper-bright);
+}
+
+/* ---- Notched Picket-Fence Category Slats ---- */
+.stall-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.4rem 0 1.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 4px solid var(--timber-dark);
+}
+
+.stall-tab {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.83rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.72rem 0.92rem 0.44rem;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s steps(2, end), background-color 0.1s steps(2, end);
+}
+
+/* Punched hanging nail hole at top of each wooden slat */
+.stall-tab::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.stall-tab:hover {
+  transform: translateY(-2px) rotate(-0.8deg);
+  background-color: var(--hay-bright);
+}
+
+.stall-tab.is-active {
+  background-color: var(--barn-red);
+  background-image: var(--hatch-fine);
+  color: var(--paper-bright);
+  transform: translateY(-2px);
+}
+
+.stall-tab.is-active::before {
+  background: var(--hay-bright);
+}
+
+/* ---- COMPACT CARTOON WOODCUT PIG PENS DIRECTORY ---- */
+.pig-pens-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 1.25rem;
+  align-items: start;
+  padding-top: 0.65rem;
+}
+
+.pig-pen {
+  position: relative;
+  background-color: #E7D5B0;
+  /* Straw-bedding pen floor cross-hatch */
+  background-image:
+    repeating-linear-gradient(-38deg, rgba(138, 94, 59, 0.11) 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(42deg, rgba(196, 136, 41, 0.1) 0 1.5px, transparent 1.5px 11px);
+  /* Wooden split-rail fence border */
+  border: 5px solid var(--timber-warm);
+  outline: 2.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 6px rgba(92, 58, 33, 0.18),
+    5px 5px 0 var(--ink);
+  padding: 0.8rem 0.8rem 0.85rem;
+  margin-top: 0.55rem;
+}
+
+.pig-pen.is-wide,
+.pig-pen.is-solo {
+  grid-column: 1 / -1;
+}
+
+/* Carved Wooden Corner Fence Posts (4 corners, flush with timber rail) */
+.pen-post {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background-color: var(--timber-dark);
+  background-image: radial-gradient(circle at center, #B99268 1.5px, var(--timber-dark) 2px);
+  border: 2.5px solid var(--ink);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+  z-index: 4;
+  pointer-events: none;
+}
+.pen-post-tl { top: -4px; left: 0; }
+.pen-post-tr { top: -4px; right: 0; }
+.pen-post-bl { bottom: -4px; left: 0; }
+.pen-post-br { bottom: -4px; right: 0; }
+
+/* Nailed Wooden Pen Gate Signboard along the Top Rail */
+.pig-pen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin: -1.45rem 0.35rem 0.72rem;
+  padding: 0.36rem 0.8rem 0.36rem 0.55rem;
+  background-color: var(--timber-mid);
+  background-image:
+    radial-gradient(circle, #140D09 2px, #9B7450 2.5px, #140D09 3.5px, transparent 4px),
+    radial-gradient(circle, #140D09 2px, #9B7450 2.5px, #140D09 3.5px, transparent 4px),
+    var(--timber-beam-bg);
+  background-position: 8px center, calc(100% - 8px) center, 0 0;
+  background-size: 8px 8px, 8px 8px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  position: relative;
+  z-index: 3;
+}
+
+.pig-pen-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-left: 0.55rem;
+}
+
+.pig-pen-peeker {
+  width: 36px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--hay-tint);
+  border: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: -8px 0 -4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.pig-pen-peeker svg {
+  width: 34px;
+  height: 32px;
+}
+
+.pig-pen-title {
+  margin: 0;
+  font-family: var(--font-woodcut);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--paper-bright);
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pig-pen-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--hay-bright);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.14rem 0.48rem;
+  margin-right: 0.55rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Compact Tile Grid Inside Each Pig Pen */
+.pig-pen-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.42rem 0.35rem;
+}
+
+.pig-pen.is-wide .pig-pen-tiles,
+.pig-pen.is-solo .pig-pen-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Cartoon Woodcut Pig-Shaped Tool Card (reserved gutters keep zero neighbor overlap!) */
+.tool-card.pen-tile.pig-card {
+  position: relative;
+  display: block;
+  padding: 9px 15px 9px 14px;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  min-width: 0;
+}
+
+.tool-card.pen-tile.pig-card:nth-child(odd),
+.tool-card.pen-tile.pig-card:nth-child(even) {
+  transform: none;
+}
+
+.pig-ears-svg {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 34px;
+  height: 11px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pig-snout-svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 22px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pig-tail-svg {
+  position: absolute;
+  right: 0;
+  top: 46%;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  width: 16px;
+  height: 16px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pig-hooves-svg {
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  width: calc(100% - 32px);
+  height: 10px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Plump Woodcut Pig Belly */
+.pig-belly {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.42rem;
+  background-color: #FAF0E4;
+  background-image:
+    radial-gradient(circle at 8% 35%, rgba(216, 137, 119, 0.22) 0 18%, transparent 50%),
+    var(--hatch-fine);
+  border: 2.3px solid var(--ink);
+  border-radius: 18px / 16px;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  padding: 0.36rem 0.56rem 0.36rem 0.52rem;
+  transition: transform 0.09s steps(2, end), box-shadow 0.09s steps(2, end), background-color 0.09s steps(2, end);
+}
+
+.tool-card.pen-tile.pig-card:hover .pig-belly {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+  background-color: #F6DFC5;
+}
+
+.tool-card.pen-tile.pig-card:active .pig-belly {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.pen-tile-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pig-tint);
+  border: 1.8px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pen-tile-icon svg {
+  width: 23px;
+  height: 22px;
+}
+
+.pen-tile-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+}
+
+.pen-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.26rem;
+  min-width: 0;
+}
+
+.pen-tile-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pen-tile-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny Compact Ink Tag (BONUS / WASM / SCOPED only) */
+.pen-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.06rem 0.3rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.pen-tag-bonus { background: var(--barn-red); color: var(--paper-bright); }
+.pen-tag-wasm { background: #3D2B1F; color: var(--hay-bright); }
+.pen-tag-scoped { background: var(--hay-tint); color: var(--ink); }
+
+/* Keep legacy .tool-grid styles for fallback/noscript */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 1023px) {
+  .pig-pens-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .pig-pen.is-wide .pig-pen-tiles,
+  .pig-pen.is-solo .pig-pen-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stall-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0.9rem 0 1.25rem;
+    padding-bottom: 0.65rem;
+    gap: 0.42rem;
+  }
+  .stall-tab {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    padding: 0.62rem 0.72rem 0.38rem;
+  }
+  .pig-pen {
+    padding: 0.7rem 0.55rem 0.72rem;
+  }
+  .pig-pen-tiles,
+  .pig-pen.is-wide .pig-pen-tiles,
+  .pig-pen.is-solo .pig-pen-tiles {
+    grid-template-columns: 1fr;
+    gap: 0.42rem;
+  }
+  .pig-pen-header {
+    margin: -1.35rem 0.15rem 0.6rem;
+    padding: 0.32rem 0.55rem 0.32rem 0.4rem;
+  }
+  .pig-pen-title {
+    font-size: 0.88rem;
+  }
+}
+
+/* ---- RUSTIC TIMBER WORKBENCH FOR ALL 42 TOOL PAGES ---- */
+.tool-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, var(--ink) 3px, #8B6544 3.5px, var(--ink) 4.8px, transparent 5.2px),
+    radial-gradient(circle, var(--ink) 3px, #8B6544 3.5px, var(--ink) 4.8px, transparent 5.2px),
+    var(--hatch-cross);
+  background-position: 14px 22px, calc(100% - 14px) 22px, 0 0;
+  background-size: 12px 12px, 12px 12px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+  border: 3px solid var(--ink);
+  border-top: 14px solid var(--timber-dark);
+  outline: 1.5px solid var(--ink);
+  outline-offset: -7px;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.5rem 1.85rem;
+  margin-bottom: 1.65rem;
+  position: relative;
+}
+
+.tool-hero-mascot {
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+  background-color: var(--hay-tint);
+  background-image: var(--hatch-fine);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.tool-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tool-hero h1 {
+  margin-bottom: 0.38rem;
+  font-size: clamp(1.55rem, 2.9vw, 2.25rem);
+}
+
+.tool-hero-lead {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  margin-bottom: 0;
+  max-width: 68ch;
+}
+
+/* Timber Workbench Workspace Card */
+.barn-card {
+  background-color: var(--paper);
+  background-image:
+    /* Four wrought-iron corner bolt studs */
+    radial-gradient(circle, var(--ink) 2.8px, #8B6544 3.3px, var(--ink) 4.4px, transparent 4.8px),
+    radial-gradient(circle, var(--ink) 2.8px, #8B6544 3.3px, var(--ink) 4.4px, transparent 4.8px),
+    radial-gradient(circle, var(--ink) 2.8px, #8B6544 3.3px, var(--ink) 4.4px, transparent 4.8px),
+    radial-gradient(circle, var(--ink) 2.8px, #8B6544 3.3px, var(--ink) 4.4px, transparent 4.8px),
+    var(--hatch-fine);
+  background-position: 12px 12px, calc(100% - 12px) 12px, 12px calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), 0 0;
+  background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  border: 3px solid var(--ink);
+  border-top: 10px solid var(--timber-mid);
+  outline: 1px solid rgba(29, 21, 16, 0.36);
+  outline-offset: -7px;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.7rem;
+}
+
+.barn-panel {
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  border: var(--border-ink);
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+.wood-banner {
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: var(--border-ink);
+  outline: 1px solid rgba(92, 58, 33, 0.45);
+  outline-offset: -5px;
+  border-radius: 3px;
+  padding: 0.95rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Honest Scope Callout (Category B tools) */
+.scope-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background-color: var(--hay-tint);
+  background-image: var(--hatch-fine);
+  border: var(--border-ink);
+  border-left: 8px solid var(--barn-red);
+  border-radius: 2px;
+  padding: 0.92rem 1.15rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.scope-notice-icon {
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.scope-notice strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+/* ---- 3D DOUBLE RED-TIMBER BARN DOOR DROPZONE ---- */
+.barn-dropzone {
+  position: relative;
+  background-color: var(--paper-bright);
+  background-image:
+    var(--hatch-cross),
+    linear-gradient(180deg, #FBF6EA 0%, #ECDAC0 100%);
+  border: 3px dashed var(--timber-warm);
+  outline: 2.5px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 3px;
+  padding: 2.2rem 1.5rem 2rem;
+  text-align: center;
+  transition: border-color 0.14s steps(2, end), background-color 0.14s steps(2, end), transform 0.14s steps(2, end);
+  cursor: pointer;
+  overflow: hidden;
+  margin: 6px;
+}
+
+.barn-dropzone:hover {
+  border-color: var(--barn-red);
+  background-color: #F6E5D3;
+}
+
+.barn-dropzone.is-dragover {
+  border-style: solid;
+  border-color: var(--pasture-dark);
+  background-color: var(--pasture-tint);
+  transform: scale(1.008);
+  box-shadow: inset 0 0 0 4px rgba(62, 92, 58, 0.25);
+}
+
+.barn-door-stage {
+  position: relative;
+  width: 204px;
+  height: 142px;
+  margin: 0.75rem auto 1.2rem;
+  perspective: 580px;
+}
+
+.barn-door-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #27150C;
+  border: 3.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: visible;
+}
+
+/* Pitched Timber Gable Roof Cap over Dropzone Barn Doors */
+.barn-roof-cap {
+  position: absolute;
+  top: -30px;
+  left: -18px;
+  right: -18px;
+  height: 34px;
+  background-color: var(--timber-dark);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(247, 238, 219, 0.12) 0 2px,
+    transparent 2px 16px
+  );
+  border: 3px solid var(--ink);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  box-shadow: 3px 3px 0 var(--ink);
+  z-index: 4;
+}
+
+.barn-door-interior {
+  position: absolute;
+  inset: 4px;
+  background: radial-gradient(circle at 50% 45%, #FBF0C9 0%, #DFB35B 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.barn-door-interior svg {
+  width: 112px;
+  height: 106px;
+  transform: translateY(14px);
+  transition: transform 0.28s steps(4, end);
+}
+
+.barn-dropzone:hover .barn-door-interior svg,
+.barn-dropzone.is-dragover .barn-door-interior svg {
+  transform: translateY(2px) scale(1.06);
+}
+
+/* Double Red-Timber Doors with Plank Grooves, X-Bracing, Iron Hinges & Ring Latches */
+.barn-door-leaf {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: calc(50% - 4px);
+  background-color: var(--barn-red);
+  background-image:
+    /* Wrought-iron top & bottom strap hinges */
+    linear-gradient(180deg, transparent 15%, var(--ink) 15%, var(--ink) 22%, transparent 22%, transparent 78%, var(--ink) 78%, var(--ink) 85%, transparent 85%),
+    /* Vertical timber planks */
+    repeating-linear-gradient(90deg, rgba(29, 21, 16, 0.45) 0 2px, transparent 2px 21px),
+    /* Woodcut grain cross-hatching */
+    repeating-linear-gradient(-45deg, rgba(29, 21, 16, 0.14) 0 1px, transparent 1px 5px);
+  background-size: 48% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat, repeat, repeat;
+  border: 2.5px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--paper);
+  transition: transform 0.4s cubic-bezier(0.22, 1.18, 0.36, 1);
+  z-index: 3;
+}
+
+.barn-door-leaf::before,
+.barn-door-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 3px),
+    var(--ink) calc(50% - 3px),
+    var(--paper) calc(50% - 1.5px),
+    var(--paper) calc(50% + 1.5px),
+    var(--ink) calc(50% + 3px),
+    transparent calc(50% + 3px)
+  );
+  opacity: 0.94;
+}
+
+.barn-door-leaf::after {
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 3px),
+    var(--ink) calc(50% - 3px),
+    var(--paper) calc(50% - 1.5px),
+    var(--paper) calc(50% + 1.5px),
+    var(--ink) calc(50% + 3px),
+    transparent calc(50% + 3px)
+  );
+}
+
+/* Iron Ring-Latch Handles in Door Center */
+.barn-door-latch {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--hay-bright);
+  z-index: 5;
+}
+
+.barn-door-left {
+  left: 3px;
+  transform-origin: left center;
+  background-position: left center, 0 0, 0 0;
+}
+.barn-door-left .barn-door-latch { right: 6px; }
+
+.barn-door-right {
+  right: 3px;
+  transform-origin: right center;
+  background-position: right center, 0 0, 0 0;
+}
+.barn-door-right .barn-door-latch { left: 6px; }
+
+.barn-dropzone:hover .barn-door-left {
+  transform: rotateY(-64deg);
+}
+.barn-dropzone:hover .barn-door-right {
+  transform: rotateY(64deg);
+}
+.barn-dropzone.is-dragover .barn-door-left {
+  transform: rotateY(-128deg);
+}
+.barn-dropzone.is-dragover .barn-door-right {
+  transform: rotateY(128deg);
+}
+
+.dropzone-title {
+  font-family: var(--font-woodcut);
+  font-size: 1.24rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.dropzone-sub {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  margin-bottom: 1.15rem;
+}
+
+.dropzone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.dropzone-fineprint {
+  margin-top: 0.95rem;
+  margin-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Woodcut Flipbook Trotting Pig Progress Trough ---- */
+.pig-progress {
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  border: var(--border-ink);
+  border-radius: 3px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  margin: 1rem 0;
+}
+
+.pig-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.pig-trough-track {
+  position: relative;
+  height: 24px;
+  background-color: var(--wood-plank);
+  background-image: radial-gradient(circle, rgba(29, 21, 16, 0.28) 2px, transparent 2.5px);
+  background-size: 20px 12px;
+  background-position: 8px 6px;
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.pig-trough-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--hay-bright);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hay-bright) 0 8px,
+    var(--hay-gold) 8px 14px,
+    var(--ink) 14px 15.5px
+  );
+  border-right: 2.5px solid var(--ink);
+  transition: width 0.22s steps(6, end);
+}
+
+.pig-trough-runner {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 44px;
+  height: 38px;
+  transform: translate(-50%, -58%);
+  transition: left 0.22s steps(6, end);
+  pointer-events: none;
+}
+
+/* ---- Almanac Speech Bubble Helper Tip ---- */
+.pig-tip {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin: 1.35rem 0 0;
+}
+
+.pig-tip-avatar {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.pig-tip-bubble {
+  position: relative;
+  background-color: var(--pig-tint);
+  background-image: var(--hatch-fine);
+  border: var(--border-ink);
+  border-radius: 3px;
+  padding: 0.78rem 1.08rem;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-xs);
+  flex: 1;
+}
+
+.pig-tip-bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 13px;
+  height: 13px;
+  background: var(--pig-tint);
+  border-left: var(--border-ink);
+  border-bottom: var(--border-ink);
+}
+
+/* ---- Ink-Ruled Form Controls & Carved Timber Sliders ---- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.field-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.barn-input,
+.barn-select,
+.barn-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: var(--paper-bright);
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.6rem 0.82rem;
+  box-shadow: inset 2px 2px 0 rgba(29, 21, 16, 0.08);
+  transition: box-shadow 0.12s steps(2, end), border-color 0.12s steps(2, end);
+}
+
+.barn-input:focus,
+.barn-select:focus,
+.barn-textarea:focus {
+  outline: none;
+  border-color: var(--barn-red);
+  box-shadow: 3px 3px 0 var(--barn-red);
+}
+
+.barn-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.barn-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  background: var(--barn-red);
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.barn-range::-moz-range-thumb {
+  width: 18px;
+  height: 22px;
+  background: var(--barn-red);
+  border: 2.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.barn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.05rem;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: var(--border-ink);
+  border-radius: 3px;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 1.15rem;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---- File & Page Thumbnail Grids ---- */
+.file-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.file-item {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  border: var(--border-ink);
+  border-radius: 3px;
+  padding: 0.78rem 0.95rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.12s steps(2, end), box-shadow 0.12s steps(2, end), border-color 0.12s steps(2, end);
+}
+
+.file-item.is-dragging {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.file-item.is-drop-target {
+  border-color: var(--pasture-dark);
+  background-color: var(--pasture-tint);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--pasture-dark);
+}
+
+.file-thumb-box {
+  width: 74px;
+  height: 94px;
+  background: var(--parchment-deep);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 rgba(29, 21, 16, 0.25);
+}
+
+.file-thumb-box canvas,
+.file-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.file-item-info { min-width: 0; }
+
+.file-item-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.2rem;
+}
+
+.file-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.file-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 1rem;
+}
+
+.page-tile {
+  background: var(--paper-bright);
+  border: var(--border-ink);
+  border-radius: 3px;
+  padding: 0.65rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.1s steps(2, end), border-color 0.1s steps(2, end);
+}
+
+.page-tile.is-selected {
+  border-color: var(--pasture-dark);
+  background: var(--pasture-tint);
+  box-shadow: 4px 4px 0 var(--pasture-dark);
+}
+
+.page-tile-canvas {
+  aspect-ratio: 3 / 4;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.page-tile-canvas canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ---- Two-Column Studio Layout (Viewer + Sidebar) ---- */
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.studio-layout > *,
+.barn-panel,
+.field-group {
+  min-width: 0;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive Output Filename + Primary Action Rows */
+.barn-action-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.barn-action-row-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (max-width: 820px) {
+  .barn-action-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .barn-action-row {
+    grid-template-columns: 1fr;
+  }
+  .barn-action-row .btn,
+  .barn-action-row-3 .btn {
+    width: 100%;
+  }
+}
+
+.studio-canvas-stage {
+  background-color: var(--parchment-deep);
+  background-image: var(--hatch-cross);
+  border: var(--border-ink);
+  border-radius: 3px;
+  padding: 1.15rem;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+/* ---- Almanac Stat Summary Strip ---- */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.stat-box {
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.72rem 0.95rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.stat-value {
+  font-family: var(--font-woodcut);
+  font-size: 1.32rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ---- OLD FARMER'S ILLUSTRATED ALMANAC: AEO, HOW-TO & FAQ ---- */
+.aeo-box {
+  background-color: var(--paper);
+  background-image: var(--hatch-cross);
+  border: 3px solid var(--ink);
+  outline: 1.5px solid var(--pasture-dark);
+  outline-offset: -8px;
+  border-radius: 3px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.7rem;
+  margin: 2.25rem 0 1.65rem;
+}
+
+.aeo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--paper-bright);
+  background: var(--pasture);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.24rem 0.72rem;
+  margin-bottom: 0.75rem;
+}
+
+.aeo-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 3px double var(--ink);
+}
+
+.aeo-spec-item {
+  background: var(--paper-bright);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.65rem 0.88rem;
+  font-size: 0.88rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.aeo-spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.aeo-spec-item dd {
+  margin: 0.15rem 0 0;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.howto-step {
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
+  border: 2.5px solid var(--ink);
+  border-top: 7px solid var(--timber-warm);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 1.2rem;
+}
+
+.howto-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--hay-bright);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-woodcut);
+  font-weight: 400;
+  margin-bottom: 0.7rem;
+}
+
+/* Hinged Wooden Accordion Slats for FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item {
+  background-color: var(--paper);
+  background-image: var(--hatch-fine);
+  border: 2.5px solid var(--ink);
+  border-left: 7px solid var(--timber-mid);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.2rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--hay-tint);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  background: var(--barn-red);
+  color: var(--paper-bright);
+}
+
+.faq-answer {
+  padding: 0.85rem 1.2rem 1.1rem;
+  color: var(--ink-soft);
+  border-top: 2px double #9F8260;
+}
+
+.faq-answer p:last-child { margin-bottom: 0; }
+
+/* ---- TIMBER ARROW-SIGNPOST RELATED STALLS ---- */
+.signpost-section {
+  background-color: var(--timber-mid);
+  background-image: var(--timber-beam-bg);
+  color: var(--paper-bright);
+  border: 3px solid var(--ink);
+  outline: 1.5px solid rgba(247, 238, 219, 0.25);
+  outline-offset: -7px;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.55rem 1.65rem;
+  margin-top: 2.2rem;
+}
+
+.signpost-section h2 {
+  color: var(--hay-bright);
+  text-shadow: 2px 2px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.signpost-section > p {
+  color: #E7D6BC;
+}
+
+.signpost-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.signpost-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background-color: var(--wood-plank);
+  background-image: var(--woodgrain-bg);
+  border: 2.5px solid var(--ink);
+  padding: 0.88rem 1.35rem 0.88rem 1rem;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+  transition: transform 0.1s steps(2, end), background-color 0.1s steps(2, end);
+}
+
+.signpost-card:hover {
+  transform: translate(3px, -2px);
+  background-color: var(--hay-bright);
+  color: var(--ink);
+}
+
+.signpost-card strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.signpost-card span {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Header-Docked Woodcut Barn Dispatch Strip (Zero Control Overlap!) ---- */
+.barn-toast-slot {
+  width: 100%;
+  background: var(--timber-dark);
+  overflow: hidden;
+}
+
+.barn-toast-slot:empty {
+  display: none;
+}
+
+.barn-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.48rem 1.25rem;
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  border-top: 2px solid var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.barn-toast-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.barn-toast-close {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  line-height: 1;
+  padding: 0.16rem 0.4rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.barn-toast-close:hover {
+  background: var(--barn-red);
+  color: var(--paper-bright);
+}
+
+.barn-toast.is-success { background-color: var(--pasture-tint); color: var(--pasture-dark); }
+.barn-toast.is-error { background-color: var(--barn-red-soft); color: var(--barn-red-dark); }
+.barn-toast.is-info { background-color: var(--hay-tint); color: var(--ink); }
+
+/* ---- Vintage Woodblock Footer ---- */
+.barn-footer {
+  margin-top: 3rem;
+  background-color: var(--timber-dark);
+  background-image: var(--timber-beam-bg);
+  color: var(--parchment);
+  border-top: 6px solid var(--barn-red);
+  padding: 2.35rem 0 2rem;
+}
+
+.barn-footer a {
+  color: var(--hay-bright);
+}
+
+.barn-footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.barn-footer h3 {
+  font-family: var(--font-woodcut);
+  font-weight: 400;
+  color: var(--hay-bright);
+  font-size: 1.06rem;
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.barn-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.9rem;
+}
+
+.barn-footer-bottom {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 2px double rgba(247, 238, 219, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #D7C4A3;
+}
+
+/* ---- Responsive Breakpoints ---- */
+@media (max-width: 1020px) {
+  .privacy-ribbon {
+    display: none;
+  }
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .barn-footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .farmstead-hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(29, 21, 16, 0.06) 0 1px,
+      transparent 1px 16px
+    );
+  }
+  .farmstead-hero-content {
+    order: 1;
+    padding: 1.5rem 0 1.25rem;
+    max-width: 100%;
+    text-align: center;
+  }
+  .farmstead-panorama-bg {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 225px;
+    border-top: 3px solid var(--ink);
+    overflow: hidden;
+  }
+  .farmstead-panorama-bg .panorama-svg {
+    width: 175%;
+    max-width: none;
+    height: 100%;
+    transform: translateX(-42%);
+    object-fit: cover;
+  }
+  .farmstead-hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .tool-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .tool-hero-meta {
+    justify-content: center;
+  }
+  .file-item {
+    grid-template-columns: 60px 1fr;
+  }
+  .file-item-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .barn-footer-inner {
+    grid-template-columns: 1fr;
+  }
+  .tool-card:nth-child(odd),
+  .tool-card:nth-child(even) {
+    transform: none;
+  }
+}

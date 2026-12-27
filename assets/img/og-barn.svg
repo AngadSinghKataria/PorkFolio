@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="og-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#1D1510" stroke-width="1" opacity="0.09"/>
+    </pattern>
+  </defs>
+  <!-- Aged Rag Parchment Sky -->
+  <rect width="1200" height="630" fill="#F2E4C8"/>
+  <rect width="1200" height="630" fill="url(#og-hatch)"/>
+
+  <!-- Smiling Cartoon Woodcut Sun -->
+  <g transform="translate(1060, 114)">
+    <g stroke="#1D1510" stroke-width="4.2" stroke-linecap="round">
+      <line x1="0" y1="-74" x2="0" y2="-52"/>
+      <line x1="0" y1="52" x2="0" y2="74"/>
+      <line x1="-74" y1="0" x2="-52" y2="0"/>
+      <line x1="52" y1="0" x2="74" y2="0"/>
+      <line x1="-52" y1="-52" x2="-37" y2="-37"/>
+      <line x1="37" y1="37" x2="52" y2="52"/>
+      <line x1="52" y1="-52" x2="37" y2="-37"/>
+      <line x1="-37" y1="37" x2="-52" y2="52"/>
+    </g>
+    <circle cx="0" cy="0" r="44" fill="#D69E3B" stroke="#1D1510" stroke-width="5"/>
+    <circle cx="-12" cy="-5" r="3.5" fill="#1D1510"/>
+    <circle cx="12" cy="-5" r="3.5" fill="#1D1510"/>
+    <path d="M-12 9 Q0 19 12 9" fill="none" stroke="#1D1510" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rolling Meadow Hills -->
+  <path d="M0 450 Q310 385 650 445 T1200 426 L1200 630 L0 630 Z" fill="#4D6E47" stroke="#1D1510" stroke-width="5"/>
+
+  <!-- Wooden Windmill -->
+  <g transform="translate(650, 165)">
+    <polygon points="22,30 8,200 54,200 40,30" fill="#E5D2B0" stroke="#1D1510" stroke-width="4.2"/>
+    <line x1="15" y1="86" x2="47" y2="86" stroke="#1D1510" stroke-width="3"/>
+    <line x1="12" y1="140" x2="50" y2="140" stroke="#1D1510" stroke-width="3"/>
+    <g transform="translate(31, 30) rotate(22)" stroke="#1D1510" stroke-width="3.2" fill="#D69E3B">
+      <rect x="-7" y="-56" width="14" height="48"/>
+      <rect x="-7" y="8" width="14" height="48"/>
+      <rect x="-56" y="-7" width="48" height="14"/>
+      <rect x="8" y="-7" width="48" height="14"/>
+      <circle cx="0" cy="0" r="8" fill="#9E2B1C"/>
+    </g>
+  </g>
+
+  <!-- Cartoon Woodcut Red Barn -->
+  <g transform="translate(756, 154)">
+    <path d="M180 0 L38 82 L0 162 H360 L322 82 Z" fill="#5C3A21" stroke="#1D1510" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M26 158 H334 L332 320 H28 Z" fill="#9E2B1C" stroke="#1D1510" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M4 162 L40 82 L180 7 L320 82 L356 162" fill="none" stroke="#F7EEDB" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="140" y="76" width="80" height="60" fill="#1D1510"/>
+    <rect x="147" y="83" width="66" height="46" fill="#D69E3B"/>
+    <line x1="180" y1="83" x2="180" y2="129" stroke="#1D1510" stroke-width="4"/>
+    <line x1="147" y1="106" x2="213" y2="106" stroke="#1D1510" stroke-width="4"/>
+    <rect x="102" y="176" width="156" height="144" fill="#2A170E" stroke="#1D1510" stroke-width="5"/>
+    <rect x="108" y="182" width="69" height="134" fill="#B8422A" stroke="#F7EEDB" stroke-width="4.5"/>
+    <rect x="183" y="182" width="69" height="134" fill="#B8422A" stroke="#F7EEDB" stroke-width="4.5"/>
+    <line x1="108" y1="182" x2="177" y2="316" stroke="#F7EEDB" stroke-width="4"/>
+    <line x1="177" y1="182" x2="108" y2="316" stroke="#F7EEDB" stroke-width="4"/>
+    <line x1="183" y1="182" x2="252" y2="316" stroke="#F7EEDB" stroke-width="4"/>
+    <line x1="252" y1="182" x2="183" y2="316" stroke="#F7EEDB" stroke-width="4"/>
+  </g>
+
+  <!-- Split Rail Fence -->
+  <g stroke="#1D1510" stroke-width="4" fill="#8A5E3B">
+    <rect x="0" y="510" width="1200" height="16"/>
+    <rect x="0" y="550" width="1200" height="16"/>
+    <rect x="64" y="492" width="24" height="110"/>
+    <rect x="1116" y="492" width="24" height="110"/>
+  </g>
+
+  <!-- Expressive Cartoon Woodcut Barnaby -->
+  <g transform="translate(555, 250) scale(2.15)">
+    <path d="M28 104 C28 80, 46 76, 66 76 C86 76, 104 82, 104 104 C104 124, 88 131, 66 131 C44 131, 28 124, 28 104 Z" fill="#DF9684" stroke="#1D1510" stroke-width="3.6"/>
+    <path d="M36 93 Q66 105 96 93 L93 125 Q66 134 39 125 Z" fill="#3E5C3A" stroke="#1D1510" stroke-width="3.4"/>
+    <path d="M46 80 L55 80 L57 101 L48 101 Z" fill="#3E5C3A" stroke="#1D1510" stroke-width="2.8"/>
+    <path d="M77 80 L86 80 L84 101 L75 101 Z" fill="#3E5C3A" stroke="#1D1510" stroke-width="2.8"/>
+    <circle cx="52.5" cy="96" r="3.4" fill="#D69E3B" stroke="#1D1510" stroke-width="1.8"/>
+    <circle cx="79.5" cy="96" r="3.4" fill="#D69E3B" stroke="#1D1510" stroke-width="1.8"/>
+    <path d="M36 44 C20 26, 28 12, 46 22 C52 25, 55 33, 52 40 Z" fill="#C86D5B" stroke="#1D1510" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M96 44 C112 26, 104 12, 86 22 C80 25, 77 33, 80 40 Z" fill="#C86D5B" stroke="#1D1510" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M31 61 C31 38, 46 28, 66 28 C86 28, 101 38, 101 61 C101 80, 88 92, 66 92 C44 92, 31 80, 31 61 Z" fill="#DF9684" stroke="#1D1510" stroke-width="3.6"/>
+    <g transform="rotate(-4 66 28)">
+      <path d="M25 30 Q66 19 107 30 Q66 39 25 30 Z" fill="#C48829" stroke="#1D1510" stroke-width="3.2"/>
+      <path d="M43 27 C45 6, 87 6, 89 27 Z" fill="#D69E3B" stroke="#1D1510" stroke-width="3.2"/>
+      <path d="M44 25 Q66 30 88 25" fill="none" stroke="#9E2B1C" stroke-width="5.2"/>
+    </g>
+    <ellipse cx="52.5" cy="53" rx="4.2" ry="4.8" fill="#1D1510"/>
+    <ellipse cx="79.5" cy="53" rx="4.2" ry="4.8" fill="#1D1510"/>
+    <circle cx="51" cy="51.2" r="1.6" fill="#F7EEDB"/>
+    <circle cx="78" cy="51.2" r="1.6" fill="#F7EEDB"/>
+    <path d="M49 67 C49 59, 56 56, 66 56 C76 56, 83 59, 83 67 C83 74, 76 78, 66 78 C56 78, 49 74, 49 67 Z" fill="#EBC0B3" stroke="#1D1510" stroke-width="3.2"/>
+    <ellipse cx="60.5" cy="67.5" rx="3" ry="4.5" fill="#1D1510"/>
+    <ellipse cx="71.5" cy="67.5" rx="3" ry="4.5" fill="#1D1510"/>
+    <path d="M55 81 Q66 89 77 81" fill="none" stroke="#1D1510" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Hanging Carved Timber Signboard Title (Left) -->
+  <g transform="translate(64, 128)">
+    <!-- Iron Chain Hangers -->
+    <line x1="68" y1="-128" x2="68" y2="12" stroke="#1D1510" stroke-width="8" stroke-dasharray="14 6"/>
+    <line x1="436" y1="-128" x2="436" y2="12" stroke="#1D1510" stroke-width="8" stroke-dasharray="14 6"/>
+    <!-- Shadow -->
+    <path d="M22 10 H498 L514 26 V324 L498 340 H22 L6 324 V26 Z" fill="#1D1510"/>
+    <!-- Notched Woodcut Signboard -->
+    <path d="M16 0 H492 L508 16 V314 L492 330 H16 L0 314 V16 Z" fill="#F7EEDB" stroke="#1D1510" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M26 12 H482 L494 24 V306 L482 318 H26 L14 306 V24 Z" fill="none" stroke="#1D1510" stroke-width="2" stroke-dasharray="8 5"/>
+    <!-- Iron Bolts -->
+    <circle cx="68" cy="24" r="7" fill="#1D1510"/>
+    <circle cx="436" cy="24" r="7" fill="#1D1510"/>
+    <!-- Ribbon Tag -->
+    <path d="M36 52 H346 L334 72 L346 92 H36 L48 72 Z" fill="#3E5C3A" stroke="#1D1510" stroke-width="3.5" stroke-linejoin="round"/>
+    <text x="192" y="79" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="800" letter-spacing="1.8" fill="#F7EEDB">100% OFFLINE IN BROWSER</text>
+    <text x="40" y="176" font-family="Georgia, serif" font-size="70" font-weight="900" letter-spacing="1.5" fill="#1D1510">PORKFOLIO</text>
+    <line x1="40" y1="194" x2="466" y2="194" stroke="#9E2B1C" stroke-width="5"/>
+    <text x="42" y="234" font-family="Georgia, serif" font-size="26" font-weight="800" fill="#9E2B1C">THE OFFLINE PDF BARN</text>
+    <text x="42" y="274" font-family="Georgia, serif" font-size="21" font-weight="600" fill="#4B382A">42 free cartoon-woodcut PDF tools.</text>
+    <text x="42" y="304" font-family="Georgia, serif" font-size="21" font-weight="600" fill="#4B382A">Zero uploads. Your papers stay in your barn.</text>
+  </g>
+</svg>

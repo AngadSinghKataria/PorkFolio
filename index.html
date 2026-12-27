@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PorkFolio — 42 Free Offline PDF Tools Right Inside Your Browser</title>
+  <meta name="description" content="Merge, split, compress, permanently redact, sign, OCR, and edit PDFs 100% locally in your browser. Zero server uploads — your papers stay right inside your own barn.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#9E2B1C">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="PorkFolio — The Offline PDF Barn (42 Free Browser PDF Tools)">
+  <meta property="og:description" content="No uploads! Merge, split, redact, compress, sign, and fix PDFs right inside your own browser.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PorkFolio — The Offline PDF Barn">
+  <meta name="twitter:description" content="42 free offline PDF tools with zero server uploads. Your papers stay inside your own barn.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <!-- Rustic Woodcut & Vintage Almanac Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Courier+Prime:wght@400;700&family=Rye&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/barn-theme.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
+
+  <!-- Structured Data (SEO & AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "PorkFolio",
+        "alternateName": "PorkFolio — The Offline PDF Barn",
+        "url": "https://angadsinghkataria.github.io/PorkFolio/",
+        "description": "42 free, 100% browser-local PDF tools with zero server uploads.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://angadsinghkataria.github.io/PorkFolio/?q={search_term_string}#stalls",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "PorkFolio Offline PDF Tools Directory",
+        "numberOfItems": 42,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Merge PDFs", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/merge-pdf.html" },
+          { "@type": "ListItem", "position": 2, "name": "Split PDF by Page Range", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/split-pdf.html" },
+          { "@type": "ListItem", "position": 3, "name": "Organize Pages Studio", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/organize-pages.html" },
+          { "@type": "ListItem", "position": 4, "name": "Rotate PDF Pages", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/rotate-pdf.html" },
+          { "@type": "ListItem", "position": 5, "name": "Extract Specific Pages", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/extract-pages.html" },
+          { "@type": "ListItem", "position": 6, "name": "Smart Auto-Splitter", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/smart-auto-split.html" },
+          { "@type": "ListItem", "position": 7, "name": "Edit PDF Studio", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/edit-pdf.html" },
+          { "@type": "ListItem", "position": 8, "name": "Insert Clickable Hyperlinks", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/add-links-pdf.html" },
+          { "@type": "ListItem", "position": 9, "name": "Annotate & Markup PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/annotate-pdf.html" },
+          { "@type": "ListItem", "position": 10, "name": "Permanently Redact PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/redact-pdf.html" },
+          { "@type": "ListItem", "position": 11, "name": "PII Auto-Redaction Scanner", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/pii-auto-redact.html" },
+          { "@type": "ListItem", "position": 12, "name": "Find & Replace PDF Text", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/find-replace-pdf.html" },
+          { "@type": "ListItem", "position": 13, "name": "Add Watermark to PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/watermark-pdf.html" },
+          { "@type": "ListItem", "position": 14, "name": "Add Headers & Footers", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/headers-footers-pdf.html" },
+          { "@type": "ListItem", "position": 15, "name": "Add Page Numbers", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/page-numbers-pdf.html" },
+          { "@type": "ListItem", "position": 16, "name": "Add Bates Numbering", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/bates-numbering-pdf.html" },
+          { "@type": "ListItem", "position": 17, "name": "Crop Page Margins", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/crop-pdf.html" },
+          { "@type": "ListItem", "position": 18, "name": "Resize Page Dimensions", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/resize-pdf.html" },
+          { "@type": "ListItem", "position": 19, "name": "Fill Interactive PDF Forms", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/fill-pdf-forms.html" },
+          { "@type": "ListItem", "position": 20, "name": "Create Fillable PDF Forms", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/create-pdf-forms.html" },
+          { "@type": "ListItem", "position": 21, "name": "Sign PDF Electronically", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/sign-pdf.html" },
+          { "@type": "ListItem", "position": 22, "name": "Voice-to-Comment Sticky Notes", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/voice-sticky-notes.html" },
+          { "@type": "ListItem", "position": 23, "name": "Compress PDF Size", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/compress-pdf.html" },
+          { "@type": "ListItem", "position": 24, "name": "WhatsApp & Telegram Compressor", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/whatsapp-telegram-compress.html" },
+          { "@type": "ListItem", "position": 25, "name": "Convert PDF to JPG / PNG", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/pdf-to-images.html" },
+          { "@type": "ListItem", "position": 26, "name": "Convert Images to PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/images-to-pdf.html" },
+          { "@type": "ListItem", "position": 27, "name": "Convert PDF to Plain Text", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/pdf-to-text.html" },
+          { "@type": "ListItem", "position": 28, "name": "Convert Color PDF to Grayscale", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/grayscale-pdf.html" },
+          { "@type": "ListItem", "position": 29, "name": "Flatten PDF Layers", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/flatten-pdf.html" },
+          { "@type": "ListItem", "position": 30, "name": "Convert HTML / Markdown to PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/html-to-pdf.html" },
+          { "@type": "ListItem", "position": 31, "name": "Extract Tables to CSV / JSON", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/extract-tables-csv.html" },
+          { "@type": "ListItem", "position": 32, "name": "OCR Text Recognition", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/ocr-pdf.html" },
+          { "@type": "ListItem", "position": 33, "name": "Password Protect & Restrict PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/protect-pdf.html" },
+          { "@type": "ListItem", "position": 34, "name": "Remove PDF Password", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/unlock-pdf.html" },
+          { "@type": "ListItem", "position": 35, "name": "Repair Corrupted PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/repair-pdf.html" },
+          { "@type": "ListItem", "position": 36, "name": "SHA-256 Verification Badge", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/sha256-verify-badge.html" },
+          { "@type": "ListItem", "position": 37, "name": "Compare Two PDFs", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/compare-pdf.html" },
+          { "@type": "ListItem", "position": 38, "name": "Nighttime Dark-Mode Reader", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/dark-mode-reader.html" },
+          { "@type": "ListItem", "position": 39, "name": "Camera Glare & Shadow Remover", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/scan-glare-remover.html" },
+          { "@type": "ListItem", "position": 40, "name": "Bulk CSV Mail-Merge PDF", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/csv-mail-merge-pdf.html" },
+          { "@type": "ListItem", "position": 41, "name": "Receipt & Invoice CSV Exporter", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/receipt-invoice-exporter.html" },
+          { "@type": "ListItem", "position": 42, "name": "QR Code PDF Embedder", "url": "https://angadsinghkataria.github.io/PorkFolio/tools/qr-embed-pdf.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does PorkFolio ever upload my PDF files to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. PorkFolio is a static site with zero backend servers. Every tool processes your PDF directly in your browser's memory, so your documents never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why doesn't PorkFolio offer AI chat, cloud sync, or Word/PowerPoint conversions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PorkFolio only includes tools that work reliably 100% client-side without external servers or paid APIs. AI LLMs, cloud storage sync, and true Office layout round-trips require backend infrastructure, so we leave them out rather than shipping broken mockups."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will PorkFolio change or overwrite my original PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your browser only reads a temporary copy of your file and always downloads a brand-new output file, keeping your original PDF completely untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are all 42 PorkFolio PDF tools really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every tool stall in PorkFolio is completely free with no accounts, watermarks, or daily file caps — limited only by your device's browser memory."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to PDF tools</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <!-- Full-Bleed Cartoon Woodcut Farmstead Panorama Hero -->
+    <section class="farmstead-hero" aria-labelledby="home-title">
+      <div class="farmstead-panorama-bg" id="home-hero-art" aria-hidden="true"></div>
+      <div class="container">
+        <div class="farmstead-hero-content">
+          <div class="woodcut-ribbon">
+            <span id="ribbon-icon"></span>
+            <span>42 Offline Barn Stalls &middot; Zero Server Uploads</span>
+          </div>
+          <h1 id="home-title">Every PDF chore, done right inside your own barn.</h1>
+          <p class="farmstead-hero-lead">
+            No uploads! Your papers stay right inside your own browser from start to finish. Merge, split, compress, permanently redact PII, sign, OCR, and tidy up PDFs — free, fast, and kid-simple.
+          </p>
+          <form class="feed-trough-search" id="home-search-form" role="search">
+            <label for="tool-search" class="sr-only">Search 42 PDF tools</label>
+            <input
+              id="tool-search"
+              type="search"
+              placeholder="What do you want to do? Try “merge”, “Aadhaar”, “WhatsApp”, “sign”…"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-barn" id="search-submit-btn">Find Stall</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split-Rail Timber Fence County-Fair Quick-Ticket Bar -->
+    <section class="fence-rail-bar" aria-label="Quick-start popular stalls">
+      <div class="container fence-rail-inner">
+        <div class="fence-rail-label" id="rail-label">
+          <span>Popular Barn Doors</span>
+        </div>
+        <div class="ticket-strip">
+          <a class="wood-ticket is-red" href="./tools/merge-pdf.html">Merge PDFs</a>
+          <a class="wood-ticket" href="./tools/whatsapp-telegram-compress.html">WhatsApp Compress</a>
+          <a class="wood-ticket" href="./tools/pii-auto-redact.html">PII Auto-Redact</a>
+          <a class="wood-ticket" href="./tools/sign-pdf.html">Sign PDF</a>
+          <a class="wood-ticket" href="./tools/dark-mode-reader.html">Dark Reader</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Dedicated PorkFolio Studio Showcase Section (placed BEFORE All 42 Barn Stalls) -->
+      <section class="studio-showcase" aria-labelledby="studio-showcase-heading" style="margin-top:1.5rem; margin-bottom:1.15rem;">
+        <div class="studio-showcase-seal" id="studio-showcase-seal" aria-hidden="true"></div>
+        <div>
+          <span class="studio-showcase-kicker">Dedicated Web Section &middot; Pro PDF Editor + Multi-Tool Mode</span>
+          <h2 id="studio-showcase-heading">Need an Acrobat-caliber PDF editor or multi-tool pipeline? Step into PorkFolio Studio.</h2>
+          <p>
+            Open multiple PDFs in tabs, edit directly on a high-DPI canvas (text, markups, stamps, e-signatures, permanent redaction, forms, links, crop &amp; ruler), manage thumbnails &amp; PDF bookmarks, chain safe multi-tool pipelines, save/reload local <code>.porkfolio</code> projects, or open all 42 stalls side-by-side — 100% browser-local.
+          </p>
+          <div class="studio-showcase-pills">
+            <span class="studio-showcase-pill">Direct On-Canvas Editor</span>
+            <span class="studio-showcase-pill">Safe Multi-Tool Pipeline</span>
+            <span class="studio-showcase-pill">All 42 Tools Split-Pane</span>
+            <span class="studio-showcase-pill">Save &amp; Load .porkfolio Projects</span>
+          </div>
+        </div>
+        <div>
+          <a class="btn btn-hay btn-lg" href="./studio.html">Open PorkFolio Studio &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Hanging Timber Barn Stall Plaques Directory -->
+      <section class="section" id="stalls" aria-labelledby="stalls-heading">
+        <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.75rem;">
+          <div>
+            <h2 id="stalls-heading" class="mb-0">Explore All 42 Barn Stalls</h2>
+            <p class="text-soft mb-0" id="stall-count-label">Showing all 42 offline PDF tools</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-paper hidden" id="reset-filters-btn">Show All 42 Tools</button>
+        </div>
+
+        <div class="stall-tabs" id="stall-tabs" role="tablist" aria-label="Filter PDF tools by category"></div>
+
+        <div class="tool-grid" id="tool-grid">
+          <!-- Static crawlable fallback links enhanced by home.js -->
+          <a class="tool-card" href="./tools/merge-pdf.html"><h3>Merge PDFs</h3><p>Stack multiple PDF files into one neat document in any order you like.</p></a>
+          <a class="tool-card" href="./tools/split-pdf.html"><h3>Split PDF by Page Range</h3><p>Slice one big PDF into smaller files by custom page ranges or fixed chunks.</p></a>
+          <a class="tool-card" href="./tools/organize-pages.html"><h3>Organize Pages Studio</h3><p>Reorder, duplicate, delete, or insert blank pages with live visual thumbnails.</p></a>
+          <a class="tool-card" href="./tools/rotate-pdf.html"><h3>Rotate PDF Pages</h3><p>Turn sideways or upside-down pages 90°, 180°, or 270°.</p></a>
+          <a class="tool-card" href="./tools/extract-pages.html"><h3>Extract Specific Pages</h3><p>Pick just the pages you need and save them as a fresh PDF or ZIP.</p></a>
+          <a class="tool-card" href="./tools/smart-auto-split.html"><h3>Smart Auto-Splitter</h3><p>Automatically split PDFs by invoice number, chapter title, or bookmark outline.</p></a>
+          <a class="tool-card" href="./tools/edit-pdf.html"><h3>Edit PDF Studio</h3><p>Add styled text boxes, insert &amp; crop images, draw shapes, and whiteout spots.</p></a>
+          <a class="tool-card" href="./tools/add-links-pdf.html"><h3>Insert Clickable Hyperlinks</h3><p>Add real clickable web URLs or internal page-jump links anywhere on your PDF.</p></a>
+          <a class="tool-card" href="./tools/annotate-pdf.html"><h3>Annotate &amp; Markup PDF</h3><p>Highlight, underline, strikethrough text, draw freehand ink, and drop sticky notes.</p></a>
+          <a class="tool-card" href="./tools/redact-pdf.html"><h3>Permanently Redact PDF</h3><p>Truly erase sensitive details by burning redaction boxes into page pixels.</p></a>
+          <a class="tool-card" href="./tools/pii-auto-redact.html"><h3>PII Auto-Redaction Scanner</h3><p>Scan &amp; destructively redact Aadhaar, PAN, SSN, card, IFSC, email, and phone numbers.</p></a>
+          <a class="tool-card" href="./tools/find-replace-pdf.html"><h3>Find &amp; Replace PDF Text</h3><p>Search selectable PDF text and cover-and-overlay replacements with live preview.</p></a>
+          <a class="tool-card" href="./tools/watermark-pdf.html"><h3>Add Watermark to PDF</h3><p>Stamp diagonal text or logo watermarks with custom opacity and rotation.</p></a>
+          <a class="tool-card" href="./tools/headers-footers-pdf.html"><h3>Add Headers &amp; Footers</h3><p>Place dynamic headers or footers with dates and page counts.</p></a>
+          <a class="tool-card" href="./tools/page-numbers-pdf.html"><h3>Add Page Numbers</h3><p>Number your pages cleanly in any corner with Roman or Arabic digits.</p></a>
+          <a class="tool-card" href="./tools/bates-numbering-pdf.html"><h3>Add Bates Numbering</h3><p>Stamp sequential legal Bates codes across PDFs plus export a CSV index.</p></a>
+          <a class="tool-card" href="./tools/crop-pdf.html"><h3>Crop Page Margins</h3><p>Trim wide white margins visually or auto-detect content edges.</p></a>
+          <a class="tool-card" href="./tools/resize-pdf.html"><h3>Resize Page Dimensions</h3><p>Scale pages neatly onto A4, US Letter, Legal, A3, A5, or custom sizes.</p></a>
+          <a class="tool-card" href="./tools/fill-pdf-forms.html"><h3>Fill Interactive PDF Forms</h3><p>Type into AcroForm fields, toggle checkboxes, pick dropdowns, and optionally flatten.</p></a>
+          <a class="tool-card" href="./tools/create-pdf-forms.html"><h3>Create Fillable PDF Forms</h3><p>Turn any PDF into a fillable form with text inputs, checkboxes, radios, and dropdowns.</p></a>
+          <a class="tool-card" href="./tools/sign-pdf.html"><h3>Sign PDF Electronically</h3><p>Draw, type, or upload a clean signature image onto any PDF page.</p></a>
+          <a class="tool-card" href="./tools/voice-sticky-notes.html"><h3>Voice-to-Comment Sticky Notes</h3><p>Dictate spoken sticky-note comments and optionally attach audio clips.</p></a>
+          <a class="tool-card" href="./tools/compress-pdf.html"><h3>Compress PDF Size</h3><p>Shrink PDF file size using lossless optimization or tunable DPI re-encoding.</p></a>
+          <a class="tool-card" href="./tools/whatsapp-telegram-compress.html"><h3>WhatsApp &amp; Telegram Compressor</h3><p>Hit strict file-size caps (&lt;200 KB, &lt;1 MB, &lt;2 MB, &lt;5 MB) automatically.</p></a>
+          <a class="tool-card" href="./tools/pdf-to-images.html"><h3>Convert PDF to JPG / PNG</h3><p>Export PDF pages as crisp JPG or PNG pictures up to 300 DPI.</p></a>
+          <a class="tool-card" href="./tools/images-to-pdf.html"><h3>Convert Images to PDF</h3><p>Pack JPG, PNG, and WebP photos into a clean PDF with crop and rotate.</p></a>
+          <a class="tool-card" href="./tools/pdf-to-text.html"><h3>Convert PDF to Plain Text</h3><p>Pull clean readable text out of any digital PDF for copy or .txt download.</p></a>
+          <a class="tool-card" href="./tools/grayscale-pdf.html"><h3>Convert Color PDF to Grayscale</h3><p>Turn colorful PDFs into crisp black-and-white documents to save ink.</p></a>
+          <a class="tool-card" href="./tools/flatten-pdf.html"><h3>Flatten PDF Layers</h3><p>Lock form fields, signatures, and annotations permanently into the page.</p></a>
+          <a class="tool-card" href="./tools/html-to-pdf.html"><h3>Convert HTML / Markdown to PDF</h3><p>Turn pasted HTML, uploaded .html files, or Markdown notes into a PDF.</p></a>
+          <a class="tool-card" href="./tools/extract-tables-csv.html"><h3>Extract Tables to CSV / JSON</h3><p>Detect rows and columns from digital PDFs and export CSV or JSON.</p></a>
+          <a class="tool-card" href="./tools/ocr-pdf.html"><h3>OCR Text Recognition</h3><p>Turn scanned image PDFs into searchable PDFs or text via browser WASM.</p></a>
+          <a class="tool-card" href="./tools/protect-pdf.html"><h3>Password Protect &amp; Restrict PDF</h3><p>Lock PDFs with AES-256 passwords and print/copy restrictions via WASM.</p></a>
+          <a class="tool-card" href="./tools/unlock-pdf.html"><h3>Remove PDF Password</h3><p>Unlock a password-protected PDF you own locally in browser WASM.</p></a>
+          <a class="tool-card" href="./tools/repair-pdf.html"><h3>Repair Corrupted PDF</h3><p>Rebuild broken cross-reference tables and damaged trailers locally.</p></a>
+          <a class="tool-card" href="./tools/sha256-verify-badge.html"><h3>SHA-256 Verification Badge</h3><p>Stamp a local SHA-256 fingerprint + QR onto a PDF and verify copies.</p></a>
+          <a class="tool-card" href="./tools/compare-pdf.html"><h3>Compare Two PDFs</h3><p>Spot every change between two drafts with text diff and pixel heatmaps.</p></a>
+          <a class="tool-card" href="./tools/dark-mode-reader.html"><h3>Nighttime Dark-Mode Reader</h3><p>Read bright PDFs in OLED Dark, Warm Sepia, or Amber without altering the file.</p></a>
+          <a class="tool-card" href="./tools/scan-glare-remover.html"><h3>Camera Glare &amp; Shadow Remover</h3><p>Clean phone shadows and uneven lighting off photographed documents.</p></a>
+          <a class="tool-card" href="./tools/csv-mail-merge-pdf.html"><h3>Bulk CSV Mail-Merge PDF</h3><p>Generate dozens of personalized certificates or letters from one PDF + CSV.</p></a>
+          <a class="tool-card" href="./tools/receipt-invoice-exporter.html"><h3>Receipt &amp; Invoice CSV Exporter</h3><p>Pull vendor, invoice number, date, tax, and totals into CSV/JSON.</p></a>
+          <a class="tool-card" href="./tools/qr-embed-pdf.html"><h3>QR Code PDF Embedder</h3><p>Generate crisp static QR codes for URLs, UPI, Wi-Fi, or vCards on any page.</p></a>
+        </div>
+
+        <div id="empty-search-state" class="barn-card text-center hidden mt-2">
+          <h3>Barnaby sniffed every stall and found no match!</h3>
+          <p class="text-soft">Try a simpler word like <strong>merge</strong>, <strong>split</strong>, <strong>sign</strong>, <strong>redact</strong>, or <strong>compress</strong>.</p>
+          <button type="button" class="btn btn-hay" id="empty-reset-btn">Show All 42 Stalls</button>
+        </div>
+      </section>
+
+      <div id="home-divider-1"></div>
+
+      <!-- Old Farmer's Almanac AEO Direct-Answer Spread -->
+      <section class="aeo-box" aria-labelledby="aeo-home-heading">
+        <span class="aeo-kicker">Farmer's Almanac &middot; Honest Offline Promise</span>
+        <h2 id="aeo-home-heading">How does PorkFolio edit PDFs without uploading your files?</h2>
+        <p>
+          PorkFolio runs real open-source PDF engines (<strong>pdf-lib</strong>, <strong>PDF.js</strong>, <strong>JSZip</strong>, and optional browser <strong>WebAssembly</strong> for OCR &amp; AES-256 encryption) directly inside your web browser tab. When you pick a PDF, your computer reads and edits it in local memory — zero bytes are ever sent over the internet.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Server Uploads</dt><dd>Zero (100% Browser Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Total Stalls</dt><dd>42 Dedicated Offline Tools</dd></div>
+          <div class="aeo-spec-item"><dt>Price &amp; Sign-Up</dt><dd>Free Forever &middot; No Account</dd></div>
+          <div class="aeo-spec-item"><dt>Original Files</dt><dd>Never Altered or Overwritten</dd></div>
+        </dl>
+      </section>
+
+      <!-- Hinged Wooden FAQ Almanac -->
+      <section class="section" aria-labelledby="home-faq-heading">
+        <h2 id="home-faq-heading">Frequently Asked Barn Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does PorkFolio ever upload my PDF files to a server?</summary>
+            <div class="faq-answer">
+              <p>Never! PorkFolio is hosted as plain static HTML, CSS, and JavaScript with no backend server at all. You can even disconnect your Wi-Fi after loading any pure-JS stall and it keeps working.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why are AI chat, cloud sync, and Word/PowerPoint conversions not included?</summary>
+            <div class="faq-answer">
+              <p>Because we refuse to ship flaky gimmicks or sneak your documents to third-party servers. True AI document chat, cloud sync, ISO PDF/A archival validation, and editable Word/Excel/PowerPoint round-trip conversions require remote servers or paid APIs. Every stall inside PorkFolio is built to work honestly and reliably right in your browser.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What do the “Scoped Local Tool” and “Lazy WASM Offline” badges mean?</summary>
+            <div class="faq-answer">
+              <p><strong>100% Offline JS</strong> tools work instantaneously using small libraries bundled right into PorkFolio. <strong>Scoped Local Tools</strong> work offline too, with a clear note at the top explaining their exact scope (for example, local HTML files rather than live external URLs). <strong>Lazy WASM Offline</strong> tools (OCR, AES-256 Password Protect, Unlock, and Repair) download a browser WebAssembly engine on demand only when you visit those specific stalls — your PDFs still never leave your device.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Will PorkFolio damage or overwrite my original PDF?</summary>
+            <div class="faq-answer">
+              <p>No. Your browser only reads your file and always downloads a freshly created copy, leaving your original PDF completely untouched.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="./assets/js/home.js"></script>
+</body>
+</html>

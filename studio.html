@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PorkFolio Studio — Pro Offline PDF Editor, Multi-Tool Pipeline &amp; Split-Pane Workbench</title>
+  <meta name="description" content="Adobe Acrobat-caliber 100% browser-local PDF editor and multi-tool studio. Edit text, annotate, stamp, e-sign, permanently redact, build forms, manage bookmarks &amp; thumbnails, chain safe multi-tool pipelines, and run all 42 PorkFolio tools side-by-side.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/studio.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#9E2B1C">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="PorkFolio Studio — Pro Offline PDF Editor &amp; Multi-Tool Workbench">
+  <meta property="og:description" content="Edit, annotate, stamp, e-sign, permanently redact, manage thumbnails &amp; bookmarks, chain safe multi-tool pipelines, and open all 42 PDF tools side-by-side — 100% offline.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/studio.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PorkFolio Studio — Pro Offline PDF Editor &amp; Multi-Tool Workbench">
+  <meta name="twitter:description" content="Direct on-canvas PDF editing, multi-doc tabs, bookmarks, thumbnails, safe multi-tool pipelines, and simultaneous split-pane access to all 42 offline PDF tools.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Rye&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/barn-theme.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/animations.css">
+  <link rel="stylesheet" href="./assets/css/studio.css">
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Studio",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/studio.html",
+        "description": "Pro browser-local PDF editor and multi-tool studio featuring multi-document tabs, drag-and-drop page thumbnails, PDF bookmarks, review comments, direct on-canvas editing (text, markups, stamps, e-signatures, permanent redaction, forms, links, crop, measurement), safe preflight-validated pipelines, and simultaneous split-pane access to all 42 PorkFolio tools.",
+        "featureList": [
+          "Multi-Document Tabs with immutable versioned Checkpoints and Undo/Redo",
+          "4-Panel Left Navigation Rail: Thumbnails, PDF Bookmarks (/Outlines), Comments Review, Properties & Preflight",
+          "Direct On-Canvas Editing: Text, Highlight/Underline/Strike, Sticky Notes, Ink, Shapes, Images, Built-in & Custom Stamps, Reusable E-Signature Drawer, Permanent Pixel-Burn Redactions, Form Builder, Clickable Links, Crop & Ruler",
+          "Full-text Find (Ctrl/Cmd+F) with page match highlighting and Quick Command Palette (Ctrl/Cmd+K)",
+          "Safe Multi-Tool Pipeline Builder with Preflight Safety Validator and 1-click Auto-Order Safely",
+          "Simultaneous Split-Pane Interactive Workbench for all 42 PorkFolio PDF tools",
+          "100% browser-local processing with zero server uploads"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to edit, review, and run multi-tool PDF workflows in PorkFolio Studio",
+        "description": "Open one or more PDFs, annotate or redact directly on the high-DPI canvas, chain automated pipelines safely, and export clean PDFs offline.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open PDFs as Multi-Document Tabs",
+            "text": "Upload one or more PDFs or click Sample Pack. Every document stays immutable in your local Vault starting at Checkpoint v0."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Edit On-Canvas, Manage Pages, or Build a Safe Pipeline",
+            "text": "Use the top ribbon to add text, markups, stamps, e-signatures, form fields, links, or permanent redactions; organize pages and bookmarks in the left rail; or chain tools in the right Pipeline & All-42-Tools dock."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify Preflight & Export Locally",
+            "text": "Inspect the Preflight health check or roll back to any versioned checkpoint, then export a real standards-compliant PDF right from your browser."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does PorkFolio Studio work like a desktop PDF editor without uploading my files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every editing tool — text, markups, stamps, e-signatures, permanent pixel-burn redactions, bookmarks, form fields, thumbnails, preflight checks, and multi-tool pipelines — executes 100% locally inside your browser using vendored pdf-lib, PDF.js, and optional browser WASM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PorkFolio Studio keep multi-tool editing and redaction safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your original PDF stays immutable at Checkpoint v0, every edit supports Ctrl/Cmd+Z undo/redo, pipeline steps run on cloned buffers with a Preflight Safety Validator and 1-click Auto-Order Safely, and redactions permanently pixel-burn sensitive areas so hidden text cannot be copied."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I still open any of the 42 individual PorkFolio tools side-by-side inside Studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the All 42 Tools tab in the right dock to add batch tools to your Pipeline or launch any tool live inside the Simultaneous Multi-Pane Workbench with 1-click PDF handoff and automatic checkpoint capture."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "PorkFolio Studio", "item": "https://angadsinghkataria.github.io/PorkFolio/studio.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="studio-page">
+  <a class="skip-link" href="#studio-app">Skip to PorkFolio Studio</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content" class="ps-main">
+    <!-- Hidden file inputs -->
+    <input id="ps-open-pdf-input" type="file" accept=".pdf,application/pdf" multiple class="sr-only">
+    <input id="ps-insert-pdf-input" type="file" accept=".pdf,application/pdf" class="sr-only">
+    <input id="ps-image-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+    <input id="ps-attach-input" type="file" class="sr-only">
+    <input id="ps-sig-upload-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+    <input id="ps-load-project-input" type="file" accept=".porkfolio,application/zip" class="sr-only">
+
+    <!-- FULL-VIEWPORT PRO DESKTOP STUDIO SHELL -->
+    <section id="studio-app" class="ps-app" aria-label="PorkFolio Pro PDF Studio Workspace">
+      <h1 class="sr-only">PorkFolio Studio — Pro Offline PDF Editor &amp; Multi-Tool Workbench</h1>
+
+      <!-- ROW 1: Multi-Document Tab Bar & Vault Controls -->
+      <div class="ps-docbar" role="region" aria-label="Open PDF document tabs">
+        <div class="ps-docbar-left">
+          <div class="ps-doctabs" id="ps-doctabs" role="tablist" aria-label="Document tabs"></div>
+          <button type="button" class="ps-tab-add" id="ps-open-btn" title="Open PDF file(s)">
+            <span data-ico="plus"></span><span>Open PDF</span>
+          </button>
+          <button type="button" class="ps-tab-add is-hay" id="ps-sample-btn" title="Load 2 sample PDFs with forms and PII">
+            <span>Sample Pack</span>
+          </button>
+        </div>
+
+        <div class="ps-docbar-right">
+          <div class="ps-stage-switch" role="tablist" aria-label="Center workspace view">
+            <button type="button" role="tab" aria-selected="true" class="ps-stage-btn is-active" id="ps-view-canvas-btn">
+              Editor Canvas
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ps-stage-btn" id="ps-view-panes-btn">
+              Split Panes (<span id="ps-pane-count">0</span>)
+            </button>
+          </div>
+          <button type="button" class="ps-doc-action" id="ps-save-project-btn" title="Save complete Studio workspace as local .porkfolio project (Ctrl/Cmd+S)" disabled>
+            <span data-ico="saveProject"></span><span class="ps-hide-md">Save Project</span>
+          </button>
+          <button type="button" class="ps-doc-action" id="ps-load-project-btn" title="Load a saved .porkfolio project file">
+            <span data-ico="loadProject"></span><span class="ps-hide-md">Load Project</span>
+          </button>
+          <button type="button" class="ps-doc-action" id="ps-merge-tabs-btn" title="Merge all open document tabs into one new PDF tab" disabled>
+            <span data-ico="merge"></span><span class="ps-hide-md">Merge</span>
+          </button>
+          <button type="button" class="ps-doc-action" id="ps-compare-tabs-btn" title="Compare open tabs side-by-side" disabled>
+            <span data-ico="compare"></span><span class="ps-hide-md">Compare</span>
+          </button>
+          <button type="button" class="ps-doc-action is-ckpt" id="ps-ckpt-btn" title="Open Checkpoint History &amp; Rollback Ledger" disabled>
+            <span data-ico="history"></span><span id="ps-ckpt-badge">v0</span>
+          </button>
+          <button type="button" class="ps-doc-action" id="ps-expand-btn" title="Expand workspace height inside page" aria-pressed="false">
+            <span id="ps-expand-lbl">Expand</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROW 2: Crisp Pro Top Ribbon -->
+      <div class="ps-ribbon" role="toolbar" aria-label="PDF Editing &amp; Studio Tools">
+        <div class="ps-ribbon-group">
+          <button type="button" class="ps-tool-btn is-toggle is-active" id="ps-toggle-left-btn" title="Toggle Left Navigation Rail" aria-pressed="true">
+            <span data-ico="panelLeft"></span>
+          </button>
+        </div>
+
+        <!-- Navigate -->
+        <div class="ps-ribbon-group" aria-label="Navigate tools">
+          <button type="button" class="ps-tool-btn is-active" data-tool="select" title="Select &amp; Move (V)">
+            <span data-ico="select"></span><span class="ps-tl">Select</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="hand" title="Hand Pan (H)">
+            <span data-ico="hand"></span><span class="ps-tl">Hand</span>
+          </button>
+        </div>
+
+        <!-- Edit & Markup -->
+        <div class="ps-ribbon-group" aria-label="Text and markup tools">
+          <button type="button" class="ps-tool-btn" data-tool="text" title="Add Text Box (T)">
+            <span data-ico="text"></span><span class="ps-tl">Text</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="highlight" title="Highlight (L)">
+            <span data-ico="highlight"></span><span class="ps-tl">Highlight</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="underline" title="Underline (U)">
+            <span data-ico="underline"></span><span class="ps-tl">Underline</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="strike" title="Strikethrough (S)">
+            <span data-ico="strike"></span><span class="ps-tl">Strike</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="note" title="Sticky Note Comment Pin (N)">
+            <span data-ico="note"></span><span class="ps-tl">Note</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="ink" title="Freehand Ink Pen (D)">
+            <span data-ico="ink"></span><span class="ps-tl">Ink</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="marker" title="Highlighter Pen (P)">
+            <span data-ico="marker"></span><span class="ps-tl">Marker</span>
+          </button>
+        </div>
+
+        <!-- Shapes, Media, Stamps & Sign -->
+        <div class="ps-ribbon-group" aria-label="Shapes, stamps, and signature tools">
+          <button type="button" class="ps-tool-btn" data-tool="shape" title="Shapes &amp; Callouts (Rect, Ellipse, Line, Arrow, Callout)">
+            <span data-ico="shape"></span><span class="ps-tl">Shapes</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="image" id="ps-insert-img-btn" title="Insert Image (I)">
+            <span data-ico="image"></span><span class="ps-tl">Image</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="stamp" id="ps-stamp-tool-btn" title="Built-in &amp; Custom Stamps (M)">
+            <span data-ico="stamp"></span><span class="ps-tl">Stamp</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="signature" id="ps-sign-tool-btn" title="Reusable E-Signature &amp; Initials Drawer (G)">
+            <span data-ico="sign"></span><span class="ps-tl">Sign</span>
+          </button>
+        </div>
+
+        <!-- Pro PDF Tools -->
+        <div class="ps-ribbon-group" aria-label="Redaction, forms, links, crop, and measurement tools">
+          <button type="button" class="ps-tool-btn is-danger" data-tool="redact" title="Mark &amp; Permanently Apply Redactions (R)">
+            <span data-ico="redact"></span><span class="ps-tl">Redact</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="form" title="Fill Forms &amp; Create Form Fields (F)">
+            <span data-ico="form"></span><span class="ps-tl">Forms</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="link" title="Add Clickable Hyperlink Region (K)">
+            <span data-ico="link"></span><span class="ps-tl">Link</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="crop" title="Interactive Crop Handles (C)">
+            <span data-ico="crop"></span><span class="ps-tl">Crop</span>
+          </button>
+          <button type="button" class="ps-tool-btn" data-tool="measure" title="Measurement &amp; Area Ruler (E)">
+            <span data-ico="ruler"></span><span class="ps-tl">Measure</span>
+          </button>
+        </div>
+
+        <!-- Right-aligned Actions -->
+        <div class="ps-ribbon-right">
+          <div class="ps-ribbon-group">
+            <button type="button" class="ps-tool-btn" id="ps-undo-btn" title="Undo (Ctrl/Cmd+Z)" disabled>
+              <span data-ico="undo"></span>
+            </button>
+            <button type="button" class="ps-tool-btn" id="ps-redo-btn" title="Redo (Ctrl/Cmd+Shift+Z)" disabled>
+              <span data-ico="redo"></span>
+            </button>
+            <button type="button" class="ps-tool-btn" id="ps-find-btn" title="Find in Document (Ctrl/Cmd+F)">
+              <span data-ico="search"></span>
+            </button>
+            <button type="button" class="ps-tool-btn" id="ps-cmd-btn" title="Quick Command Palette (Ctrl/Cmd+K)">
+              <span data-ico="command"></span><span class="ps-kbd-chip">⌘K</span>
+            </button>
+            <button type="button" class="ps-tool-btn" id="ps-desk-toggle-btn" title="Toggle Dark / Light Drafting Desk Backdrop" aria-pressed="true">
+              <span data-ico="deskDark" id="ps-desk-ico"></span>
+            </button>
+            <button type="button" class="ps-tool-btn" id="ps-shortcuts-btn" title="Keyboard Shortcuts (?)">
+              <span data-ico="keyboard"></span>
+            </button>
+          </div>
+
+          <div class="ps-ribbon-group ps-ribbon-export">
+            <button type="button" class="ps-tool-btn" id="ps-print-btn" title="Print Active PDF" disabled>
+              <span data-ico="print"></span>
+            </button>
+            <button type="button" class="ps-tool-btn" id="ps-protect-btn" title="AES-256 Password Protect (WASM)" disabled>
+              <span data-ico="lock"></span><span class="ps-tl">Protect</span>
+            </button>
+            <button type="button" class="ps-export-btn" id="ps-export-btn" disabled>
+              <span data-ico="download"></span><span>Export PDF</span>
+            </button>
+            <button type="button" class="ps-tool-btn is-toggle is-active" id="ps-toggle-right-btn" title="Toggle Right Inspector / Pipeline / 42-Tools Dock" aria-pressed="true">
+              <span data-ico="panelRight"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: Main 3-Column Pro Workspace -->
+      <div class="ps-workspace" id="ps-workspace">
+
+        <!-- LEFT: Collapsible 4-Panel Navigation Rail -->
+        <aside class="ps-left-rail" id="ps-left-rail" aria-label="Document Navigation Rail">
+          <div class="ps-rail-tabs" role="tablist" aria-label="Navigation rail panels">
+            <button type="button" role="tab" aria-selected="true" class="ps-rail-tab is-active" data-rail="thumbnails" title="Page Thumbnails">
+              <span data-ico="thumbs"></span><span class="ps-rail-lbl">Pages</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ps-rail-tab" data-rail="bookmarks" title="Bookmarks &amp; Outlines">
+              <span data-ico="bookmark"></span><span class="ps-rail-lbl">Outlines</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ps-rail-tab" data-rail="comments" title="Comments &amp; Annotations">
+              <span data-ico="comments"></span><span class="ps-rail-lbl">Review</span>
+              <span class="ps-rail-count hidden" id="ps-comments-badge">0</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ps-rail-tab" data-rail="properties" title="Properties, Preflight &amp; Attachments">
+              <span data-ico="info"></span><span class="ps-rail-lbl">Info</span>
+            </button>
+          </div>
+
+          <div class="ps-rail-body" id="ps-rail-body">
+            <!-- Panel 1: Thumbnails -->
+            <div class="ps-rail-panel" id="ps-rail-thumbnails">
+              <div class="ps-rail-head">
+                <strong>Page Thumbnails</strong>
+                <span class="mono" id="ps-thumb-sel-count">0 pages</span>
+              </div>
+              <div class="ps-thumb-actions" aria-label="Page actions">
+                <button type="button" class="ps-mini-btn" id="ps-pg-rot-ccw" title="Rotate selected 90° CCW" disabled><span data-ico="rotateCcw"></span></button>
+                <button type="button" class="ps-mini-btn" id="ps-pg-rot-cw" title="Rotate selected 90° CW" disabled><span data-ico="rotateCw"></span></button>
+                <button type="button" class="ps-mini-btn" id="ps-pg-dup" title="Duplicate selected page(s)" disabled><span data-ico="copy"></span></button>
+                <button type="button" class="ps-mini-btn" id="ps-pg-blank" title="Insert blank page after current" disabled><span data-ico="plus"></span></button>
+                <button type="button" class="ps-mini-btn" id="ps-pg-insert-pdf" title="Insert pages from another PDF" disabled><span data-ico="upload"></span></button>
+                <button type="button" class="ps-mini-btn" id="ps-pg-extract" title="Extract selected pages to new tab" disabled><span data-ico="extract"></span></button>
+                <button type="button" class="ps-mini-btn is-danger" id="ps-pg-del" title="Delete selected page(s)" disabled><span data-ico="trash"></span></button>
+              </div>
+              <div class="ps-thumb-list" id="ps-thumb-list">
+                <p class="ps-empty-note">Open a PDF to view, drag-reorder, rotate, duplicate, extract, or insert pages.</p>
+              </div>
+            </div>
+
+            <!-- Panel 2: Bookmarks / Outlines -->
+            <div class="ps-rail-panel hidden" id="ps-rail-bookmarks">
+              <div class="ps-rail-head">
+                <strong>Bookmarks (/Outlines)</strong>
+                <button type="button" class="ps-mini-btn is-accent" id="ps-add-bm-btn" title="Add bookmark for current page" disabled>
+                  <span data-ico="plus"></span> Add
+                </button>
+              </div>
+              <p class="ps-rail-hint">Exported as standard PDF <code>/Outlines</code> readable in Acrobat &amp; Preview.</p>
+              <div class="ps-bm-list" id="ps-bm-list">
+                <p class="ps-empty-note">No bookmarks yet. Click <strong>Add</strong> to bookmark the current page.</p>
+              </div>
+            </div>
+
+            <!-- Panel 3: Comments & Annotations Review -->
+            <div class="ps-rail-panel hidden" id="ps-rail-comments">
+              <div class="ps-rail-head">
+                <strong>Review &amp; Comments</strong>
+                <span class="mono" id="ps-review-count">0 items</span>
+              </div>
+              <div class="ps-review-filters">
+                <input type="search" id="ps-review-search" class="ps-input-sm" placeholder="Filter comments, author, text…">
+                <div class="ps-chip-row" id="ps-review-filter-chips">
+                  <button type="button" class="ps-chip is-active" data-cfilter="all">All</button>
+                  <button type="button" class="ps-chip" data-cfilter="open">Open</button>
+                  <button type="button" class="ps-chip" data-cfilter="resolved">Resolved</button>
+                  <button type="button" class="ps-chip" data-cfilter="redact">Redactions</button>
+                </div>
+              </div>
+              <div class="ps-comments-list" id="ps-comments-list">
+                <p class="ps-empty-note">Add sticky notes, highlights, stamps, or redactions on the canvas to review them here.</p>
+              </div>
+            </div>
+
+            <!-- Panel 4: Properties, Preflight & Attachments -->
+            <div class="ps-rail-panel hidden" id="ps-rail-properties">
+              <div class="ps-rail-head">
+                <strong>Document Properties</strong>
+                <button type="button" class="ps-mini-btn" id="ps-scrub-meta-btn" title="Scrub all metadata fields" disabled>Scrub</button>
+              </div>
+              <form class="ps-meta-form" id="ps-meta-form">
+                <label class="ps-field"><span>Title</span><input type="text" id="ps-meta-title" class="ps-input-sm" placeholder="Document Title"></label>
+                <label class="ps-field"><span>Author</span><input type="text" id="ps-meta-author" class="ps-input-sm" placeholder="Author Name"></label>
+                <label class="ps-field"><span>Subject</span><input type="text" id="ps-meta-subject" class="ps-input-sm" placeholder="Subject / Summary"></label>
+                <label class="ps-field"><span>Keywords</span><input type="text" id="ps-meta-keywords" class="ps-input-sm" placeholder="comma, separated, tags"></label>
+                <label class="ps-field"><span>Creator</span><input type="text" id="ps-meta-creator" class="ps-input-sm" placeholder="Creator App"></label>
+              </form>
+
+              <div class="ps-subhead">
+                <strong>Preflight Health Check</strong>
+              </div>
+              <div class="ps-preflight-list" id="ps-doc-preflight-list">
+                <p class="ps-empty-note">Open a PDF to run local preflight diagnostics.</p>
+              </div>
+
+              <div class="ps-subhead">
+                <strong>Embedded Attachments</strong>
+                <button type="button" class="ps-mini-btn is-accent" id="ps-add-attach-btn" disabled>
+                  <span data-ico="paperclip"></span> Attach
+                </button>
+              </div>
+              <div class="ps-attach-list" id="ps-attach-list">
+                <p class="ps-empty-note">No embedded file attachments.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTER: High-DPI Editor Canvas + Simultaneous Multi-Pane Workbench -->
+        <section class="ps-center" id="ps-center" aria-label="PDF Canvas and Multi-Pane Stage">
+          <!-- Floating Full-Text Find Bar (Ctrl/Cmd+F) -->
+          <div class="ps-findbar hidden" id="ps-findbar" role="search" aria-label="Find text in PDF">
+            <span data-ico="search"></span>
+            <input type="search" id="ps-find-input" class="ps-find-input" placeholder="Find text across all pages…" autocomplete="off">
+            <span class="ps-find-count mono" id="ps-find-count">0 / 0</span>
+            <button type="button" class="ps-mini-btn" id="ps-find-prev" title="Previous match (Shift+Enter)">&#9650;</button>
+            <button type="button" class="ps-mini-btn" id="ps-find-next" title="Next match (Enter)">&#9660;</button>
+            <label class="ps-find-case" title="Case sensitive"><input type="checkbox" id="ps-find-case"> Aa</label>
+            <button type="button" class="ps-mini-btn" id="ps-find-close" title="Close Find (Esc)">&times;</button>
+          </div>
+
+          <!-- Unapplied Redactions Safety Banner -->
+          <div class="ps-redact-banner hidden" id="ps-redact-banner" role="status">
+            <span id="ps-redact-banner-text">0 redaction mark(s) pending pixel-burn.</span>
+            <div class="ps-redact-banner-actions">
+              <button type="button" class="ps-btn-sm is-danger" id="ps-apply-redacts-btn">Apply Permanent Redactions</button>
+              <button type="button" class="ps-btn-sm" id="ps-clear-redacts-btn">Clear Marks</button>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW A: High-DPI Interactive PDF Canvas -->
+          <div class="ps-canvas-stage" id="ps-canvas-stage" data-desk="dark" data-view-mode="continuous">
+            <div class="ps-empty-canvas" id="ps-empty-canvas">
+              <div class="ps-empty-seal" id="ps-empty-mascot" aria-hidden="true"></div>
+              <h2>PorkFolio Pro Studio</h2>
+              <p>
+                Open any PDF to edit text, annotate, stamp, e-sign, permanently redact, build forms, organize thumbnails &amp; bookmarks, or chain all 42 offline tools safely inside your browser.
+              </p>
+              <div class="ps-empty-actions">
+                <button type="button" class="btn btn-primary" id="ps-empty-open-btn">Open PDF File(s)</button>
+                <button type="button" class="btn btn-hay" id="ps-empty-sample-btn">Load Sample Pack (2 PDFs)</button>
+                <button type="button" class="btn btn-paper" id="ps-empty-load-proj-btn">Load .porkfolio Project</button>
+                <button type="button" class="btn btn-paper" id="ps-empty-blank-btn">New Blank A4 PDF</button>
+              </div>
+              <div class="ps-empty-hints mono">
+                <span>Ctrl/Cmd+K Command Palette</span>
+                <span>&middot;</span>
+                <span>Ctrl/Cmd+F Find Text</span>
+                <span>&middot;</span>
+                <span>Ctrl/Cmd+Z Undo</span>
+                <span>&middot;</span>
+                <span>Zero Server Uploads</span>
+              </div>
+            </div>
+            <div class="ps-pages-viewport hidden" id="ps-pages-viewport"></div>
+          </div>
+
+          <!-- SUB-VIEW B: Simultaneous Multi-Pane Workbench (All 42 Tools Live) -->
+          <div class="ps-panes-stage hidden" id="ps-panes-stage-wrap">
+            <div class="ps-panes-bar">
+              <div class="ps-pane-tabs" id="ps-pane-tab-strip"></div>
+              <div class="ps-panes-controls">
+                <button type="button" class="ps-btn-sm" id="ps-pane-layout-btn">Layout: Split Side-by-Side</button>
+                <button type="button" class="ps-btn-sm is-hay" id="ps-push-all-panes-btn" disabled>Send Active PDF to Panes</button>
+                <button type="button" class="ps-btn-sm" id="ps-demo-split-btn">Launch Edit + Sign Split</button>
+              </div>
+            </div>
+            <div class="ps-panes-empty" id="ps-panes-empty">
+              <h3>Simultaneous Multi-Pane Workbench (All 42 Tools)</h3>
+              <p>Open any tool from the <strong>All 42 Tools</strong> tab on the right (e.g., Edit PDF + Sign PDF or Compare + OCR) side-by-side. Push your active document with 1 click, and exports capture straight back as a new Checkpoint.</p>
+              <button type="button" class="btn btn-hay" id="ps-empty-split-launch-btn">Launch Edit PDF + Sign PDF Side-by-Side</button>
+            </div>
+            <div class="ps-panes-grid is-split hidden" id="ps-panes-grid"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Collapsible 3-Tab Dock (Inspector | Pipeline | All 42 Tools) -->
+        <aside class="ps-right-dock" id="ps-right-dock" aria-label="Inspector, Pipeline, and All 42 Tools Dock">
+          <div class="ps-dock-tabs" role="tablist" aria-label="Right dock mode">
+            <button type="button" role="tab" aria-selected="true" class="ps-dock-tab is-active" data-dock="inspector">
+              <span data-ico="inspector"></span><span>Inspector</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ps-dock-tab" data-dock="pipeline">
+              <span data-ico="pipeline"></span><span>Pipeline (<span id="ps-pipe-count">0</span>)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="ps-dock-tab" data-dock="tools">
+              <span data-ico="tools"></span><span>42 Tools</span>
+            </button>
+          </div>
+
+          <div class="ps-dock-body">
+            <!-- TAB 1: Live Contextual Inspector -->
+            <div class="ps-dock-panel" id="ps-dock-inspector">
+              <div id="ps-inspector-content"></div>
+              <div class="ps-inspector-ckpt-box">
+                <div class="ps-subhead">
+                  <strong>Checkpoint Safety</strong>
+                  <span class="mono" id="ps-insp-ckpt-label">No doc</span>
+                </div>
+                <p class="ps-rail-hint">Commit live canvas markups into a versioned checkpoint before running pipelines or trying risky edits.</p>
+                <div class="ps-btn-row">
+                  <button type="button" class="ps-btn-sm is-hay" id="ps-bake-ckpt-btn" disabled>Save Checkpoint</button>
+                  <button type="button" class="ps-btn-sm" id="ps-open-ckpt-modal-btn" disabled>History Ledger</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: Safe Multi-Tool Pipeline Builder -->
+            <div class="ps-dock-panel hidden" id="ps-dock-pipeline">
+              <div class="ps-subhead">
+                <strong>Safe Preset Recipes</strong>
+              </div>
+              <div class="ps-recipe-list" id="ps-recipe-grid"></div>
+
+              <!-- Live Preflight Safety Validator -->
+              <div id="ps-pipe-preflight" class="ps-preflight-box is-warn" role="status" aria-live="polite"></div>
+
+              <!-- Pipeline Steps Queue -->
+              <div class="ps-pipe-queue" id="ps-pipe-queue"></div>
+
+              <!-- Pipeline Execution Controls -->
+              <div class="ps-pipe-actions">
+                <button type="button" class="ps-btn-sm is-primary" id="ps-run-pipe-btn" disabled>Run Safe Pipeline</button>
+                <button type="button" class="ps-btn-sm is-danger hidden" id="ps-cancel-pipe-btn">Cancel</button>
+                <button type="button" class="ps-btn-sm" id="ps-clear-pipe-btn">Clear</button>
+              </div>
+              <div class="mono ps-pipe-status" id="ps-pipe-status">Ready</div>
+              <div id="ps-pipe-progress"></div>
+              <div id="ps-pipe-log" class="ps-pipe-log hidden"></div>
+
+              <div id="ps-artifacts-box" class="ps-artifacts-box hidden">
+                <div class="ps-subhead"><strong>Exported Side Artifacts</strong></div>
+                <div id="ps-artifacts-list" class="ps-artifacts-list"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3: All 42 PorkFolio Tools Browser -->
+            <div class="ps-dock-panel hidden" id="ps-dock-tools">
+              <label for="ps-tools-search" class="sr-only">Search all 42 PDF tools</label>
+              <input id="ps-tools-search" type="search" class="ps-input-sm" placeholder="Search 42 tools (merge, pii, sign…)" autocomplete="off">
+              <div class="ps-chip-row" id="ps-tools-cats" role="tablist" aria-label="Filter 42 tools by category"></div>
+              <div class="ps-tools-count mono" id="ps-tools-count">42 tools available</div>
+              <div class="ps-tools-list" id="ps-tools-list"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ROW 4: Bottom Status & Zoom Bar -->
+      <div class="ps-statusbar" role="status" aria-label="Document status and zoom controls">
+        <div class="ps-status-left">
+          <button type="button" class="ps-sb-btn" id="ps-prev-pg-btn" title="Previous Page" disabled>&#9664;</button>
+          <span class="ps-page-jump">
+            Page <input type="number" id="ps-page-input" min="1" value="1" aria-label="Current page number" disabled>
+            <span>/ <span id="ps-page-total">0</span></span>
+          </span>
+          <button type="button" class="ps-sb-btn" id="ps-next-pg-btn" title="Next Page" disabled>&#9654;</button>
+
+          <span class="ps-sb-sep" aria-hidden="true"></span>
+          <div class="ps-view-modes" role="group" aria-label="Page display mode">
+            <button type="button" class="ps-sb-btn" data-vmode="single" title="Single Page View"><span data-ico="singlePage"></span></button>
+            <button type="button" class="ps-sb-btn is-active" data-vmode="continuous" title="Continuous Scroll View"><span data-ico="scrollPages"></span></button>
+            <button type="button" class="ps-sb-btn" data-vmode="facing" title="2-Page Facing Spread"><span data-ico="facingPages"></span></button>
+          </div>
+        </div>
+
+        <div class="ps-status-center mono">
+          <span id="ps-status-tool-hint">Ready &middot; Open a PDF or load Sample Pack</span>
+          <span class="ps-sb-sep ps-hide-md" aria-hidden="true"></span>
+          <span id="ps-status-coords" class="ps-hide-md">X: — &middot; Y: —</span>
+          <span class="ps-sb-sep ps-hide-md" aria-hidden="true"></span>
+          <span id="ps-status-docinfo" class="ps-hide-md">No document</span>
+        </div>
+
+        <div class="ps-status-right">
+          <button type="button" class="ps-sb-btn" id="ps-zoom-out-btn" title="Zoom Out (-)" disabled><span data-ico="minus"></span></button>
+          <select id="ps-zoom-select" class="ps-zoom-select" aria-label="Zoom level" disabled>
+            <option value="0.25">25%</option>
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="1" selected>100%</option>
+            <option value="1.25">125%</option>
+            <option value="1.5">150%</option>
+            <option value="2">200%</option>
+            <option value="3">300%</option>
+          </select>
+          <button type="button" class="ps-sb-btn" id="ps-zoom-in-btn" title="Zoom In (+)" disabled><span data-ico="plus"></span></button>
+          <button type="button" class="ps-sb-btn" id="ps-fit-width-btn" title="Fit Width" disabled>Fit W</button>
+          <button type="button" class="ps-sb-btn" id="ps-fit-page-btn" title="Fit Page" disabled>Fit P</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact AEO & FAQ Below the Full-Viewport Studio Shell -->
+    <div class="container ps-below-fold">
+      <section class="aeo-box" aria-labelledby="aeo-studio-heading">
+        <span class="aeo-kicker">Farmer's Almanac &middot; Pro Browser-Local PDF Studio</span>
+        <h2 id="aeo-studio-heading">How does PorkFolio Studio rival desktop PDF editors while staying 100% offline?</h2>
+        <p>
+          <strong>PorkFolio Studio</strong> pairs a full Adobe Acrobat-style desktop workspace — multi-document tabs, drag-and-drop thumbnails, real PDF <code>/Outlines</code> bookmarks, review comments, direct on-canvas editing, built-in &amp; custom stamps, a reusable e-signature drawer, permanent pixel-burn redactions, form building, interactive crop, and measurement tools — with a <strong>Safe Multi-Tool Pipeline</strong> and <strong>Simultaneous Split-Pane access to all 42 PorkFolio tools</strong>. Every byte stays strictly inside your own browser memory.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Editing Engine</dt><dd>On-Canvas Vector + Pixel Redact</dd></div>
+          <div class="aeo-spec-item"><dt>Tools Accessible</dt><dd>All 42 PorkFolio Tools</dd></div>
+          <div class="aeo-spec-item"><dt>Safety &amp; Rollback</dt><dd>Preflight Validator + Checkpoints</dd></div>
+          <div class="aeo-spec-item"><dt>Server Uploads</dt><dd>Zero (100% Browser Local)</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="studio-faq-heading">
+        <h2 id="studio-faq-heading">PorkFolio Studio — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are redactions made in PorkFolio Studio truly permanent?</summary>
+            <div class="faq-answer">
+              <p>Yes. When you draw redaction boxes with the Redact tool and click <strong>Apply Permanent Redactions</strong>, affected pages are rasterized at high DPI with opaque burn-in bars so underlying text and vector graphics are completely destroyed and cannot be copied or uncovered.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do Checkpoints and Undo/Redo protect my original PDF?</summary>
+            <div class="faq-answer">
+              <p>Every PDF you open is preserved untouched as Checkpoint <code>v0</code>. Canvas edits support instant <code>Ctrl/Cmd+Z</code> undo and <code>Ctrl/Cmd+Shift+Z</code> redo, while every page operation, pipeline step, redaction burn-in, or split-pane export writes a restorable checkpoint with exact page and byte deltas.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are the 42 individual tool pages in the 7 Pig Pens still separate?</summary>
+            <div class="faq-answer">
+              <p>Yes! All 42 standalone tool stalls remain fast, independent pages for quick single chores. PorkFolio Studio simply gives power users a unified desktop workbench and multi-tool pipeline alongside them.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL 1: Reusable E-Signature & Initials Drawer -->
+  <div class="ps-modal-backdrop hidden" id="ps-sig-modal" role="dialog" aria-modal="true" aria-labelledby="ps-sig-title">
+    <div class="ps-modal">
+      <div class="ps-modal-head">
+        <h2 id="ps-sig-title">E-Signature &amp; Initials Drawer</h2>
+        <button type="button" class="ps-mini-btn" data-close-modal="ps-sig-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="ps-modal-body">
+        <div class="ps-chip-row mb-2" id="ps-sig-tabs">
+          <button type="button" class="ps-chip is-active" data-sigtab="draw">Draw Ink</button>
+          <button type="button" class="ps-chip" data-sigtab="type">Type Cursive</button>
+          <button type="button" class="ps-chip" data-sigtab="upload">Upload Image</button>
+        </div>
+
+        <div id="ps-sig-panel-draw">
+          <canvas id="ps-sig-pad" class="ps-sig-pad" width="460" height="150"></canvas>
+          <div class="ps-btn-row mt-1">
+            <label class="ps-inline-lbl">Ink <input type="color" id="ps-sig-color" value="#1B2A4A"></label>
+            <label class="ps-inline-lbl">Weight <input type="range" id="ps-sig-weight" min="1.5" max="6" step="0.5" value="2.8"></label>
+            <button type="button" class="ps-btn-sm" id="ps-sig-clear-btn">Clear Pad</button>
+          </div>
+        </div>
+
+        <div id="ps-sig-panel-type" class="hidden">
+          <input type="text" id="ps-sig-type-input" class="ps-input-sm" value="Barnaby Pig" placeholder="Type your signature or initials">
+          <div class="ps-sig-type-preview" id="ps-sig-type-preview">Barnaby Pig</div>
+        </div>
+
+        <div id="ps-sig-panel-upload" class="hidden">
+          <button type="button" class="ps-btn-sm is-hay" id="ps-sig-pick-file-btn">Choose PNG / JPG Signature</button>
+          <p class="ps-rail-hint mt-1" id="ps-sig-upload-status">Transparent PNG recommended.</p>
+        </div>
+
+        <div class="ps-btn-row mt-2">
+          <button type="button" class="ps-btn-sm is-primary" id="ps-sig-save-place-btn">Save &amp; Place on PDF</button>
+          <button type="button" class="ps-btn-sm" id="ps-sig-save-only-btn">Save to Drawer</button>
+        </div>
+
+        <div class="ps-subhead mt-2"><strong>Saved Reusable Signatures &amp; Initials</strong></div>
+        <div class="ps-saved-sigs" id="ps-saved-sigs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Built-in & Custom Stamp Picker -->
+  <div class="ps-modal-backdrop hidden" id="ps-stamp-modal" role="dialog" aria-modal="true" aria-labelledby="ps-stamp-title">
+    <div class="ps-modal">
+      <div class="ps-modal-head">
+        <h2 id="ps-stamp-title">Woodcut &amp; Office Stamps</h2>
+        <button type="button" class="ps-mini-btn" data-close-modal="ps-stamp-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="ps-modal-body">
+        <div class="ps-stamp-grid" id="ps-stamp-presets"></div>
+        <div class="ps-subhead mt-2"><strong>Custom Dated Stamp</strong></div>
+        <div class="ps-custom-stamp-row">
+          <input type="text" id="ps-custom-stamp-text" class="ps-input-sm" value="VERIFIED COPY" placeholder="Custom stamp text">
+          <input type="color" id="ps-custom-stamp-color" value="#9E2B1C" title="Stamp ink color">
+          <label class="ps-inline-lbl"><input type="checkbox" id="ps-custom-stamp-date" checked> Date</label>
+          <button type="button" class="ps-btn-sm is-primary" id="ps-custom-stamp-use-btn">Use Custom</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Quick Command Palette (Ctrl/Cmd+K) -->
+  <div class="ps-modal-backdrop hidden" id="ps-cmd-modal" role="dialog" aria-modal="true" aria-labelledby="ps-cmd-title">
+    <div class="ps-modal ps-cmd-modal">
+      <h2 id="ps-cmd-title" class="sr-only">Quick Command Palette</h2>
+      <div class="ps-cmd-search-wrap">
+        <span data-ico="command"></span>
+        <input type="search" id="ps-cmd-input" class="ps-cmd-input" placeholder="Type any Studio action, recipe, or any of the 42 tools…" autocomplete="off">
+        <button type="button" class="ps-mini-btn" data-close-modal="ps-cmd-modal">Esc</button>
+      </div>
+      <div class="ps-cmd-results" id="ps-cmd-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Checkpoint History & Rollback Ledger -->
+  <div class="ps-modal-backdrop hidden" id="ps-ckpt-modal" role="dialog" aria-modal="true" aria-labelledby="ps-ckpt-title">
+    <div class="ps-modal ps-modal-wide">
+      <div class="ps-modal-head">
+        <h2 id="ps-ckpt-title">Immutable Checkpoint Ledger &amp; Rollback</h2>
+        <button type="button" class="ps-mini-btn" data-close-modal="ps-ckpt-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="ps-modal-body">
+        <p class="ps-rail-hint">Original bytes (<code>v0</code>) are always preserved untouched. Revert to any version or download any snapshot directly.</p>
+        <div class="ps-ckpt-table" id="ps-ckpt-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Keyboard Shortcuts (?) -->
+  <div class="ps-modal-backdrop hidden" id="ps-keys-modal" role="dialog" aria-modal="true" aria-labelledby="ps-keys-title">
+    <div class="ps-modal">
+      <div class="ps-modal-head">
+        <h2 id="ps-keys-title">PorkFolio Studio Keyboard Shortcuts</h2>
+        <button type="button" class="ps-mini-btn" data-close-modal="ps-keys-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="ps-modal-body">
+        <div class="ps-keys-grid mono">
+          <div><kbd>Ctrl/⌘ K</kbd> Command Palette</div>
+          <div><kbd>Ctrl/⌘ S</kbd> Save .porkfolio Project</div>
+          <div><kbd>Ctrl/⌘ F</kbd> Find in PDF</div>
+          <div><kbd>Ctrl/⌘ Z</kbd> Undo Edit</div>
+          <div><kbd>Ctrl/⌘ ⇧ Z</kbd> Redo Edit</div>
+          <div><kbd>V</kbd> Select Tool</div>
+          <div><kbd>H</kbd> Hand Pan Tool</div>
+          <div><kbd>T</kbd> Text Box</div>
+          <div><kbd>L</kbd> Highlight</div>
+          <div><kbd>U</kbd> Underline</div>
+          <div><kbd>S</kbd> Strikethrough</div>
+          <div><kbd>N</kbd> Sticky Note</div>
+          <div><kbd>D</kbd> Freehand Ink</div>
+          <div><kbd>P</kbd> Highlighter Pen</div>
+          <div><kbd>M</kbd> Stamps</div>
+          <div><kbd>G</kbd> E-Signature Drawer</div>
+          <div><kbd>R</kbd> Redact Tool</div>
+          <div><kbd>F</kbd> Forms Tool</div>
+          <div><kbd>K</kbd> Link Region</div>
+          <div><kbd>C</kbd> Crop Tool</div>
+          <div><kbd>E</kbd> Ruler / Measure</div>
+          <div><kbd>+ / -</kbd> Zoom In / Out</div>
+          <div><kbd>Del</kbd> Delete Selected</div>
+          <div><kbd>Esc</kbd> Cancel / Select Tool</div>
+          <div><kbd>?</kbd> Show Shortcuts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="./assets/js/studio.js"></script>
+</body>
+</html>
