@@ -3,9 +3,14 @@
  */
 
 import { initBarnPage, renderPigPenHtml, TOOLS, CATEGORIES } from './barn-ui.js';
-import { getHomePanoramaSvg, getWoodcutIcon, getWoodcutDivider } from './mascots.js';
+import { getHomePanoramaSvg, getPigMascot, getWoodcutIcon, getWoodcutDivider } from './mascots.js';
 
 initBarnPage({ slug: null, basePath: './' });
+
+const studioSeal = document.getElementById('studio-showcase-seal');
+if (studioSeal) {
+  studioSeal.innerHTML = getPigMascot('stamp', { size: 84, label: '' });
+}
 
 // Inject Full-Bleed Cartoon Woodcut Farmstead Panorama
 const heroArt = document.getElementById('home-hero-art');

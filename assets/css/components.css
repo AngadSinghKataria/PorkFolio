@@ -160,6 +160,140 @@
   color: var(--paper-bright);
 }
 
+/* Distinct Carved-Timber PorkFolio Studio Navbar Button */
+.barn-studio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--hay-bright);
+  background-image: var(--hatch-fine);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.82rem;
+  border-radius: 2px;
+  border: 2.5px solid var(--ink);
+  outline: 1px dashed rgba(29, 21, 16, 0.45);
+  outline-offset: -4px;
+  box-shadow: 2px 3px 0 var(--ink);
+  white-space: nowrap;
+  transition: transform 0.1s steps(2, end), background-color 0.1s steps(2, end);
+}
+
+.barn-studio-btn:hover {
+  background-color: var(--paper-bright);
+  color: var(--barn-red);
+  transform: translateY(-1px);
+}
+
+.barn-studio-btn[aria-current="page"] {
+  background-color: var(--barn-red);
+  color: var(--paper-bright);
+  outline-color: rgba(247, 238, 219, 0.55);
+}
+
+/* Dedicated PorkFolio Studio Showcase Section on Homepage (distinct from Pig Pens) */
+.studio-showcase {
+  margin: 1.75rem 0 0.75rem;
+  background-color: var(--timber-dark);
+  background-image:
+    radial-gradient(circle, #140D09 3px, #8B6544 3.5px, #140D09 4.8px, transparent 5.2px),
+    radial-gradient(circle, #140D09 3px, #8B6544 3.5px, #140D09 4.8px, transparent 5.2px),
+    var(--timber-beam-bg);
+  background-position: 16px 16px, calc(100% - 16px) 16px, 0 0;
+  background-size: 12px 12px, 12px 12px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
+  border: 3.5px solid var(--ink);
+  outline: 2px dashed rgba(217, 160, 60, 0.55);
+  outline-offset: -9px;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.65rem 1.85rem;
+  color: var(--paper-bright);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.45rem;
+}
+
+.studio-showcase-seal {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--hay-tint);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.studio-showcase-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--barn-red);
+  color: var(--paper-bright);
+  border: 2px solid var(--ink);
+  padding: 0.16rem 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.studio-showcase h2 {
+  color: var(--hay-bright);
+  text-shadow: 2px 2px 0 var(--ink);
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.studio-showcase p {
+  color: #ECDDC5;
+  margin-bottom: 0.6rem;
+  font-size: 0.94rem;
+}
+
+.studio-showcase-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.studio-showcase-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(247, 238, 219, 0.14);
+  color: var(--paper-bright);
+  border: 1.5px solid rgba(217, 160, 60, 0.65);
+  padding: 0.16rem 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .studio-showcase {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 1.35rem 1.2rem;
+  }
+  .studio-showcase-pills {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .barn-top-actions .barn-studio-btn {
+    display: none;
+  }
+}
+
 /* Second Carved Timber Menu Rail — All 7 Grouped Tool Dropdowns (Desktop >= 1024px) */
 .barn-menu-rail {
   background-color: #492A17;

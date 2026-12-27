@@ -92,9 +92,15 @@ export function renderSpeechTip(container, htmlOrText) {
  * Timber Arrow Signposts, and Woodblock Footer.
  */
 export function initBarnPage({ slug = null, basePath = null } = {}) {
-  const isToolPage = Boolean(slug);
+  const isStudioPage = slug === 'studio';
+  const isToolPage = Boolean(slug) && !isStudioPage;
   const rootPrefix = basePath !== null ? basePath : isToolPage ? '../' : './';
-  const currentTool = slug ? getToolBySlug(slug) : null;
+  const currentTool = isToolPage ? getToolBySlug(slug) : null;
+
+  // Activate same-origin Studio Pane Bridge ONLY when embedded inside PorkFolio Studio (?studio=1)
+  if (isToolPage && window.parent !== window && new URLSearchParams(window.location.search).get('studio') === '1') {
+    import('./studio-bridge.js').then(({ initStudioBridge }) => initStudioBridge({ slug })).catch(() => {});
+  }
 
   // 1. Two-Tier Weathered Timber Barn-Beam Header with 7 Grouped Tool Dropdowns
   const headerMount = document.getElementById('barn-header');
@@ -201,7 +207,10 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
           <span>No uploads! Your papers stay right inside your own barn.</span>
         </div>
         <div class="barn-top-actions">
-          <a class="barn-nav-link barn-desktop-home-btn" href="${rootPrefix}index.html#stalls" ${!isToolPage ? 'aria-current="page"' : ''}>
+          <a class="barn-studio-btn" href="${rootPrefix}studio.html" ${isStudioPage ? 'aria-current="page"' : ''}>
+            ${getWoodcutIcon('stamp', 15)} PorkFolio Studio
+          </a>
+          <a class="barn-nav-link barn-desktop-home-btn" href="${rootPrefix}index.html#stalls" ${!isToolPage && !isStudioPage ? 'aria-current="page"' : ''}>
             ${getWoodcutIcon('barn', 15)} All 42 Stalls
           </a>
           <button type="button" class="nav-toggle" id="barn-nav-toggle" aria-expanded="false" aria-controls="barn-mobile-drawer">
@@ -217,9 +226,14 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
       </nav>
 
       <nav class="barn-mobile-drawer" id="barn-mobile-drawer" aria-label="All 42 PDF tools grouped by category">
-        <a class="barn-nav-link" style="width:100%; justify-content:center;" href="${rootPrefix}index.html#stalls">
-          ${getWoodcutIcon('barn', 15)} Home Barn — All 42 Stalls
-        </a>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+          <a class="barn-studio-btn" style="justify-content:center;" href="${rootPrefix}studio.html" ${isStudioPage ? 'aria-current="page"' : ''}>
+            ${getWoodcutIcon('stamp', 15)} PorkFolio Studio
+          </a>
+          <a class="barn-nav-link" style="justify-content:center;" href="${rootPrefix}index.html#stalls">
+            ${getWoodcutIcon('barn', 15)} All 42 Stalls
+          </a>
+        </div>
         <div class="mob-dd-list">
           ${mobileGroupsHtml}
         </div>

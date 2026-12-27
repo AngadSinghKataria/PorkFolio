@@ -397,6 +397,9 @@ export async function createSamplePdf({
 export function downloadBlob(blobOrBytes, filename, mimeType = 'application/pdf') {
   const blob =
     blobOrBytes instanceof Blob ? blobOrBytes : new Blob([blobOrBytes], { type: mimeType });
+  if (typeof window !== 'undefined' && typeof window.__porkfolioStudioCapture === 'function') {
+    window.__porkfolioStudioCapture(blob, filename, mimeType);
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
