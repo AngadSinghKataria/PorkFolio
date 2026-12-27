@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit PDF Studio Free Offline — Add Text, Images, Shapes &amp; Whiteout | PorkFolio</title>
+  <meta name="description" content="Edit PDFs right inside your browser with zero uploads: add styled text boxes, insert and crop images, draw vector shapes and arrows, and place whiteout boxes.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/edit-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Edit PDF Studio Free Offline — Text, Images, Shapes &amp; Whiteout | PorkFolio">
+  <meta property="og:description" content="Interactive offline PDF page editor for text boxes, cropped images, vector rectangles, ellipses, lines, arrows, and whiteout.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/edit-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edit PDF Studio Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Add text, cropped images, shapes, arrows, and whiteout to PDFs 100% locally.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .edit-tool-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .edit-tool-btn {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.78rem;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+    .edit-tool-btn:hover {
+      background: var(--hay-tint);
+    }
+    .edit-tool-btn.is-active {
+      background: var(--barn-red);
+      color: #FFFDF8;
+    }
+    .canvas-shell {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      touch-action: none;
+      user-select: none;
+      max-width: 100%;
+    }
+    .canvas-shell canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    #edit-overlay-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    #edit-overlay-canvas.mode-select {
+      cursor: default;
+    }
+    .edit-prop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+    .edit-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.48rem 0.65rem;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--parchment);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .edit-item-row.is-selected {
+      background: var(--pasture-tint);
+      border-color: var(--pasture-dark);
+    }
+    .crop-preview-box {
+      background: var(--parchment);
+      border: 2px dashed var(--wood);
+      border-radius: 10px;
+      padding: 0.55rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 110px;
+      margin-bottom: 0.6rem;
+    }
+    .crop-preview-box canvas {
+      max-width: 100%;
+      max-height: 140px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Edit PDF Studio",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/edit-pdf.html",
+        "description": "Free 100% browser-local PDF editor supporting text boxes, image insertion with crop and resize controls, vector rectangles, ellipses, lines, arrows, and whiteout rectangles saved permanently via pdf-lib.",
+        "featureList": [
+          "Add customizable text boxes with font family, size, bold/italic, and color",
+          "Insert PNG/JPG images with interactive crop sliders and canvas resizing",
+          "Draw vector rectangles, circles/ellipses, straight lines, and arrows",
+          "Place clean whiteout rectangles to mask unwanted areas",
+          "Drag, resize, undo, and save permanently via pdf-lib with zero uploads"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to edit a PDF with text, images, shapes, and whiteout offline",
+        "description": "Place text, cropped images, shapes, arrows, and whiteout boxes directly onto PDF pages in your browser.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load a PDF into the Drafting Loft",
+            "text": "Drop your PDF file into the barn doors or click Try with a Sample PDF to open page 1 on the interactive canvas."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Add text, images, shapes, or whiteout",
+            "text": "Pick Text, Image (with live crop sliders), Rectangle, Circle, Line, Arrow, or Whiteout from the toolbar. Drag any item to reposition or resize it."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Save your edited PDF",
+            "text": "Click Save Edited PDF to bake every text box, cropped image, and vector shape permanently into the PDF via pdf-lib."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I crop and resize an image before or after placing it on my PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Top, Right, Bottom, and Left crop sliders in the Image Inspector to trim your picture live, then drag the image anywhere on the page or pull its corner handle to resize."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is whiteout the same as permanent redaction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Whiteout places an opaque white cover box visually on top of the page, which is great for quick visual cleanups, but underlying PDF text can still be extracted. For confidential info, use our Permanently Redact PDF stall which burns redactions into pixels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit multiple pages of the same PDF before saving?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Use the Previous and Next Page buttons above the canvas to add edits on as many pages as you like; everything is saved together into one PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my PDFs or inserted images ever get uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Everything runs 100% locally inside your browser tab."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Edit & Redact",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=edit#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Edit PDF Studio",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/edit-pdf.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Edit PDF Studio</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">Text · Images + Crop · Vector Shapes · Whiteout</span>
+          </div>
+          <h1 id="tool-title">Edit PDF Studio</h1>
+          <p class="tool-hero-lead">
+            Add crisp text boxes, drop in and crop images, draw vector rectangles, ellipses, lines, or arrows, and place tidy whiteout covers — then save permanently in your browser.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Edit PDF Studio workspace">
+        <div id="edit-dropzone"></div>
+
+        <div id="edit-workspace" class="hidden mt-3">
+          <!-- Primary Tool Bar -->
+          <div class="barn-toolbar">
+            <div class="edit-tool-strip" role="toolbar" aria-label="PDF drawing tools">
+              <button type="button" class="edit-tool-btn is-active" data-tool="select">👆 Select / Move</button>
+              <button type="button" class="edit-tool-btn" data-tool="text">🔤 Text Box</button>
+              <button type="button" class="edit-tool-btn" data-tool="image">🖼️ Insert Image</button>
+              <button type="button" class="edit-tool-btn" data-tool="rect">▭ Rectangle</button>
+              <button type="button" class="edit-tool-btn" data-tool="ellipse">◯ Ellipse</button>
+              <button type="button" class="edit-tool-btn" data-tool="line">╱ Line</button>
+              <button type="button" class="edit-tool-btn" data-tool="arrow">➜ Arrow</button>
+              <button type="button" class="edit-tool-btn" data-tool="whiteout">⬜ Whiteout</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="edit-undo-btn" disabled>↩️ Undo</button>
+              <button type="button" class="btn btn-sm btn-paper" id="edit-clear-page-btn">🧹 Clear Page</button>
+              <button type="button" class="btn btn-sm btn-paper" id="change-file-btn">📂 New PDF</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Studio -->
+          <div class="studio-layout">
+            <!-- Left: Interactive Page Canvas -->
+            <div>
+              <div class="barn-toolbar" style="margin-bottom:0.75rem; padding:0.6rem 0.9rem;">
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-sm btn-paper" id="prev-page-btn">← Prev</button>
+                  <span class="mono" id="page-indicator" style="font-weight:700; font-size:0.9rem;">Page 1 / 1</span>
+                  <button type="button" class="btn btn-sm btn-paper" id="next-page-btn">Next →</button>
+                </div>
+                <div class="toolbar-group">
+                  <span class="text-soft" style="font-size:0.82rem; font-weight:600;" id="canvas-hint">Click any item to select, drag to move, or pull the bottom-right square to resize.</span>
+                </div>
+              </div>
+
+              <div class="studio-canvas-stage">
+                <div class="canvas-shell" id="canvas-shell">
+                  <canvas id="edit-pdf-canvas"></canvas>
+                  <canvas id="edit-overlay-canvas" class="mode-select"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Tool Inspector & Layers Sidebar -->
+            <aside class="barn-panel" aria-label="Editor properties and layers">
+              <h3 style="margin-bottom:0.75rem;">🎨 Tool Properties</h3>
+
+              <!-- Text Properties -->
+              <div id="props-text">
+                <div class="field-group mb-1">
+                  <label class="field-label" for="prop-text-content">Text content</label>
+                  <textarea id="prop-text-content" class="barn-textarea" rows="2">Approved by Barnaby</textarea>
+                </div>
+                <div class="edit-prop-grid mb-1">
+                  <div class="field-group mb-0">
+                    <label class="field-label" for="prop-font">Font</label>
+                    <select id="prop-font" class="barn-select" style="padding:0.4rem 0.5rem; font-size:0.85rem;">
+                      <option value="Helvetica">Helvetica</option>
+                      <option value="TimesRoman">Times Roman</option>
+                      <option value="Courier">Courier Mono</option>
+                    </select>
+                  </div>
+                  <div class="field-group mb-0">
+                    <label class="field-label" for="prop-font-size">Size (pt)</label>
+                    <input id="prop-font-size" class="barn-input mono" type="number" min="8" max="72" value="16" style="padding:0.4rem 0.55rem;">
+                  </div>
+                </div>
+                <div class="edit-prop-grid mb-2" style="align-items:center;">
+                  <div class="field-group mb-0">
+                    <label class="field-label" for="prop-text-color">Text color</label>
+                    <input id="prop-text-color" type="color" value="#C23B2B" style="width:100%; height:36px; border:2px solid var(--ink); border-radius:8px; cursor:pointer;">
+                  </div>
+                  <label style="display:flex; align-items:center; gap:0.4rem; font-weight:700; font-size:0.86rem; padding-top:1.25rem; cursor:pointer;">
+                    <input type="checkbox" id="prop-text-bold" checked>
+                    <span>Bold</span>
+                  </label>
+                </div>
+                <button type="button" class="btn btn-sm btn-hay" id="quick-add-text-btn" style="width:100%; margin-bottom:0.85rem;">➕ Place Text on Current Page</button>
+              </div>
+
+              <!-- Image Insert & Crop Properties -->
+              <div id="props-image" class="hidden">
+                <input type="file" id="image-file-input" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                <div class="toolbar-group mb-2">
+                  <button type="button" class="btn btn-sm btn-primary" id="pick-image-btn">📁 Upload Image</button>
+                  <button type="button" class="btn btn-sm btn-hay" id="insert-sample-stamp-btn">🐷 Sample Barn Stamp</button>
+                </div>
+                <div id="image-crop-panel" class="hidden">
+                  <div class="crop-preview-box">
+                    <canvas id="crop-preview-canvas"></canvas>
+                  </div>
+                  <div class="edit-prop-grid mb-1">
+                    <label class="field-hint">Top crop: <span id="crop-top-val">0%</span><input type="range" id="crop-top" min="0" max="45" value="0" class="barn-range"></label>
+                    <label class="field-hint">Bottom crop: <span id="crop-bottom-val">0%</span><input type="range" id="crop-bottom" min="0" max="45" value="0" class="barn-range"></label>
+                    <label class="field-hint">Left crop: <span id="crop-left-val">0%</span><input type="range" id="crop-left" min="0" max="45" value="0" class="barn-range"></label>
+                    <label class="field-hint">Right crop: <span id="crop-right-val">0%</span><input type="range" id="crop-right" min="0" max="45" value="0" class="barn-range"></label>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" id="place-cropped-img-btn" style="width:100%; margin-bottom:0.85rem;">📌 Place Cropped Image on Page</button>
+                </div>
+              </div>
+
+              <!-- Shape & Whiteout Properties -->
+              <div id="props-shape" class="hidden">
+                <div class="edit-prop-grid mb-1">
+                  <div class="field-group mb-0">
+                    <label class="field-label" for="prop-stroke-color">Stroke</label>
+                    <input id="prop-stroke-color" type="color" value="#C23B2B" style="width:100%; height:36px; border:2px solid var(--ink); border-radius:8px;">
+                  </div>
+                  <div class="field-group mb-0">
+                    <label class="field-label" for="prop-stroke-width">Width (pt)</label>
+                    <input id="prop-stroke-width" class="barn-input mono" type="number" min="1" max="16" value="3" style="padding:0.4rem 0.55rem;">
+                  </div>
+                </div>
+                <div class="edit-prop-grid mb-2" style="align-items:center;">
+                  <div class="field-group mb-0">
+                    <label class="field-label" for="prop-fill-color">Fill color</label>
+                    <input id="prop-fill-color" type="color" value="#FFF5D8" style="width:100%; height:36px; border:2px solid var(--ink); border-radius:8px;">
+                  </div>
+                  <label style="display:flex; align-items:center; gap:0.4rem; font-weight:700; font-size:0.85rem; padding-top:1.25rem; cursor:pointer;">
+                    <input type="checkbox" id="prop-fill-enabled">
+                    <span>Fill shape</span>
+                  </label>
+                </div>
+                <p class="field-hint mb-2">Click and drag directly on the PDF page to draw this shape.</p>
+              </div>
+
+              <div id="props-whiteout" class="hidden">
+                <div class="field-group mb-2">
+                  <label class="field-label" for="prop-whiteout-color">Cover color</label>
+                  <input id="prop-whiteout-color" type="color" value="#FFFFFF" style="width:100%; height:36px; border:2px solid var(--ink); border-radius:8px;">
+                  <span class="field-hint">Drag across the page to mask spots cleanly. For permanent text destruction, use <a href="./redact-pdf.html">Redact PDF</a>.</span>
+                </div>
+              </div>
+
+              <!-- Placed Edits on Current Page -->
+              <hr style="border:none; border-top:2px dashed #DFD0BA; margin:0.85rem 0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <strong style="font-size:0.9rem;">Edits on Page <span id="sidebar-page-num">1</span></strong>
+                <span class="badge badge-scoped" id="total-edits-badge">0 total</span>
+              </div>
+              <div id="page-items-list" style="display:flex; flex-direction:column; gap:0.45rem; max-height:200px; overflow:auto; margin-bottom:1rem;">
+                <p class="text-muted mb-0" style="font-size:0.83rem;">No edits placed on this page yet.</p>
+              </div>
+
+              <!-- Save Box -->
+              <div class="field-group mb-1">
+                <label class="field-label" for="output-filename">Output filename</label>
+                <input id="output-filename" class="barn-input mono" type="text" value="porkfolio-edited.pdf">
+              </div>
+              <button type="button" class="btn btn-primary" id="save-edit-btn" style="width:100%;">
+                💾 Save Edited PDF
+              </button>
+            </aside>
+          </div>
+
+          <div id="edit-progress"></div>
+
+          <div id="edit-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="result-headline">🎉 Edited PDF saved!</strong>
+                <p class="mb-0 text-soft" id="result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="download-again-btn">⬇️ Download Edited PDF</button>
+                <button type="button" class="btn btn-paper" id="start-over-btn">Start Fresh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="edit-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF Editor</span>
+        <h2 id="aeo-heading">How to edit a PDF with text, images, shapes, and whiteout offline</h2>
+        <p>
+          Open your document in <strong>PorkFolio Edit PDF Studio</strong>, pick <strong>Text Box</strong>, <strong>Insert Image</strong> (with built-in crop sliders), <strong>Rectangle / Ellipse / Line / Arrow</strong>, or <strong>Whiteout</strong>, position items on the live page canvas, and click <strong>Save Edited PDF</strong>. Everything is written cleanly into your PDF via <code>pdf-lib</code> right inside your browser.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Uploads to Server</dt><dd>Never (100% Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Tools Included</dt><dd>Text · Cropped Images · Shapes · Whiteout</dd></div>
+          <div class="aeo-spec-item"><dt>Vector Output</dt><dd>Native pdf-lib Text &amp; Shapes</dd></div>
+          <div class="aeo-spec-item"><dt>Watermarks</dt><dd>Zero Watermarks</dd></div>
+        </dl>
+      </section>
+
+      <!-- Friendly Step-by-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Edit a PDF</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Open Your PDF</h3>
+            <p class="text-soft mb-0">Drop a PDF through the barn doors or click <strong>Try with a Sample PDF</strong> to launch the interactive Drafting Loft.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Add Text, Images &amp; Shapes</h3>
+            <p class="text-soft mb-0">Place styled text, upload and crop images, draw vector arrows or boxes, or sweep over clutter with whiteout.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Save Permanently</h3>
+            <p class="text-soft mb-0">Hit <strong>Save Edited PDF</strong> to download a crisp, watermark-free PDF baked right inside your browser.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Edit PDF Studio — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I crop an image before placing it on my PDF?</summary>
+            <div class="faq-answer">
+              <p>Select the <strong>🖼️ Insert Image</strong> tool, upload a PNG/JPG/WebP (or try the Sample Barn Stamp), adjust the Top, Bottom, Left, and Right crop sliders while watching the live preview, and click <strong>Place Cropped Image on Page</strong>. You can then drag its corner handle on the PDF to resize it.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I replace existing words already inside a PDF?</summary>
+            <div class="faq-answer">
+              <p>For quick word swaps across pages, try our dedicated <a href="./find-replace-pdf.html">Find &amp; Replace PDF Text</a> stall, or cover the old text with a Whiteout box here and place a fresh Text Box on top.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Should I use Whiteout to hide confidential numbers like SSN or PAN?</summary>
+            <div class="faq-answer">
+              <p>No! Whiteout only covers text visually. To permanently destroy underlying characters so nobody can copy-paste them, use <a href="./redact-pdf.html">Permanently Redact PDF</a> or <a href="./pii-auto-redact.html">PII Auto-Redaction Scanner</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are my files uploaded anywhere while editing?</summary>
+            <div class="faq-answer">
+              <p>Never. Your PDF and images remain strictly inside your browser tab.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/edit-pdf.js"></script>
+</body>
+</html>

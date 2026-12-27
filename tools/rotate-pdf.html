@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotate PDF Pages Free Offline — Turn All, Even, Odd or Single Pages | PorkFolio</title>
+  <meta name="description" content="Rotate PDF pages 90°, 180°, or 270° right in your browser. Turn all pages, even/odd pages, or individual pages with live thumbnail previews and zero uploads.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/rotate-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Rotate PDF Pages Free Offline — Fix Sideways Scans | PorkFolio">
+  <meta property="og:description" content="Rotate all pages, odd/even pages, or individual PDF pages by 90°, 180°, or 270° with live previews and zero server uploads.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/rotate-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rotate PDF Pages Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Turn sideways or upside-down PDF pages permanently 100% locally in your browser.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .rot-thumb-wrap img {
+      max-width: 84%;
+      max-height: 84%;
+      object-fit: contain;
+      transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .rot-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.3rem;
+    }
+    .rot-mini-btn {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.2rem;
+      border: 1.8px solid var(--ink);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .rot-mini-btn:hover {
+      background: var(--hay-tint);
+    }
+    .rot-angle-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      background: var(--parchment);
+    }
+    .rot-angle-pill.is-turned {
+      background: var(--hay-bright);
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Rotate PDF Pages",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/rotate-pdf.html",
+        "description": "Free 100% browser-local PDF page rotator for turning all pages, even/odd pages, or individual pages by 90, 180, or 270 degrees with live thumbnail previews.",
+        "featureList": [
+          "Rotate all pages, odd pages, even pages, or individual pages",
+          "Support for 90°, 180°, and 270° clockwise or counterclockwise turns",
+          "Live animated thumbnail previews before saving",
+          "Lossless PDF page rotation metadata saved permanently via pdf-lib",
+          "100% offline with zero uploads"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to rotate PDF pages permanently offline",
+        "description": "Turn sideways or upside-down PDF pages permanently in your browser using PorkFolio.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop your PDF into the stall",
+            "text": "Choose your PDF file or tap Try with a Sample PDF to render live page thumbnails."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Spin all, odd/even, or single pages",
+            "text": "Pick a target scope (All, Odd, or Even pages) for bulk rotation, or click the ↺, 180°, and ↻ buttons under any individual page."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Save your upright PDF",
+            "text": "Click Save Rotated PDF to embed the new orientation permanently and download your fresh PDF."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the rotation stay saved when I open the PDF in other apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PorkFolio updates each page's permanent PDF rotation dictionary via pdf-lib, so your pages open upright in Chrome, Preview, Adobe Acrobat, and mobile readers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I rotate only odd or even pages from a duplex scanner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Select Odd Pages or Even Pages in the bulk scope picker, then click 180° or 90° to fix alternating upside-down double-sided scans in a single click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does rotating degrade image or text quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not at all. Rotation only updates the page orientation metadata losslessly without re-encoding text or images."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my PDFs sent to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything runs locally in your browser with zero uploads."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Organize",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=organize#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Rotate PDF Pages",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/rotate-pdf.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Rotate PDF Pages tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">All · Odd · Even · Individual</span>
+          </div>
+          <h1 id="tool-title">Rotate PDF Pages</h1>
+          <p class="tool-hero-lead">
+            Set sideways scans and upside-down handouts right-side up — turn all pages, odd/even pages, or individual pages by 90°, 180°, or 270° with instant previews.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Rotate PDF workspace">
+        <div id="rot-dropzone"></div>
+
+        <div id="rot-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <label for="bulk-scope" style="font-weight:700; font-size:0.86rem;">Apply to:</label>
+              <select id="bulk-scope" class="barn-select" style="width:auto; padding:0.38rem 0.65rem; font-size:0.86rem;">
+                <option value="all">All Pages</option>
+                <option value="odd">Odd Pages (1, 3, 5…)</option>
+                <option value="even">Even Pages (2, 4, 6…)</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-hay" id="bulk-ccw-btn">↺ 270° (Left)</button>
+              <button type="button" class="btn btn-sm btn-hay" id="bulk-cw-btn">↻ 90° (Right)</button>
+              <button type="button" class="btn btn-sm btn-hay" id="bulk-180-btn">⇅ 180° (Flip)</button>
+              <button type="button" class="btn btn-sm btn-paper" id="reset-rot-btn">🔄 Reset All</button>
+            </div>
+            <div class="toolbar-group">
+              <span class="badge badge-offline" id="rot-summary-badge">0 rotated</span>
+              <button type="button" class="btn btn-sm btn-paper" id="change-file-btn">📂 New PDF</button>
+            </div>
+          </div>
+
+          <div id="rot-page-grid" class="page-grid" aria-label="PDF page rotation previews"></div>
+
+          <div class="barn-panel mt-3">
+            <div style="display:grid; grid-template-columns: minmax(0, 1fr) auto; gap:1rem; align-items:end;">
+              <div class="field-group mb-0">
+                <label class="field-label" for="output-filename">Rotated PDF filename</label>
+                <input id="output-filename" class="barn-input mono" type="text" value="porkfolio-rotated.pdf">
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="save-rot-btn">
+                ↻ Save Rotated PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="rot-progress"></div>
+
+          <div id="rot-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="result-headline">🎉 Your rotated PDF is ready!</strong>
+                <p class="mb-0 text-soft" id="result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="download-again-btn">⬇️ Download Rotated PDF</button>
+                <button type="button" class="btn btn-paper" id="start-over-btn">Start Fresh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="rot-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF Rotator</span>
+        <h2 id="aeo-heading">How to permanently rotate PDF pages without uploading</h2>
+        <p>
+          Drop your document into <strong>PorkFolio Rotate PDF Pages</strong>, choose <strong>All</strong>, <strong>Odd</strong>, or <strong>Even</strong> pages (or tap the turn buttons on individual thumbnails), and click <strong>Save Rotated PDF</strong>. Your browser writes the permanent 90°, 180°, or 270° rotation losslessly with <code>pdf-lib</code>.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Uploads to Server</dt><dd>Never (100% Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Rotation Angles</dt><dd>90° · 180° · 270°</dd></div>
+          <div class="aeo-spec-item"><dt>Selection Modes</dt><dd>All · Odd · Even · Single Page</dd></div>
+          <div class="aeo-spec-item"><dt>Quality</dt><dd>Lossless Metadata Update</dd></div>
+        </dl>
+      </section>
+
+      <!-- Friendly Step-by-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Rotate PDF Pages</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Open Your PDF</h3>
+            <p class="text-soft mb-0">Drop your sideways PDF into the barn doors or click <strong>Try with a Sample PDF</strong> to test live rotation.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Spin Pages Into Place</h3>
+            <p class="text-soft mb-0">Rotate all pages, fix alternating duplex scans with <strong>Even/Odd</strong>, or tap buttons beneath any individual page.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Save Upright Copy</h3>
+            <p class="text-soft mb-0">Click <strong>Save Rotated PDF</strong> to download a permanently upright PDF while your original file stays untouched.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Rotate PDF — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do I fix a double-sided scan where every second page is upside down?</summary>
+            <div class="faq-answer">
+              <p>Switch the top <strong>Apply to</strong> dropdown to <strong>Even Pages</strong> and click <strong>⇅ 180° (Flip)</strong>. Every even page flips right-side up in one click while odd pages stay untouched.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does rotation stay permanent when I email or print the PDF?</summary>
+            <div class="faq-answer">
+              <p>Yes! PorkFolio writes the updated orientation directly into each page's PDF dictionary via <code>pdf-lib</code>, so every viewer and printer respects it.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does rotating pages shrink or re-compress my file?</summary>
+            <div class="faq-answer">
+              <p>No. Rotation is 100% lossless — fonts, vector art, and images remain byte-for-byte crisp.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I also reorder or delete pages while I'm here?</summary>
+            <div class="faq-answer">
+              <p>Head over to our <a href="./organize-pages.html">Organize Pages Studio</a> stall to combine rotation with drag-and-drop reordering, duplicating, blank pages, and deleting.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/rotate-pdf.js"></script>
+</body>
+</html>

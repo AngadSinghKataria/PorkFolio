@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organize Pages Studio Free Offline — Reorder, Duplicate &amp; Delete PDF Pages | PorkFolio</title>
+  <meta name="description" content="Visually reorder PDF pages by drag-and-drop, duplicate pages, insert A4 or Letter blank pages, rotate individual pages, and delete unwanted pages 100% offline.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/organize-pages.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Organize Pages Studio Free Offline — Visual PDF Page Manager | PorkFolio">
+  <meta property="og:description" content="Drag to reorder, duplicate, insert blank pages, rotate, and delete PDF pages right inside your browser with zero uploads.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/organize-pages.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Organize Pages Studio Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Reorder, duplicate, insert blank pages, rotate, and delete PDF pages 100% locally.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .org-tile {
+      cursor: grab;
+      position: relative;
+    }
+    .org-tile.is-dragging {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+    .org-tile.is-drop-target {
+      border-color: var(--pasture);
+      background: var(--pasture-tint);
+      transform: scale(1.02);
+    }
+    .org-tile-canvas img {
+      transition: transform 0.2s ease;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .org-blank-preview {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      background: repeating-linear-gradient(45deg, #FFFDF8 0 8px, #FAF5EB 8px 16px);
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .org-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.28rem;
+    }
+    .org-mini-btn {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.28rem 0.2rem;
+      border: 1.8px solid var(--ink);
+      border-radius: 7px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .org-mini-btn:hover:not(:disabled) {
+      background: var(--hay-tint);
+    }
+    .org-mini-btn.is-danger:hover:not(:disabled) {
+      background: var(--barn-red-soft);
+      color: var(--barn-red-dark);
+    }
+    .org-mini-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .org-page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+  </style>
+
+  <!-- Structured Data: SoftwareApplication + HowTo + FAQPage + BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Organize Pages Studio",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/organize-pages.html",
+        "description": "Free 100% browser-local PDF page organizer to drag-reorder, duplicate, insert blank A4/Letter pages, rotate, and delete pages.",
+        "featureList": [
+          "Visual drag-and-drop and button page reordering",
+          "One-click page duplication",
+          "Insert blank pages matching source size, A4, or US Letter",
+          "Rotate individual pages 90 degrees with live preview",
+          "Delete unwanted pages with instant Undo and Reset"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to organize, reorder, and delete PDF pages offline",
+        "description": "Rearrange, duplicate, rotate, delete, or add blank pages to any PDF locally using PorkFolio.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open your PDF in the studio",
+            "text": "Drop a PDF file into the barn doors or click Try with a Sample PDF to see every page laid out as crisp visual thumbnails."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Reorder, duplicate, rotate, insert blanks, or delete",
+            "text": "Drag page cards into a new order, use left/right buttons, duplicate any page, insert blank pages, rotate sideways pages, or remove extras."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Save your organized PDF",
+            "text": "Click Save Organized PDF to rebuild your document losslessly in the browser and download the updated copy."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I undo changes if I accidentally delete a page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Undo button in the toolbar to step back one edit at a time, or click Reset to Original to restore the exact starting layout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size are newly inserted blank pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default, inserted blank pages automatically match the dimensions of the neighboring page. You can also switch the blank-page size picker to standard A4 or US Letter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does organizing pages reduce text sharpness or vector quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pages are copied losslessly using pdf-lib, preserving original text, vectors, and embedded images."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my PDF uploaded anywhere during page reorganization?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Everything runs 100% locally in your browser with zero server uploads."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home Barn",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Organize",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=organize#stalls"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Organize Pages Studio",
+            "item": "https://angadsinghkataria.github.io/PorkFolio/tools/organize-pages.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Organize Pages Studio</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <!-- Tool Hero -->
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-scoped">All-in-One Page Bench</span>
+          </div>
+          <h1 id="tool-title">Organize Pages Studio</h1>
+          <p class="tool-hero-lead">
+            Drag to reorder pages, duplicate favorites, slip in crisp blank pages, rotate sideways scans, and toss extra pages — all in one visual barn workspace.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Workspace -->
+      <section class="barn-card" aria-label="Organize Pages workspace">
+        <div id="org-dropzone"></div>
+
+        <div id="org-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <label for="blank-size-select" style="font-weight:700; font-size:0.86rem;">Blank size:</label>
+              <select id="blank-size-select" class="barn-select" style="width:auto; padding:0.38rem 0.65rem; font-size:0.86rem;">
+                <option value="match">Match Page</option>
+                <option value="a4">A4 (210×297 mm)</option>
+                <option value="letter">US Letter (8.5×11 in)</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-hay" id="add-blank-end-btn">➕ Insert Blank Page</button>
+              <button type="button" class="btn btn-sm btn-paper" id="reverse-pages-btn">↕️ Reverse All</button>
+              <button type="button" class="btn btn-sm btn-paper" id="undo-btn" disabled>↩️ Undo</button>
+              <button type="button" class="btn btn-sm btn-paper" id="reset-btn">🔄 Reset</button>
+            </div>
+            <div class="toolbar-group">
+              <span class="badge badge-offline" id="org-summary-badge">0 pages</span>
+              <button type="button" class="btn btn-sm btn-paper" id="change-file-btn">📂 New PDF</button>
+            </div>
+          </div>
+
+          <div id="org-page-grid" class="page-grid" aria-label="Organizable PDF pages"></div>
+
+          <div class="barn-panel mt-3">
+            <div style="display:grid; grid-template-columns: minmax(0, 1fr) auto; gap:1rem; align-items:end;">
+              <div class="field-group mb-0">
+                <label class="field-label" for="output-filename">Organized PDF filename</label>
+                <input id="output-filename" class="barn-input mono" type="text" value="porkfolio-organized.pdf">
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="save-org-btn">
+                🌾 Save Organized PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="org-progress"></div>
+
+          <div id="org-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.15rem;" id="result-headline">🎉 Your organized PDF is ready!</strong>
+                <p class="mb-0 text-soft" id="result-meta"></p>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-primary" id="download-again-btn">⬇️ Download PDF</button>
+                <button type="button" class="btn btn-paper" id="start-over-btn">Start Fresh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="org-tip"></div>
+      </section>
+
+      <!-- AEO Direct-Answer Summary Box -->
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Visual PDF Page Organizer</span>
+        <h2 id="aeo-heading">How to reorder, duplicate, rotate, and delete PDF pages offline</h2>
+        <p>
+          Open your PDF inside <strong>PorkFolio Organize Pages Studio</strong> to view every page side-by-side. Drag thumbnails to reorder them, click <strong>Dup</strong> to clone a page, click <strong>+Blank</strong> to insert a matching A4 or Letter blank sheet, spin sideways pages with <strong>↻</strong>, or hit <strong>✕</strong> to delete extras before saving a clean lossless PDF.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Uploads to Server</dt><dd>Never (100% Local)</dd></div>
+          <div class="aeo-spec-item"><dt>Page Actions</dt><dd>Reorder · Dup · Blank · Rotate · Delete</dd></div>
+          <div class="aeo-spec-item"><dt>Quality</dt><dd>Lossless Original Pages</dd></div>
+          <div class="aeo-spec-item"><dt>Blank Page Sizes</dt><dd>Match Source · A4 · US Letter</dd></div>
+        </dl>
+      </section>
+
+      <!-- Friendly Step-by-Step Guide -->
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Organize PDF Pages</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Drop Your PDF</h3>
+            <p class="text-soft mb-0">Load any multi-page PDF — or tap <strong>Try with a Sample PDF</strong> — to render crisp thumbnails for every page.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Arrange Your Deck</h3>
+            <p class="text-soft mb-0">Drag pages into order, duplicate covers, insert blank note pages, rotate crooked pages, or remove blanks.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Export Fresh Copy</h3>
+            <p class="text-soft mb-0">Click <strong>Save Organized PDF</strong> to rebuild your deck losslessly in-browser while keeping your original untouched.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Organize Pages — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can I drag pages to reorder them on both desktop and touchscreens?</summary>
+            <div class="faq-answer">
+              <p>Yes! Desktop users can drag-and-drop any thumbnail card directly, and every card also has crisp <strong>←</strong> and <strong>→</strong> nudge buttons that work effortlessly on touchscreens and keyboards.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if I delete a page by mistake?</summary>
+            <div class="faq-answer">
+              <p>No sweat! Click <strong>Undo</strong> in the top toolbar to step back through your edits, or hit <strong>Reset</strong> to restore every original page right where it started.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How are inserted blank pages sized?</summary>
+            <div class="faq-answer">
+              <p>Pick <strong>Match Page</strong> to copy the exact width and height of the page next to it, or choose <strong>A4</strong> (595×842 pt) or <strong>US Letter</strong> (612×792 pt).</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are my files uploaded anywhere?</summary>
+            <div class="faq-answer">
+              <p>Never. Your PDF stays inside your own browser tab from start to finish.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/organize-pages.js"></script>
+</body>
+</html>
