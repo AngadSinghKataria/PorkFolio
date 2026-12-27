@@ -578,114 +578,303 @@
   background: var(--hay-bright);
 }
 
-/* ---- HANGING TIMBER BARN STALL PLAQUES (Unorthodox Tool Directory) ---- */
-.tool-grid {
+/* ---- COMPACT CARTOON WOODCUT PIG PENS DIRECTORY ---- */
+.pig-pens-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
-  gap: 1.55rem 1.25rem;
-  padding-top: 0.45rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 1.25rem;
+  align-items: start;
+  padding-top: 0.65rem;
 }
 
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  text-decoration: none;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    /* Top-left & top-right wrought-iron hanging nails */
-    radial-gradient(circle, var(--ink) 3px, #8B6544 3.5px, var(--ink) 4.8px, transparent 5.2px),
-    radial-gradient(circle, var(--ink) 3px, #8B6544 3.5px, var(--ink) 4.8px, transparent 5.2px),
-    var(--hatch-fine);
-  background-position: 12px 11px, calc(100% - 12px) 11px, 0 0;
-  background-size: 11px 11px, 11px 11px, auto;
-  background-repeat: no-repeat, no-repeat, repeat;
-  border: 3px solid var(--ink);
-  border-top: 9px solid var(--timber-mid);
-  outline: 1.5px solid rgba(29, 21, 16, 0.34);
-  outline-offset: -6px;
-  border-radius: 3px;
-  box-shadow: 5px 5px 0 var(--ink);
-  padding: 1.25rem 1.2rem 1rem;
+.pig-pen {
   position: relative;
-  transform-origin: top center;
-  transition: transform 0.16s steps(3, end), box-shadow 0.16s steps(3, end), background-color 0.12s steps(2, end);
+  background-color: #E7D5B0;
+  /* Straw-bedding pen floor cross-hatch */
+  background-image:
+    repeating-linear-gradient(-38deg, rgba(138, 94, 59, 0.11) 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(42deg, rgba(196, 136, 41, 0.1) 0 1.5px, transparent 1.5px 11px);
+  /* Wooden split-rail fence border */
+  border: 5px solid var(--timber-warm);
+  outline: 2.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 6px rgba(92, 58, 33, 0.18),
+    5px 5px 0 var(--ink);
+  padding: 0.8rem 0.8rem 0.85rem;
+  margin-top: 0.55rem;
 }
 
-/* Organic alternating hanging signboard tilt */
-.tool-card:nth-child(odd) {
-  transform: rotate(-0.65deg);
-}
-.tool-card:nth-child(even) {
-  transform: rotate(0.65deg);
+.pig-pen.is-wide,
+.pig-pen.is-solo {
+  grid-column: 1 / -1;
 }
 
-.tool-card:hover {
-  transform: rotate(0deg) translateY(-4px);
-  box-shadow: 7px 8px 0 var(--ink);
-  background-color: var(--paper-bright);
-  color: var(--ink);
-  z-index: 3;
+/* Carved Wooden Corner Fence Posts (4 corners) */
+.pen-post {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--timber-dark);
+  background-image: radial-gradient(circle at center, #B99268 1.5px, var(--timber-dark) 2px);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  z-index: 4;
+  pointer-events: none;
 }
+.pen-post-tl { top: -10px; left: -10px; }
+.pen-post-tr { top: -10px; right: -10px; }
+.pen-post-bl { bottom: -10px; left: -10px; }
+.pen-post-br { bottom: -10px; right: -10px; }
 
-.tool-card-top {
+/* Nailed Wooden Pen Gate Signboard along the Top Rail */
+.pig-pen-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-}
-
-.tool-card-top .badge {
-  transform: rotate(-2deg);
-}
-
-/* Round Woodcut Medallion Vignette for Cartoon Barnaby */
-.tool-card-icon {
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  background-color: var(--hay-tint);
-  background-image: var(--hatch-cross);
+  margin: -1.45rem 0.35rem 0.72rem;
+  padding: 0.36rem 0.8rem 0.36rem 0.55rem;
+  background-color: var(--timber-mid);
+  background-image:
+    radial-gradient(circle, #140D09 2px, #9B7450 2.5px, #140D09 3.5px, transparent 4px),
+    radial-gradient(circle, #140D09 2px, #9B7450 2.5px, #140D09 3.5px, transparent 4px),
+    var(--timber-beam-bg);
+  background-position: 8px center, calc(100% - 8px) center, 0 0;
+  background-size: 8px 8px, 8px 8px, auto;
+  background-repeat: no-repeat, no-repeat, repeat;
   border: 2.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
+  position: relative;
+  z-index: 3;
+}
+
+.pig-pen-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-left: 0.55rem;
+}
+
+.pig-pen-peeker {
+  width: 36px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--hay-tint);
+  border: 2px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  overflow: visible;
+  margin: -8px 0 -4px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
-.tool-card-icon svg {
-  width: 58px;
-  height: 55px;
-  transform: translateY(-2px);
+.pig-pen-peeker svg {
+  width: 34px;
+  height: 32px;
 }
 
-.tool-card h3 {
-  margin: 0.15rem 0 0;
-  font-size: 1.12rem;
-}
-
-.tool-card p {
+.pig-pen-title {
   margin: 0;
-  font-size: 0.89rem;
-  color: var(--ink-soft);
-  flex: 1;
+  font-family: var(--font-woodcut);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--paper-bright);
+  text-shadow: 1.5px 1.5px 0 var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.tool-card-footer {
+.pig-pen-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--hay-bright);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.14rem 0.48rem;
+  margin-right: 0.55rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Compact Tile Grid Inside Each Pig Pen */
+.pig-pen-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.48rem;
+}
+
+.pig-pen.is-wide .pig-pen-tiles,
+.pig-pen.is-solo .pig-pen-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Ultra-Compact Woodcut Tool Tile (also carries .tool-card for selector compatibility) */
+.tool-card.pen-tile {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.44rem;
+  text-decoration: none;
+  color: var(--ink);
+  background-color: var(--paper-bright);
+  background-image: var(--hatch-fine);
+  border: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+  outline: none;
+  border-radius: 2px;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  padding: 0.42rem 0.52rem;
+  transform: none;
+  transition: transform 0.08s steps(2, end), box-shadow 0.08s steps(2, end), background-color 0.08s steps(2, end);
+}
+
+.tool-card.pen-tile:nth-child(odd),
+.tool-card.pen-tile:nth-child(even) {
+  transform: none;
+}
+
+.tool-card.pen-tile:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4px 4px 0 var(--ink);
+  background-color: var(--hay-tint);
+  color: var(--ink);
+  z-index: 2;
+}
+
+.tool-card.pen-tile:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.pen-tile-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--parchment);
+  border: 1.8px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pen-tile-icon svg {
+  width: 25px;
+  height: 24px;
+}
+
+.pen-tile-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.pen-tile-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.pen-tile-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pen-tile-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tiny Compact Ink Tag (BONUS / WASM / SCOPED only) */
+.pen-tag {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.62rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--barn-red);
-  padding-top: 0.55rem;
-  border-top: 2px double #9F8260;
+  letter-spacing: 0.04em;
+  padding: 0.06rem 0.3rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.pen-tag-bonus { background: var(--barn-red); color: var(--paper-bright); }
+.pen-tag-wasm { background: #3D2B1F; color: var(--hay-bright); }
+.pen-tag-scoped { background: var(--hay-tint); color: var(--ink); }
+
+/* Keep legacy .tool-grid styles for fallback/noscript */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 1023px) {
+  .pig-pens-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .pig-pen.is-wide .pig-pen-tiles,
+  .pig-pen.is-solo .pig-pen-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stall-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0.9rem 0 1.25rem;
+    padding-bottom: 0.65rem;
+    gap: 0.42rem;
+  }
+  .stall-tab {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    padding: 0.62rem 0.72rem 0.38rem;
+  }
+  .pig-pen {
+    padding: 0.7rem 0.55rem 0.72rem;
+  }
+  .pig-pen-tiles,
+  .pig-pen.is-wide .pig-pen-tiles,
+  .pig-pen.is-solo .pig-pen-tiles {
+    grid-template-columns: 1fr;
+    gap: 0.42rem;
+  }
+  .pig-pen-header {
+    margin: -1.35rem 0.15rem 0.6rem;
+    padding: 0.32rem 0.55rem 0.32rem 0.4rem;
+  }
+  .pig-pen-title {
+    font-size: 0.88rem;
+  }
 }
 
 /* ---- RUSTIC TIMBER WORKBENCH FOR ALL 42 TOOL PAGES ---- */

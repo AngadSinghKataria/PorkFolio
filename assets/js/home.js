@@ -1,8 +1,8 @@
 /**
- * PorkFolio — Homepage Cartoon Woodcut Farmstead Directory Controller
+ * PorkFolio — Homepage Cartoon Woodcut Farmstead & Compact Pig Pens Controller
  */
 
-import { initBarnPage, renderToolCardHtml, TOOLS, CATEGORIES } from './barn-ui.js';
+import { initBarnPage, renderPigPenHtml, TOOLS, CATEGORIES } from './barn-ui.js';
 import { getHomePanoramaSvg, getWoodcutIcon, getWoodcutDivider } from './mascots.js';
 
 initBarnPage({ slug: null, basePath: './' });
@@ -50,6 +50,13 @@ const countLabel = document.getElementById('stall-count-label');
 const emptyState = document.getElementById('empty-search-state');
 const resetBtn = document.getElementById('reset-filters-btn');
 const emptyResetBtn = document.getElementById('empty-reset-btn');
+
+// Balanced desktop 2-column pairing:
+// Row 1: Organize (6) + Edit & Redact (6)
+// Row 2: Stamp & Layout (6) + Bonus Workshop (6)
+// Row 3: Forms & Sign (4) + OCR & Security (5)
+// Row 4: Convert & Compress (9, full-width 3x3)
+const PEN_DISPLAY_ORDER = ['organize', 'edit', 'stamp', 'workshop', 'forms', 'security', 'convert'];
 
 const params = new URLSearchParams(window.location.search);
 let activeCategory = CATEGORIES.some((c) => c.id === params.get('cat')) ? params.get('cat') : 'all';
@@ -103,23 +110,45 @@ function matchesSearch(tool, q) {
 
 function renderDirectory() {
   if (!gridEl) return;
-  const filtered = TOOLS.filter(
-    (tool) => (activeCategory === 'all' || tool.category === activeCategory) && matchesSearch(tool, searchQuery)
-  );
+  gridEl.className = 'pig-pens-grid';
 
-  gridEl.innerHTML = filtered.map((t) => renderToolCardHtml(t, './')).join('');
+  const catIds = activeCategory === 'all' ? PEN_DISPLAY_ORDER : [activeCategory];
+  const visibleGroups = [];
+  let totalShown = 0;
+
+  for (const catId of catIds) {
+    const cat = CATEGORIES.find((c) => c.id === catId);
+    if (!cat) continue;
+    const tools = TOOLS.filter((t) => t.category === catId && matchesSearch(t, searchQuery));
+    if (tools.length > 0) {
+      visibleGroups.push({ cat, tools });
+      totalShown += tools.length;
+    }
+  }
+
+  const isSinglePen = visibleGroups.length === 1;
+  gridEl.innerHTML = visibleGroups
+    .map(({ cat, tools }) =>
+      renderPigPenHtml(cat, tools, {
+        isWide: cat.id === 'convert' || tools.length >= 8,
+        isSolo: isSinglePen,
+        rootPrefix: './',
+      })
+    )
+    .join('');
 
   const isFiltered = activeCategory !== 'all' || Boolean(searchQuery);
   if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
-  if (emptyState) emptyState.classList.toggle('hidden', filtered.length > 0);
+  if (emptyState) emptyState.classList.toggle('hidden', totalShown > 0);
 
   if (countLabel) {
     if (!isFiltered) {
-      countLabel.textContent = `Showing all ${TOOLS.length} offline PDF tools`;
+      countLabel.textContent = `Showing all ${TOOLS.length} offline PDF tools across ${visibleGroups.length} wooden pig pens`;
     } else {
       const cat = CATEGORIES.find((c) => c.id === activeCategory);
       const suffix = searchQuery ? ` matching “${searchQuery}”` : '';
-      countLabel.textContent = `Showing ${filtered.length} stall${filtered.length === 1 ? '' : 's'} in ${cat ? cat.shortLabel : 'All Tools'}${suffix}`;
+      const penNote = visibleGroups.length > 0 ? ` in ${visibleGroups.length} pen${visibleGroups.length === 1 ? '' : 's'}` : '';
+      countLabel.textContent = `Showing ${totalShown} stall${totalShown === 1 ? '' : 's'}${activeCategory !== 'all' ? ` in ${cat?.shortLabel}` : penNote}${suffix}`;
     }
   }
 }

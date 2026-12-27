@@ -428,25 +428,78 @@ export function createProgressTrough(container) {
   };
 }
 
+const PEN_MASCOT_BY_CATEGORY = {
+  organize: 'merge',
+  edit: 'paint',
+  stamp: 'stamp',
+  forms: 'quill',
+  convert: 'baler',
+  security: 'lock',
+  workshop: 'lantern',
+};
+
+const COMPACT_TAG_META = {
+  bonus: { label: 'BONUS', cls: 'pen-tag-bonus' },
+  wasm: { label: 'WASM', cls: 'pen-tag-wasm' },
+  scoped: { label: 'SCOPED', cls: 'pen-tag-scoped' },
+};
+
 /**
- * Render Hanging Timber Barn Stall Plaque Card (for homepage directory).
+ * Render an ultra-compact woodcut tool tile inside a Pig Pen.
+ * Carries `.tool-card.pen-tile` for full selector compatibility.
  */
-export function renderToolCardHtml(tool, rootPrefix = './') {
-  const badge = BADGE_META[tool.badge] || BADGE_META.offline;
+export function renderPenTileHtml(tool, rootPrefix = './') {
+  const tag = COMPACT_TAG_META[tool.badge];
+  const tagHtml = tag ? `<span class="pen-tag ${tag.cls}">${tag.label}</span>` : '';
   return `
-    <a class="tool-card" href="${rootPrefix}${tool.file}" data-category="${tool.category}" data-slug="${tool.slug}">
-      <div class="tool-card-top">
-        <span class="tool-card-icon">${getPigMascot(tool.mascot, { size: 56, label: '' })}</span>
-        <span class="badge ${badge.className}">${escapeHtml(badge.label)}</span>
-      </div>
-      <h3>${escapeHtml(tool.title)}</h3>
-      <p>${escapeHtml(tool.shortDesc)}</p>
-      <div class="tool-card-footer">
-        <span>Enter Stall</span>
-        <span aria-hidden="true">&rarr;</span>
-      </div>
+    <a class="tool-card pen-tile" href="${rootPrefix}${tool.file}" data-category="${tool.category}" data-slug="${tool.slug}" title="${escapeHtml(tool.title)} — ${escapeHtml(tool.shortDesc)}">
+      <span class="pen-tile-icon" aria-hidden="true">${getPigMascot(tool.mascot, { size: 28, label: '' })}</span>
+      <span class="pen-tile-body">
+        <span class="pen-tile-head">
+          <span class="pen-tile-title">${escapeHtml(tool.title)}</span>
+          ${tagHtml}
+        </span>
+        <span class="pen-tile-desc">${escapeHtml(tool.shortDesc)}</span>
+      </span>
     </a>
   `;
+}
+
+/**
+ * Render one Cartoon Woodcut Pig Pen enclosure holding all tools for a category.
+ */
+export function renderPigPenHtml(category, tools, { isWide = false, isSolo = false, rootPrefix = './' } = {}) {
+  const mascot = PEN_MASCOT_BY_CATEGORY[category.id] || 'wave';
+  const classes = ['pig-pen'];
+  if (isWide) classes.push('is-wide');
+  if (isSolo) classes.push('is-solo');
+  const countLabel = `${tools.length} stall${tools.length === 1 ? '' : 's'}`;
+
+  return `
+    <section class="${classes.join(' ')}" data-pen-cat="${escapeHtml(category.id)}" aria-label="${escapeHtml(category.label)}">
+      <span class="pen-post pen-post-tl" aria-hidden="true"></span>
+      <span class="pen-post pen-post-tr" aria-hidden="true"></span>
+      <span class="pen-post pen-post-bl" aria-hidden="true"></span>
+      <span class="pen-post pen-post-br" aria-hidden="true"></span>
+      <header class="pig-pen-header">
+        <div class="pig-pen-title-wrap">
+          <span class="pig-pen-peeker" aria-hidden="true">${getPigMascot(mascot, { size: 34, label: '' })}</span>
+          <h3 class="pig-pen-title">${escapeHtml(category.shortLabel)}</h3>
+        </div>
+        <span class="pig-pen-count">${countLabel}</span>
+      </header>
+      <div class="pig-pen-tiles">
+        ${tools.map((t) => renderPenTileHtml(t, rootPrefix)).join('')}
+      </div>
+    </section>
+  `;
+}
+
+/**
+ * Backward-compatible alias for rendering a single tool tile.
+ */
+export function renderToolCardHtml(tool, rootPrefix = './') {
+  return renderPenTileHtml(tool, rootPrefix);
 }
 
 export { TOOLS, CATEGORIES, BADGE_META, getWoodcutIcon };
