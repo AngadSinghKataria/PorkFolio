@@ -271,7 +271,7 @@
 
           <!-- Custom Regex Controls -->
           <div id="custom-rule-panel" class="barn-panel mb-2 hidden">
-            <div style="display:grid; grid-template-columns: minmax(0, 1fr) auto; gap:0.85rem; align-items:end;">
+            <div class="barn-action-row">
               <div class="field-group mb-0">
                 <label class="field-label" for="custom-pattern-input">Regex pattern or keyword</label>
                 <input id="custom-pattern-input" class="barn-input mono" type="text" value="Invoice\s*#?([A-Z0-9-]+)" placeholder="e.g. Statement\s+(\d+) or CONFIDENTIAL">
@@ -303,7 +303,7 @@
 
             <div id="groups-list" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
 
-            <div style="display:grid; grid-template-columns: minmax(0, 1fr) auto; gap:1rem; align-items:end; margin-top:1.15rem;">
+            <div class="barn-action-row mt-2">
               <div class="field-group mb-0">
                 <label class="field-label" for="zip-filename">Output ZIP archive name</label>
                 <input id="zip-filename" class="barn-input mono" type="text" value="barn-auto-split.zip">

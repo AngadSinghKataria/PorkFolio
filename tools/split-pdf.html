@@ -305,7 +305,7 @@
             </div>
 
             <div id="panel-fixed" class="hidden">
-              <div style="display:grid; grid-template-columns: minmax(0, 220px) 1fr; gap:1rem; align-items:end;">
+              <div class="barn-action-row">
                 <div class="field-group mb-0">
                   <label class="field-label" for="chunk-size-input">Pages per split file</label>
                   <input id="chunk-size-input" class="barn-input mono" type="number" min="1" value="2">
@@ -330,7 +330,7 @@
               <div id="split-plan-list" class="split-plan-list"></div>
             </div>
 
-            <div style="display:grid; grid-template-columns: minmax(0, 1fr) auto; gap:1rem; align-items:end; margin-top:1.15rem;">
+            <div class="barn-action-row mt-2">
               <div class="field-group mb-0">
                 <label class="field-label" for="output-prefix">Output filename prefix</label>
                 <input id="output-prefix" class="barn-input mono" type="text" value="barn-split">
