@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt &amp; Invoice CSV Exporter Free Offline — Parse PDFs to Accounting CSV | PorkFolio</title>
+  <meta name="description" content="Batch-extract vendor, invoice number, date, currency, tax/GST, line items, and totals from digital invoice PDFs locally and export QuickBooks, Xero, or Tally CSV and JSON.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/receipt-invoice-exporter.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Receipt &amp; Invoice CSV Exporter Free Offline | PorkFolio">
+  <meta property="og:description" content="Batch-parse digital PDF invoices into an editable accounting table and export QuickBooks/Xero/Tally CSV or JSON locally.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/receipt-invoice-exporter.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Receipt &amp; Invoice CSV Exporter Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Turn batches of digital PDF invoices into clean accounting CSV/JSON without cloud uploads.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .inv-table-wrap {
+      overflow-x: auto;
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      box-shadow: var(--shadow-xs);
+    }
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      font-size: 0.88rem;
+    }
+    .inv-table th {
+      background: var(--wood-plank);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 0.6rem;
+      border-bottom: 2.5px solid var(--ink);
+      white-space: nowrap;
+    }
+    .inv-table td {
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1.5px solid #E5D6C0;
+      vertical-align: middle;
+    }
+    .inv-cell-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      padding: 0.32rem 0.45rem;
+      border: 1.5px solid #D1BE9F;
+      border-radius: 6px;
+      background: #FFFDF8;
+      color: var(--ink);
+    }
+    .inv-cell-input:focus {
+      outline: none;
+      border-color: var(--barn-red);
+      box-shadow: 0 0 0 3px rgba(230, 168, 50, 0.25);
+    }
+    .inv-items-drawer {
+      background: var(--parchment);
+      padding: 0.65rem 1rem;
+      font-size: 0.84rem;
+    }
+    .inv-items-list {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Receipt & Invoice CSV Exporter",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/receipt-invoice-exporter.html",
+        "description": "Free browser-local invoice parser for digital PDFs. Batch-extracts vendor, invoice number, date, currency, line items, GST/tax, and grand total into an editable accounting table with 1-click CSV and JSON export.",
+        "featureList": [
+          "Batch-upload multiple digital invoice or receipt PDFs at once",
+          "Smart client-side heuristics parse vendor, invoice #, date, currency, subtotal, tax/GST, and total",
+          "Extracts line items with expandable inspection per invoice",
+          "Inline editable accounting review table",
+          "1-click QuickBooks/Xero/Tally-compatible CSV, line-items CSV, and JSON export"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to export PDF invoices and receipts to accounting CSV offline",
+        "description": "Batch-parse digital PDF invoices locally and export clean accounting CSV or JSON.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop one or more invoice PDFs",
+            "text": "Upload a batch of digital invoice or receipt PDFs, or click Try with 3 Sample Invoices."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Review and edit parsed fields",
+            "text": "Check the parsed vendor, invoice number, date, currency, tax/GST, and total directly inside the editable table and inspect line items."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export CSV or JSON",
+            "text": "Download a QuickBooks/Xero/Tally-compatible summary CSV, a detailed line-items CSV, or structured JSON."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this work on scanned paper receipts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This parser reads selectable text from digital PDFs (e.g. emailed vendor invoices and SaaS receipts). If you have scanned photo receipts, convert them first in our OCR Text Recognition stall."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the exported CSV compatible with QuickBooks, Xero, and Tally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! The summary CSV uses clean accounting columns (Date, InvoiceNumber, Vendor, Currency, Subtotal, TaxGST, GrandTotal, LineItemCount, FileName, Notes) that import cleanly into QuickBooks, Xero, Tally, Excel, and Google Sheets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are our company invoices sent to an AI API or accounting cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Parsing uses deterministic local JavaScript heuristics running directly on PDF.js text extraction inside your browser tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I fix a parsed figure before downloading the CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Every cell in the review table is editable inline, and your edits immediately update the summary totals and exported CSV/JSON."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "Bonus Workshop", "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=workshop#stalls" },
+          { "@type": "ListItem", "position": 3, "name": "Receipt & Invoice CSV Exporter", "item": "https://angadsinghkataria.github.io/PorkFolio/tools/receipt-invoice-exporter.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Receipt &amp; Invoice CSV Exporter tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-scoped">Scoped Local Tool</span>
+            <span class="badge badge-bonus">Batch Accounting Export</span>
+          </div>
+          <h1 id="tool-title">Receipt &amp; Invoice CSV Exporter</h1>
+          <p class="tool-hero-lead">
+            Drop a stack of digital invoice PDFs and pull vendor, invoice number, date, currency, tax/GST, line items, and totals straight into an editable CSV or JSON ledger — zero uploads.
+          </p>
+        </div>
+      </section>
+
+      <section class="barn-card" aria-label="Receipt and Invoice CSV Exporter workspace">
+        <div class="scope-notice">
+          <span class="scope-notice-icon" aria-hidden="true">🧾</span>
+          <div>
+            <strong>Honest Scoped Local Heuristic Notice:</strong>
+            Extracts selectable text locally using <code>PDF.js</code> and client-side accounting heuristics — no cloud AI API touches your finances. Designed for <strong>digital PDFs</strong> (for scanned image receipts, run <a href="./ocr-pdf.html">OCR Text Recognition</a> first). Always review the editable table below before importing into QuickBooks, Xero, or Tally.
+          </div>
+        </div>
+
+        <div id="inv-dropzone"></div>
+
+        <div id="inv-progress"></div>
+
+        <div id="inv-workspace" class="hidden mt-3">
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-label">Invoices Parsed</div>
+              <div class="stat-value" id="stat-inv-count">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Line Items Found</div>
+              <div class="stat-value" id="stat-inv-items">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Tax / GST</div>
+              <div class="stat-value" id="stat-inv-tax">0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Combined Grand Total</div>
+              <div class="stat-value" id="stat-inv-total">0.00</div>
+            </div>
+          </div>
+
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper" id="inv-add-more-btn">➕ Add More Invoices</button>
+              <button type="button" class="btn btn-sm btn-paper" id="inv-clear-btn">🧹 Clear Table</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-primary btn-sm" id="inv-export-csv-btn">📊 Export Accounting CSV</button>
+              <button type="button" class="btn btn-hay btn-sm" id="inv-export-lines-csv-btn">📋 Line-Items CSV</button>
+              <button type="button" class="btn btn-paper btn-sm" id="inv-export-json-btn">{ } Export JSON</button>
+            </div>
+          </div>
+
+          <div class="inv-table-wrap">
+            <table class="inv-table" aria-label="Editable parsed invoices accounting table">
+              <thead>
+                <tr>
+                  <th>Vendor / Merchant</th>
+                  <th>Invoice #</th>
+                  <th>Date</th>
+                  <th>Curr.</th>
+                  <th>Subtotal</th>
+                  <th>Tax / GST</th>
+                  <th>Grand Total</th>
+                  <th>Items</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inv-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="inv-tip"></div>
+      </section>
+
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Local Invoice to CSV Parser</span>
+        <h2 id="aeo-heading">How to batch-export PDF invoices to QuickBooks, Xero, or Tally CSV offline</h2>
+        <p>
+          Drop one or more digital invoice PDFs into <strong>PorkFolio Receipt &amp; Invoice CSV Exporter</strong>. Your browser extracts positioned text locally with <code>PDF.js</code>, detects vendor names, invoice numbers, dates, currencies, tax/GST, line items, and totals into an inline editable accounting table, and exports clean CSV or JSON with zero uploads.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Batch Mode</dt><dd>Multiple PDFs at Once</dd></div>
+          <div class="aeo-spec-item"><dt>Fields Parsed</dt><dd>Vendor, #, Date, Tax, Total, Lines</dd></div>
+          <div class="aeo-spec-item"><dt>Exports</dt><dd>Accounting CSV, Lines CSV, JSON</dd></div>
+          <div class="aeo-spec-item"><dt>Privacy</dt><dd>100% Local (No Cloud AI)</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Export Invoices to CSV</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Drop Your Invoice Batch</h3>
+            <p class="text-soft mb-0">Upload one or dozens of digital invoice PDFs at once, or click <strong>Try with 3 Sample Invoices</strong>.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Verify &amp; Edit Inline</h3>
+            <p class="text-soft mb-0">Spot-check every parsed figure directly in the table, expand line items, or add accounting notes.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Download CSV or JSON</h3>
+            <p class="text-soft mb-0">Export QuickBooks/Xero/Tally-ready summary CSV, detailed line-items CSV, or clean JSON in one click.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Receipt &amp; Invoice Exporter — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Which currencies and tax labels are recognized automatically?</summary>
+            <div class="faq-answer">
+              <p>The parser detects USD ($), INR (₹ / Rs.), EUR (€), GBP (£), CAD, and AUD along with GST, CGST/SGST/IGST, VAT, and Sales Tax lines.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What if I have a multi-invoice combined PDF?</summary>
+            <div class="faq-answer">
+              <p>Split it automatically by invoice number first in our <a href="./smart-auto-split.html">Smart Auto-Splitter</a> stall, then drop all the split PDFs right here.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I inspect the individual line items extracted from each invoice?</summary>
+            <div class="faq-answer">
+              <p>Yes — click the line-item count badge on any row to expand its parsed items, or export them all at once via <strong>Line-Items CSV</strong>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are my accounting records logged or saved anywhere?</summary>
+            <div class="faq-answer">
+              <p>Never. Everything runs locally in memory inside your browser tab.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/receipt-invoice-exporter.js"></script>
+</body>
+</html>

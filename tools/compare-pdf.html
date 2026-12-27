@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Two PDFs Free Offline — Visual Pixel Diff &amp; Word Redline | PorkFolio</title>
+  <meta name="description" content="Compare two PDF drafts side-by-side offline in your browser. Inspect red/green pixel-diff overlays and word-by-word text changes per page with zero uploads.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/compare-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Compare Two PDFs Free Offline — Visual &amp; Text Diff | PorkFolio">
+  <meta property="og:description" content="Spot every change between two PDF drafts with side-by-side previews, pixel heatmaps, and word-by-word text diffs locally.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/compare-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare Two PDFs Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Visual red/green pixel diff and word-by-word text redline 100% locally in your browser.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .compare-upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .compare-slot {
+      background: var(--parchment);
+      border: 2.5px dashed var(--wood);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .compare-slot.has-file {
+      border-style: solid;
+      border-color: var(--pasture);
+      background: var(--pasture-tint);
+    }
+    .page-diff-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.85rem 0;
+    }
+    .diff-pill {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      cursor: pointer;
+    }
+    .diff-pill.is-changed {
+      background: var(--hay-tint);
+    }
+    .diff-pill.is-active {
+      background: var(--barn-red);
+      color: #FFFDF8;
+    }
+    .visual-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .visual-pane {
+      background: var(--parchment-deep);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .visual-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .visual-pane canvas {
+      width: 100%;
+      height: auto;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+    }
+    .text-diff-box {
+      background: var(--paper);
+      border: var(--border-ink);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      line-height: 1.75;
+      font-size: 0.95rem;
+      max-height: 360px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diff-add {
+      background: #D3F4D8;
+      color: #164C22;
+      padding: 0.08rem 0.25rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .diff-del {
+      background: #FCD6D2;
+      color: #821C14;
+      text-decoration: line-through;
+      padding: 0.08rem 0.25rem;
+      border-radius: 4px;
+    }
+    @media (max-width: 900px) {
+      .compare-upload-grid,
+      .visual-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Compare Two PDFs",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/compare-pdf.html",
+        "description": "Free 100% browser-local PDF comparison tool with side-by-side page views, red/green pixel-diff overlays, and word-by-word text diffs.",
+        "featureList": [
+          "Side-by-side visual page comparison via PDF.js",
+          "Red/green pixel-diff overlay canvas with adjustable sensitivity",
+          "Word-by-word textual diff powered by vendored diff.min.js",
+          "Per-page change summary and downloadable text diff report",
+          "Zero uploads — confidential drafts never leave your browser"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to compare two PDF files offline for visual and text changes",
+        "description": "Inspect pixel and word differences between two PDF drafts inside your browser.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load Document A and Document B",
+            "text": "Upload your original and revised PDFs (or click Try with a Sample Draft Pair to compare two sample drafts immediately)."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Review changed pages summary",
+            "text": "Click Compare PDFs to scan every page and see which pages changed visually or textually."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Inspect pixel overlay and word redline",
+            "text": "Step through pages to inspect the red/green pixel diff canvas and the word-by-word text diff, or export a text report."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What do red and green highlights mean on the pixel-diff overlay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Red pixels show content present in Document A that was removed or changed, while green pixels show new content added in Document B."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compare confidential contracts safely here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Both PDFs are rendered and diffed completely inside your own browser tab with zero server uploads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if Document A and Document B have a different number of pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PorkFolio compares up to the larger page count and clearly flags extra pages as added or removed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does text diff work on scanned PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Visual pixel diff works on all PDFs including scans! For word-by-word text diff on scanned PDFs, run them through our OCR Text Recognition stall first."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "Bonus Workshop", "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=workshop#stalls" },
+          { "@type": "ListItem", "position": 3, "name": "Compare Two PDFs", "item": "https://angadsinghkataria.github.io/PorkFolio/tools/compare-pdf.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Compare Two PDFs tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-offline">100% Offline JS</span>
+            <span class="badge badge-bonus">Visual + Word Redline</span>
+          </div>
+          <h1 id="tool-title">Compare Two PDFs</h1>
+          <p class="tool-hero-lead">
+            Spot every altered figure, sneaky clause, or layout shift between two PDF drafts — with side-by-side previews, red/green pixel overlays, and word-by-word text diffs.
+          </p>
+        </div>
+      </section>
+
+      <section class="barn-card" aria-label="Compare Two PDFs workspace">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+          <strong>Upload two PDFs below, or try our instant sample draft pair:</strong>
+          <button type="button" class="btn btn-hay" id="load-sample-pair-btn">🐷 Try with a Sample Draft Pair</button>
+        </div>
+
+        <div class="compare-upload-grid">
+          <div class="compare-slot" id="slot-a">
+            <strong style="font-family:var(--font-display); font-size:1.1rem;">📄 Document A (Original / Draft 1)</strong>
+            <span class="field-hint" id="slot-a-meta">No file chosen yet</span>
+            <label class="btn btn-sm btn-paper" style="margin:0;">
+              📂 Choose Original PDF
+              <input type="file" id="input-pdf-a" accept=".pdf,application/pdf" class="sr-only">
+            </label>
+          </div>
+          <div class="compare-slot" id="slot-b">
+            <strong style="font-family:var(--font-display); font-size:1.1rem;">📝 Document B (Revised / Draft 2)</strong>
+            <span class="field-hint" id="slot-b-meta">No file chosen yet</span>
+            <label class="btn btn-sm btn-paper" style="margin:0;">
+              📂 Choose Revised PDF
+              <input type="file" id="input-pdf-b" accept=".pdf,application/pdf" class="sr-only">
+            </label>
+          </div>
+        </div>
+
+        <div class="barn-toolbar mt-3">
+          <div class="toolbar-group">
+            <label class="field-label mb-0" for="diff-sensitivity" style="font-size:0.86rem;">Pixel sensitivity:</label>
+            <input type="range" id="diff-sensitivity" class="barn-range" min="10" max="80" value="28" style="width:130px;">
+            <span class="mono" id="diff-sensitivity-val" style="font-size:0.84rem;">28</span>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-primary" id="compare-now-btn" disabled>🔎 Compare Both PDFs</button>
+            <button type="button" class="btn btn-sm btn-paper" id="export-diff-report-btn" disabled>⬇️ Export Diff Report (.TXT)</button>
+          </div>
+        </div>
+
+        <div id="compare-progress"></div>
+
+        <div id="compare-results" class="hidden mt-3">
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-label">Pages Compared</div>
+              <div class="stat-value" id="stat-total-pages">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Changed Pages</div>
+              <div class="stat-value" id="stat-changed-pages">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Words Added / Removed</div>
+              <div class="stat-value" id="stat-word-delta">+0 / -0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Page Visual Delta</div>
+              <div class="stat-value" id="stat-pixel-delta">0%</div>
+            </div>
+          </div>
+
+          <div class="page-diff-pills" id="page-diff-pills" aria-label="Page comparison selector"></div>
+
+          <h3 style="margin-top:0.5rem;">👁️ Visual Side-by-Side &amp; Pixel-Diff Overlay</h3>
+          <p class="field-hint mb-1">
+            Legend: <span class="diff-del">Red = Removed / Doc A</span> &nbsp; <span class="diff-add">Green = Added / Doc B</span>
+          </p>
+          <div class="visual-compare-grid">
+            <div class="visual-pane">
+              <div class="visual-pane-head"><span>Document A</span><span class="mono" id="pane-a-tag">Page 1</span></div>
+              <canvas id="canvas-a"></canvas>
+            </div>
+            <div class="visual-pane">
+              <div class="visual-pane-head"><span>Document B</span><span class="mono" id="pane-b-tag">Page 1</span></div>
+              <canvas id="canvas-b"></canvas>
+            </div>
+            <div class="visual-pane">
+              <div class="visual-pane-head"><span>Pixel Diff Overlay</span><span class="mono" id="pane-diff-tag">0% changed</span></div>
+              <canvas id="canvas-diff"></canvas>
+            </div>
+          </div>
+
+          <h3 class="mt-3">📝 Word-by-Word Text Diff (Page <span id="text-diff-page-num">1</span>)</h3>
+          <div class="text-diff-box" id="text-diff-box"></div>
+        </div>
+
+        <div id="compare-tip"></div>
+      </section>
+
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline PDF Diff Tool</span>
+        <h2 id="aeo-heading">How to compare two PDFs for differences without uploading</h2>
+        <p>
+          Load your original and revised drafts into <strong>PorkFolio Compare Two PDFs</strong> and click <strong>Compare Both PDFs</strong>. Your browser renders each page locally with <code>PDF.js</code> to generate a red/green pixel-diff overlay and runs <code>diff.min.js</code> for a word-by-word redline summary of every changed page.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Visual Check</dt><dd>Side-by-Side + Pixel Overlay</dd></div>
+          <div class="aeo-spec-item"><dt>Text Check</dt><dd>Word-by-Word Redline</dd></div>
+          <div class="aeo-spec-item"><dt>Export</dt><dd>Plain-Text Diff Summary</dd></div>
+          <div class="aeo-spec-item"><dt>Server Uploads</dt><dd>Zero (100% Local)</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Compare Two PDFs</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Load Both Drafts</h3>
+            <p class="text-soft mb-0">Pick Document A and Document B — or click <strong>Try with a Sample Draft Pair</strong> for an instant demo.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Scan Every Page</h3>
+            <p class="text-soft mb-0">Click <strong>Compare Both PDFs</strong> to get an instant summary of changed pages, pixel deltas, and word counts.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Inspect Visual &amp; Word Diffs</h3>
+            <p class="text-soft mb-0">Jump to any flagged page pill to review the red/green pixel overlay alongside exact word-by-word edits.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Compare Two PDFs — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are my legal or financial drafts uploaded to compare them?</summary>
+            <div class="faq-answer">
+              <p>No. Both PDFs stay inside your browser tab’s local memory for the entire visual and textual comparison.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What does the Pixel Sensitivity slider do?</summary>
+            <div class="faq-answer">
+              <p>Lower values catch even subtle anti-aliasing or color shifts, while higher values ignore faint compression noise and highlight only clear visual edits.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I export the comparison summary?</summary>
+            <div class="faq-answer">
+              <p>Yes — click <strong>Export Diff Report (.TXT)</strong> to download a page-by-page textual log of every addition and removal.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Just want to check if two PDFs are byte-for-byte identical?</summary>
+            <div class="faq-answer">
+              <p>Try our <a href="./sha256-verify-badge.html">SHA-256 Verification Badge</a> stall for instant cryptographic integrity checking.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/compare-pdf.js"></script>
+</body>
+</html>

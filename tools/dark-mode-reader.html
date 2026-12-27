@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nighttime Dark-Mode PDF Reader Free Offline — OLED, Sepia &amp; Amber | PorkFolio</title>
+  <meta name="description" content="Read bright PDFs comfortably at night with Midnight Dark, Warm Amber, Sepia Paper, and High-Contrast OLED themes, custom sliders, and shortcuts without altering the file.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/dark-mode-reader.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Nighttime Dark-Mode PDF Reader Free Offline | PorkFolio">
+  <meta property="og:description" content="Read bright PDFs gently in Midnight Dark, Warm Amber, Sepia Paper, or OLED Dark without changing a single byte of your PDF.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/dark-mode-reader.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nighttime Dark-Mode PDF Reader Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Eye-friendly dark, sepia, amber, and OLED PDF reading 100% locally in your browser.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .theme-pill {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+    .theme-pill.is-active {
+      background: var(--barn-red);
+      color: #FFFDF8;
+    }
+    .reader-shell {
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 1rem;
+      transition: background-color 0.2s ease;
+    }
+    .reader-shell.is-focus {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      margin: 0;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .reader-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.7rem 1rem;
+      background: var(--wood-plank);
+      border-bottom: 2.5px solid var(--ink);
+    }
+    .reader-viewport {
+      padding: 1.5rem 1rem;
+      min-height: 540px;
+      max-height: 76vh;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      background: #141923;
+      transition: background-color 0.2s ease;
+    }
+    .reader-shell.is-focus .reader-viewport {
+      flex: 1;
+      max-height: none;
+    }
+    .reader-page-canvas {
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      max-width: 100%;
+      height: auto;
+      transition: filter 0.12s ease;
+    }
+    .slider-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      background: var(--parchment);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-top: 0.9rem;
+    }
+    .shortcut-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-top: 0.75rem;
+    }
+    .kbd-key {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      padding: 0.05rem 0.35rem;
+      color: var(--ink);
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Nighttime Dark-Mode PDF Reader",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/dark-mode-reader.html",
+        "description": "Free offline nighttime PDF reader with Midnight Dark, Warm Amber, Sepia Paper, and High-Contrast OLED presets, custom brightness/contrast/warmth sliders, zoom, and keyboard shortcuts.",
+        "featureList": [
+          "Preset themes: Midnight Dark, Warm Amber, Sepia Paper, High-Contrast OLED, and Daylight",
+          "Custom brightness, contrast, warmth, and invert sliders",
+          "Zoom controls, page jump, and Focus Reading Mode",
+          "Keyboard shortcuts for effortless hands-on-keyboard reading",
+          "Purely visual rendering that never modifies your original PDF file"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to read a PDF in dark mode offline without modifying the file",
+        "description": "Open any PDF in comfortable dark, amber, sepia, or OLED themes directly inside your browser.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open your PDF",
+            "text": "Drop any PDF through the barn doors or click Try with a Sample PDF."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Choose a nighttime theme",
+            "text": "Pick Midnight Dark, Warm Amber, Sepia Paper, or High-Contrast OLED and fine-tune brightness, contrast, and warmth sliders."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Read with zoom and shortcuts",
+            "text": "Use Left/Right arrow keys to turn pages, + and - to zoom, and F for distraction-free Focus Mode."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Dark-Mode Reader change or re-save my PDF file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never! All colors, inversion, sepia warmth, and contrast filters are purely visual display filters rendered locally in your browser. Your original PDF stays 100% untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which preset is easiest on the eyes in a pitch-black room?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "High-Contrast OLED uses a true #000000 background so OLED screens emit minimal glare, while Warm Amber removes harsh blue light before bedtime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What keyboard shortcuts can I use while reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press Left/Right arrows (or J/K) to flip pages, + or - to zoom, number keys 1-5 to switch reading themes, and F to toggle Focus Reading Mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my books or papers uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pages are rendered directly from your local device memory via vendored PDF.js."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "Bonus Workshop", "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=workshop#stalls" },
+          { "@type": "ListItem", "position": 3, "name": "Nighttime Dark-Mode Reader", "item": "https://angadsinghkataria.github.io/PorkFolio/tools/dark-mode-reader.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Nighttime Dark-Mode Reader</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-bonus">Bonus Offline Tool</span>
+            <span class="badge badge-offline">Zero File Changes · Visual Only</span>
+          </div>
+          <h1 id="tool-title">Nighttime Dark-Mode Reader</h1>
+          <p class="tool-hero-lead">
+            Give tired eyes a break! Read blindingly bright PDFs in Midnight Dark, Warm Amber, Sepia Paper, or High-Contrast OLED — purely visual rendering that never alters your original PDF.
+          </p>
+        </div>
+      </section>
+
+      <section class="barn-card" aria-label="Dark-Mode PDF Reader workspace">
+        <div id="reader-dropzone"></div>
+
+        <div id="reader-workspace" class="hidden mt-3">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div class="theme-pills" role="group" aria-label="Reading theme presets">
+              <button type="button" class="theme-pill is-active" data-theme="midnight">🌙 Midnight Dark</button>
+              <button type="button" class="theme-pill" data-theme="amber">🕯️ Warm Amber</button>
+              <button type="button" class="theme-pill" data-theme="sepia">📜 Sepia Paper</button>
+              <button type="button" class="theme-pill" data-theme="oled">🖤 High-Contrast OLED</button>
+              <button type="button" class="theme-pill" data-theme="daylight">☀️ Original</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-paper" id="reader-change-btn">📂 Open Another PDF</button>
+          </div>
+
+          <div class="slider-strip">
+            <div>
+              <label class="field-label" for="slider-brightness" style="font-size:0.84rem;">Brightness: <span class="mono" id="val-brightness">92%</span></label>
+              <input id="slider-brightness" class="barn-range" type="range" min="50" max="140" value="92">
+            </div>
+            <div>
+              <label class="field-label" for="slider-contrast" style="font-size:0.84rem;">Contrast: <span class="mono" id="val-contrast">98%</span></label>
+              <input id="slider-contrast" class="barn-range" type="range" min="60" max="160" value="98">
+            </div>
+            <div>
+              <label class="field-label" for="slider-warmth" style="font-size:0.84rem;">Warmth / Sepia: <span class="mono" id="val-warmth">18%</span></label>
+              <input id="slider-warmth" class="barn-range" type="range" min="0" max="100" value="18">
+            </div>
+            <div>
+              <label class="field-label" for="slider-invert" style="font-size:0.84rem;">Dark Invert: <span class="mono" id="val-invert">90%</span></label>
+              <input id="slider-invert" class="barn-range" type="range" min="0" max="100" value="90">
+            </div>
+          </div>
+
+          <div class="reader-shell" id="reader-shell">
+            <div class="reader-topbar">
+              <div class="toolbar-group">
+                <strong id="reader-doc-title" class="mono" style="font-size:0.9rem;"></strong>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-sm btn-paper" id="page-prev-btn" aria-label="Previous page">← Prev</button>
+                <label class="sr-only" for="page-jump-input">Jump to page</label>
+                <input id="page-jump-input" class="barn-input mono" type="number" min="1" value="1" style="width:68px; padding:0.32rem 0.45rem; text-align:center;">
+                <span class="mono" id="page-total-label" style="font-size:0.88rem;">/ 1</span>
+                <button type="button" class="btn btn-sm btn-paper" id="page-next-btn" aria-label="Next page">Next →</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-sm btn-paper" id="zoom-out-btn" aria-label="Zoom out">−</button>
+                <span class="mono" id="zoom-label" style="min-width:48px; text-align:center; font-size:0.88rem;">100%</span>
+                <button type="button" class="btn btn-sm btn-paper" id="zoom-in-btn" aria-label="Zoom in">+</button>
+                <button type="button" class="btn btn-sm btn-hay" id="focus-mode-btn">🖥️ Focus Mode</button>
+              </div>
+            </div>
+
+            <div class="reader-viewport" id="reader-viewport">
+              <canvas id="reader-canvas" class="reader-page-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="shortcut-bar" aria-label="Keyboard shortcuts">
+            <span><kbd class="kbd-key">←</kbd> <kbd class="kbd-key">→</kbd> or <kbd class="kbd-key">J</kbd>/<kbd class="kbd-key">K</kbd> Turn page</span>
+            <span><kbd class="kbd-key">+</kbd> / <kbd class="kbd-key">−</kbd> Zoom</span>
+            <span><kbd class="kbd-key">1</kbd>–<kbd class="kbd-key">5</kbd> Switch theme</span>
+            <span><kbd class="kbd-key">F</kbd> Focus Mode (<kbd class="kbd-key">Esc</kbd> to exit)</span>
+          </div>
+        </div>
+
+        <div id="reader-tip"></div>
+      </section>
+
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Eye-Friendly Local PDF Viewer</span>
+        <h2 id="aeo-heading">How to read PDFs in dark mode without altering the file</h2>
+        <p>
+          Drop any PDF into <strong>PorkFolio Nighttime Dark-Mode Reader</strong> and pick <strong>Midnight Dark</strong>, <strong>Warm Amber</strong>, <strong>Sepia Paper</strong>, or <strong>High-Contrast OLED</strong>. Your browser renders each page locally with <code>PDF.js</code> and applies purely visual display filters — never changing a single byte of your original document.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Preset Themes</dt><dd>Dark, Amber, Sepia, OLED</dd></div>
+          <div class="aeo-spec-item"><dt>Fine Controls</dt><dd>Brightness, Contrast, Warmth</dd></div>
+          <div class="aeo-spec-item"><dt>File Modification</dt><dd>Zero (Read-Only Visual)</dd></div>
+          <div class="aeo-spec-item"><dt>Shortcuts</dt><dd>Arrows, +/-, 1–5, F</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Comfortable Night Reading</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Open Any PDF</h3>
+            <p class="text-soft mb-0">Drop a book, textbook, or research paper into the barn doors, or click <strong>Try with a Sample PDF</strong>.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Pick Your Theme</h3>
+            <p class="text-soft mb-0">Switch between Midnight Dark, Warm Amber, Sepia Paper, or OLED black, and dial in brightness or warmth.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Read Distraction-Free</h3>
+            <p class="text-soft mb-0">Tap <strong>Focus Mode</strong> (or press <code>F</code>) and flip pages effortlessly with your keyboard arrows.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Nighttime Dark-Mode Reader — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Will this permanently invert or darken my saved PDF?</summary>
+            <div class="faq-answer">
+              <p>No! Dark-Mode Reader is strictly a live visual viewer. Your original PDF stays completely unchanged on your device.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Why is Warm Amber helpful late at night?</summary>
+            <div class="faq-answer">
+              <p>Warm Amber shifts stark white pages into a soft candlelight amber hue, reducing harsh blue-white contrast when reading in low light.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I jump straight to page 42 of a long textbook?</summary>
+            <div class="faq-answer">
+              <p>Type the page number directly into the page-jump input in the top bar and press Enter.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Want to actually convert a colorful PDF into printable black-and-white?</summary>
+            <div class="faq-answer">
+              <p>Visit our <a href="./grayscale-pdf.html">Convert Color PDF to Grayscale</a> stall to save a monochrome file.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/dark-mode-reader.js"></script>
+</body>
+</html>

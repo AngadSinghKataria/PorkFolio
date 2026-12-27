@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Glare &amp; Shadow Remover Free Offline — Clean Scanned PDFs | PorkFolio</title>
+  <meta name="description" content="Remove phone camera shadows, uneven lighting, and paper glare from photographed documents and scanned PDFs offline with a live before/after slider and PDF export.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/scan-glare-remover.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Camera Glare &amp; Shadow Remover Free Offline | PorkFolio">
+  <meta property="og:description" content="Strip phone shadows, uneven lighting, and glare off scanned PDFs and camera photos locally with a live split-screen slider.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/scan-glare-remover.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Camera Glare &amp; Shadow Remover Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Clean shadowed document photos into crisp white printable PDFs locally in your browser.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .glare-split-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #fff;
+      user-select: none;
+      touch-action: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .glare-split-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .glare-before-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      width: 50%;
+      border-right: 3px solid var(--barn-red);
+      pointer-events: none;
+    }
+    .glare-before-overlay canvas {
+      max-width: none;
+    }
+    .glare-divider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--barn-red);
+      color: #FFFDF8;
+      border: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: var(--shadow-xs);
+      cursor: ew-resize;
+      z-index: 4;
+    }
+    .glare-badge-left,
+    .glare-badge-right {
+      position: absolute;
+      top: 10px;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--ink);
+      pointer-events: none;
+    }
+    .glare-badge-left {
+      left: 10px;
+      background: var(--hay-bright);
+      color: var(--ink);
+    }
+    .glare-badge-right {
+      right: 10px;
+      background: var(--pasture);
+      color: #FFFDF8;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Camera Glare & Shadow Remover",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/scan-glare-remover.html",
+        "description": "Free 100% browser-local scanner enhancer. Removes camera shadows, uneven lighting, and glare using adaptive background illumination estimation, with a live before/after slider and clean PDF export.",
+        "featureList": [
+          "Adaptive background illumination estimation removes phone shadows",
+          "Specular glare clamping and paper whiteness normalization",
+          "Optional crisp black-and-white document mode",
+          "Interactive drag-to-compare before/after split-screen slider",
+          "Rebuilds cleaned pages into a fresh printable PDF locally"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to remove camera shadows and glare from scanned PDFs offline",
+        "description": "Clean shadowed phone document photos into crisp white PDFs inside your browser.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop a scanned PDF or document photo",
+            "text": "Upload a shadowed PDF, JPG, PNG, or WebP photo — or click Try with a Sample Shadowed Scan."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Tune cleanup controls and drag the slider",
+            "text": "Adjust shadow removal, glare clamping, paper whiteness, contrast, or B&W crisp mode while comparing before and after live."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export a clean rebuilt PDF",
+            "text": "Click Export Clean PDF to apply your settings across every page and download a crisp printable PDF."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does adaptive background illumination remove phone shadows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PorkFolio estimates the smooth local paper brightness across your page using a coarse illumination map, then divides every pixel by its local background so dark hand/phone shadows brighten evenly to clean white."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on both multi-page PDFs and single phone photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Upload either a multi-page scanned PDF or a JPG/PNG/WebP photo from your phone camera — both export cleanly as a rebuilt PDF or PNG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I enable B&W Document Crisp Mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turn on B&W Crisp Mode for text-heavy forms, receipts, or notes you plan to print or run through OCR; keep color mode for pages with colored stamps or highlighters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my document photos uploaded to any cloud scanner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Every pixel calculation runs locally on your browser’s HTML5 Canvas with zero uploads."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "Bonus Workshop", "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=workshop#stalls" },
+          { "@type": "ListItem", "position": 3, "name": "Camera Glare & Shadow Remover", "item": "https://angadsinghkataria.github.io/PorkFolio/tools/scan-glare-remover.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Camera Glare &amp; Shadow Remover tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-bonus">Bonus Offline Tool</span>
+            <span class="badge badge-offline">Adaptive Illumination Cleanup</span>
+          </div>
+          <h1 id="tool-title">Camera Glare &amp; Shadow Remover</h1>
+          <p class="tool-hero-lead">
+            Turn dim, shadowed phone photos and gray scans into crisp, bright-white printable documents — with an interactive before/after split slider and instant clean PDF export.
+          </p>
+        </div>
+      </section>
+
+      <section class="barn-card" aria-label="Camera Glare and Shadow Remover workspace">
+        <div id="glare-dropzone"></div>
+
+        <div id="glare-workspace" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <strong id="glare-file-name" class="mono"></strong>
+              <span class="badge badge-offline" id="glare-file-meta">Page 1 / 1</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-paper hidden" id="glare-prev-page">← Prev</button>
+              <button type="button" class="btn btn-sm btn-paper hidden" id="glare-next-page">Next →</button>
+              <button type="button" class="btn btn-sm btn-paper" id="glare-change-btn">📂 Pick Another File</button>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <div class="studio-canvas-stage">
+              <div class="glare-split-wrap" id="glare-split-wrap">
+                <span class="glare-badge-left">Before (Original)</span>
+                <span class="glare-badge-right">After (Cleaned)</span>
+                <canvas id="glare-after-canvas"></canvas>
+                <div class="glare-before-overlay" id="glare-before-overlay">
+                  <canvas id="glare-before-canvas"></canvas>
+                </div>
+                <div class="glare-divider-handle" id="glare-divider-handle" role="slider" aria-label="Before and after split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">⇄</div>
+              </div>
+              <div style="width:100%; max-width:420px; margin-top:0.85rem;">
+                <label class="field-hint" for="split-range-fallback">Drag the red handle above or slide here to compare Before / After:</label>
+                <input id="split-range-fallback" class="barn-range" type="range" min="0" max="100" value="50">
+              </div>
+            </div>
+
+            <aside class="barn-panel">
+              <h3 style="margin-bottom:0.85rem;">✨ Scan Cleanup Controls</h3>
+
+              <div class="field-group">
+                <label class="field-label" for="ctrl-shadow">Shadow &amp; Lighting Removal: <span class="mono" id="val-shadow">85%</span></label>
+                <input id="ctrl-shadow" class="barn-range" type="range" min="0" max="100" value="85">
+                <span class="field-hint">Adaptive background division strips hand/phone shadows</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ctrl-glare">Specular Glare Clamping: <span class="mono" id="val-glare">45%</span></label>
+                <input id="ctrl-glare" class="barn-range" type="range" min="0" max="100" value="45">
+                <span class="field-hint">Recovers washed-out glossy highlights</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ctrl-whiteness">Paper Whiteness Boost: <span class="mono" id="val-whiteness">35%</span></label>
+                <input id="ctrl-whiteness" class="barn-range" type="range" min="0" max="80" value="35">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ctrl-contrast">Ink Contrast: <span class="mono" id="val-contrast">125%</span></label>
+                <input id="ctrl-contrast" class="barn-range" type="range" min="80" max="200" value="125">
+              </div>
+
+              <div class="field-group">
+                <label style="display:flex; align-items:center; gap:0.55rem; font-weight:700; cursor:pointer;">
+                  <input type="checkbox" id="ctrl-bw-mode" style="width:18px; height:18px; accent-color:var(--barn-red);">
+                  B&amp;W Document Crisp Mode
+                </label>
+                <span class="field-hint">Adaptive monochrome ink for crisp printing &amp; OCR</span>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:0.65rem; margin-top:1.1rem;">
+                <button type="button" class="btn btn-primary" id="export-clean-pdf-btn">✨ Export Clean PDF</button>
+                <button type="button" class="btn btn-paper btn-sm" id="export-clean-png-btn">🖼️ Save Current Page as PNG</button>
+                <button type="button" class="btn btn-paper btn-sm" id="reset-controls-btn">↺ Reset Defaults</button>
+              </div>
+            </aside>
+          </div>
+
+          <div id="glare-progress"></div>
+
+          <div id="glare-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+              <div>
+                <strong style="font-family:var(--font-display); font-size:1.12rem;">🎉 Clean scan PDF exported!</strong>
+                <p class="mb-0 text-soft" id="glare-result-meta"></p>
+              </div>
+              <button type="button" class="btn btn-primary" id="glare-download-again-btn">⬇️ Download Clean PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="glare-tip"></div>
+      </section>
+
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline Scan Enhancer</span>
+        <h2 id="aeo-heading">How to remove shadows and glare from photographed PDFs locally</h2>
+        <p>
+          Drop your phone photo or scanned PDF into <strong>PorkFolio Camera Glare &amp; Shadow Remover</strong>. Your browser runs adaptive background illumination estimation, specular glare clamping, and whiteness normalization right on an HTML5 Canvas, letting you inspect the live before/after split slider before exporting a clean rebuilt PDF.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Inputs</dt><dd>PDF, JPG, PNG, WebP</dd></div>
+          <div class="aeo-spec-item"><dt>Algorithm</dt><dd>Adaptive Background Division</dd></div>
+          <div class="aeo-spec-item"><dt>Modes</dt><dd>Color Clean &amp; Crisp B&amp;W</dd></div>
+          <div class="aeo-spec-item"><dt>Uploads</dt><dd>Zero (100% Browser Canvas)</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Clean Camera Scans</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Load Photo or Scan</h3>
+            <p class="text-soft mb-0">Drop a shadowed phone photo or scanned PDF, or click <strong>Try with a Sample Shadowed Scan</strong>.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Slide &amp; Fine-Tune</h3>
+            <p class="text-soft mb-0">Drag the red split-screen divider to compare Before vs After while tuning shadow removal, glare, or B&amp;W Crisp mode.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Export Clean PDF</h3>
+            <p class="text-soft mb-0">Click <strong>Export Clean PDF</strong> to process every page and download a bright, crisp document ready to print or OCR.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Camera Glare &amp; Shadow Remover — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can I run OCR on my cleaned PDF right after this?</summary>
+            <div class="faq-answer">
+              <p>Yes! Cleaning uneven shadows first dramatically improves word accuracy when you bring the exported PDF into our <a href="./ocr-pdf.html">OCR Text Recognition</a> stall.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Will it process all pages of a multi-page scanned PDF?</summary>
+            <div class="faq-answer">
+              <p>Yes. Preview your settings on any page, then click <strong>Export Clean PDF</strong> to apply the exact same cleanup pipeline across every page automatically.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does it keep colored stamps and ink signatures?</summary>
+            <div class="faq-answer">
+              <p>Leave <strong>B&amp;W Document Crisp Mode</strong> unchecked to preserve colored signatures, stamps, and highlighters while still whitening shadowed paper.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Are my IDs or receipts sent to an external photo enhancer?</summary>
+            <div class="faq-answer">
+              <p>Never. All pixel math runs 100% inside your browser tab.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/scan-glare-remover.js"></script>
+</body>
+</html>

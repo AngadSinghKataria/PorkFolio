@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk CSV Mail-Merge PDF Free Offline — Generate Certificates &amp; Letters | PorkFolio</title>
+  <meta name="description" content="Generate dozens of personalized PDF certificates, badges, or letters from a PDF template and CSV file offline. Drag placeholders onto the page and export a ZIP or merged PDF.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PorkFolio/tools/csv-mail-merge-pdf.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <meta name="theme-color" content="#C23B2B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PorkFolio">
+  <meta property="og:title" content="Bulk CSV Mail-Merge PDF Free Offline | PorkFolio">
+  <meta property="og:description" content="Place {{column}} fields directly on any PDF template, preview CSV rows live, and export a ZIP of individual PDFs or one merged PDF.">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PorkFolio/tools/csv-mail-merge-pdf.html">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bulk CSV Mail-Merge PDF Free Offline | PorkFolio">
+  <meta name="twitter:description" content="Create bulk personalized PDFs from a template and CSV 100% locally in your browser.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/barn-theme.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+
+  <style>
+    .mm-setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .mm-col-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.6rem 0;
+    }
+    .mm-col-pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      background: var(--hay-tint);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .mm-col-pill:hover {
+      background: var(--hay-bright);
+    }
+    .mm-stage-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+      user-select: none;
+    }
+    .mm-stage-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .mm-overlay-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .mm-field-chip {
+      position: absolute;
+      padding: 2px 7px;
+      border: 2px dashed var(--barn-red);
+      background: rgba(255, 245, 216, 0.86);
+      border-radius: 5px;
+      cursor: grab;
+      white-space: nowrap;
+      line-height: 1.15;
+      transform: translateY(-100%);
+      touch-action: none;
+    }
+    .mm-field-chip.is-selected {
+      border-style: solid;
+      border-color: var(--pasture);
+      background: rgba(231, 244, 232, 0.92);
+      box-shadow: 0 0 0 3px rgba(58, 125, 68, 0.28);
+      z-index: 5;
+    }
+    .mm-field-chip:active {
+      cursor: grabbing;
+    }
+    @media (max-width: 820px) {
+      .mm-setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PorkFolio Bulk CSV Mail-Merge PDF",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://angadsinghkataria.github.io/PorkFolio/tools/csv-mail-merge-pdf.html",
+        "description": "Free 100% browser-local CSV-to-PDF mail merge studio. Drag {{column}} fields onto any PDF template, preview rows live, and export a ZIP of individual PDFs or one merged multi-page PDF.",
+        "featureList": [
+          "Visual click-and-drag {{column}} placement on any PDF template",
+          "Customize font family, size, color, and alignment per field",
+          "Live preview stepping through every CSV row before export",
+          "Export as a ZIP of individually named PDFs via JSZip or one merged multi-page PDF",
+          "Zero server uploads — student lists and templates stay on your computer"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to bulk-generate personalized PDFs from a CSV file offline",
+        "description": "Combine one PDF template with a CSV spreadsheet to generate personalized certificates or letters locally.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load a PDF template and CSV data",
+            "text": "Upload your PDF template and CSV file (or paste CSV text), or click Try with Sample Certificate + 5 Students CSV."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Place and style {{column}} fields",
+            "text": "Click any CSV column pill to place it on the preview, drag it into position, and tweak its font, size, or color while stepping through live row previews."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export ZIP or merged PDF",
+            "text": "Choose a filename pattern like certificate-{{name}}.pdf and download either a ZIP archive of individual PDFs or one combined multi-page PDF."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my student names, employee lists, or addresses uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Both the PDF template and CSV spreadsheet stay inside your browser tab, and every output PDF is assembled locally via pdf-lib and JSZip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I name each output PDF automatically using a CSV column?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Use placeholders like certificate-{{name}}-{{barn_id}}.pdf in the filename pattern box, and PorkFolio sanitizes filenames automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many rows can I merge at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hundreds of rows run smoothly in modern browsers since pdf-lib copies vector template pages quickly with minimal memory overhead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support CSV files with commas inside quoted values?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, our built-in RFC-4180 CSV parser properly handles quoted fields, escaped quotes, and commas inside values."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home Barn", "item": "https://angadsinghkataria.github.io/PorkFolio/" },
+          { "@type": "ListItem", "position": 2, "name": "Bonus Workshop", "item": "https://angadsinghkataria.github.io/PorkFolio/?cat=workshop#stalls" },
+          { "@type": "ListItem", "position": 3, "name": "Bulk CSV Mail-Merge PDF", "item": "https://angadsinghkataria.github.io/PorkFolio/tools/csv-mail-merge-pdf.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to Bulk CSV Mail-Merge PDF tool</a>
+  <header id="barn-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <div id="barn-breadcrumbs"></div>
+
+      <section class="tool-hero" aria-labelledby="tool-title">
+        <div class="tool-hero-mascot" id="tool-hero-mascot"></div>
+        <div>
+          <div class="tool-hero-meta">
+            <span class="badge badge-bonus">Bonus Offline Tool</span>
+            <span class="badge badge-offline">ZIP or Merged PDF</span>
+          </div>
+          <h1 id="tool-title">Bulk CSV Mail-Merge PDF</h1>
+          <p class="tool-hero-lead">
+            Crank out personalized certificates, event badges, or letters in seconds — drop a PDF template + CSV, drag <code>{{column}}</code> fields right onto the page, preview rows live, and export!
+          </p>
+        </div>
+      </section>
+
+      <section class="barn-card" aria-label="Bulk CSV Mail-Merge PDF workspace">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+          <strong>Step 1: Load your PDF template &amp; CSV rows — or test immediately:</strong>
+          <button type="button" class="btn btn-hay" id="mm-sample-btn">🐷 Try with Sample Certificate + 5 Students CSV</button>
+        </div>
+
+        <div class="mm-setup-grid">
+          <div class="barn-panel">
+            <div class="field-label">📄 1. PDF Template</div>
+            <p class="field-hint mb-1" id="mm-pdf-status">No template loaded yet.</p>
+            <label class="btn btn-sm btn-paper" style="margin:0;">
+              📂 Choose Template PDF
+              <input type="file" id="mm-pdf-input" accept=".pdf,application/pdf" class="sr-only">
+            </label>
+          </div>
+          <div class="barn-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <label class="field-label mb-0" for="mm-csv-text">📊 2. CSV Data (Upload or Paste)</label>
+              <label class="btn btn-sm btn-paper" style="margin:0;">
+                📂 Load .CSV
+                <input type="file" id="mm-csv-file" accept=".csv,text/csv,text/plain" class="sr-only">
+              </label>
+            </div>
+            <textarea id="mm-csv-text" class="barn-textarea mono mt-1" rows="4" placeholder="name,award,date&#10;Barnaby Pig,Golden Hay Medal,2026-12-27"></textarea>
+            <div class="field-hint mt-1" id="mm-csv-status">0 columns · 0 rows parsed</div>
+          </div>
+        </div>
+
+        <div id="mm-studio" class="hidden mt-3">
+          <div class="barn-toolbar">
+            <div class="toolbar-group">
+              <strong style="font-family:var(--font-display);">Live Row Preview:</strong>
+              <button type="button" class="btn btn-sm btn-paper" id="mm-prev-row">←</button>
+              <span class="mono" id="mm-row-indicator">Row 1 / 1</span>
+              <button type="button" class="btn btn-sm btn-paper" id="mm-next-row">→</button>
+              <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.86rem; font-weight:700; margin-left:0.5rem;">
+                <input type="checkbox" id="mm-show-values" checked style="accent-color:var(--barn-red);"> Show live CSV values
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <label class="field-label mb-0" for="mm-page-select" style="font-size:0.85rem;">Page:</label>
+              <select id="mm-page-select" class="barn-select" style="width:auto; padding:0.32rem 0.6rem;"></select>
+            </div>
+          </div>
+
+          <div class="studio-layout">
+            <div class="studio-canvas-stage">
+              <div style="width:100%; margin-bottom:0.6rem;">
+                <span class="field-hint">Click a column pill to drop it on the template, then drag any box to position it:</span>
+                <div class="mm-col-pills" id="mm-col-pills"></div>
+              </div>
+              <div class="mm-stage-wrap" id="mm-stage-wrap">
+                <canvas id="mm-template-canvas"></canvas>
+                <div class="mm-overlay-layer" id="mm-overlay-layer"></div>
+              </div>
+            </div>
+
+            <aside class="barn-panel">
+              <h3 style="margin-bottom:0.75rem;">🎨 Selected Field Style</h3>
+              <div id="mm-no-field-msg" class="field-hint">Click a placed field on the template preview to edit its font, size, alignment, or color.</div>
+
+              <div id="mm-field-editor" class="hidden">
+                <div class="field-group">
+                  <label class="field-label" for="mm-field-col">Column Placeholder</label>
+                  <select id="mm-field-col" class="barn-select mono"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mm-field-font">Font</label>
+                  <select id="mm-field-font" class="barn-select">
+                    <option value="HelveticaBold">Helvetica Bold</option>
+                    <option value="Helvetica">Helvetica Regular</option>
+                    <option value="TimesRomanBold">Times Roman Bold</option>
+                    <option value="TimesRoman">Times Roman</option>
+                    <option value="CourierBold">Courier Bold</option>
+                  </select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+                  <div class="field-group">
+                    <label class="field-label" for="mm-field-size">Size (pt)</label>
+                    <input id="mm-field-size" class="barn-input mono" type="number" min="8" max="72" value="22">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mm-field-color">Color</label>
+                    <input id="mm-field-color" class="barn-input" type="color" value="#3B2820" style="padding:0.2rem; height:42px;">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mm-field-align">Alignment</label>
+                  <select id="mm-field-align" class="barn-select">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-sm btn-barn" id="mm-delete-field-btn" style="width:100%;">🗑️ Remove Selected Field</button>
+              </div>
+
+              <hr style="border:none; border-top:2px dashed #DFD0BA; margin:1.1rem 0;">
+
+              <div class="field-group">
+                <label class="field-label" for="mm-filename-pattern">ZIP Filename Pattern</label>
+                <input id="mm-filename-pattern" class="barn-input mono" type="text" value="certificate-{{name}}.pdf">
+                <span class="field-hint">Use any <code>{{column}}</code> token from your CSV</span>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                <button type="button" class="btn btn-primary" id="mm-export-zip-btn">📦 Generate ZIP of Individual PDFs</button>
+                <button type="button" class="btn btn-hay" id="mm-export-merged-btn">📚 Generate Single Merged PDF</button>
+              </div>
+            </aside>
+          </div>
+
+          <div id="mm-progress"></div>
+
+          <div id="mm-result" class="wood-banner mt-2 hidden" role="status" aria-live="polite">
+            <strong style="font-family:var(--font-display); font-size:1.12rem;" id="mm-result-headline">🎉 Bulk mail-merge complete!</strong>
+            <p class="mb-0 text-soft" id="mm-result-meta"></p>
+          </div>
+        </div>
+
+        <div id="mm-tip"></div>
+      </section>
+
+      <section class="aeo-box" aria-labelledby="aeo-heading">
+        <span class="aeo-kicker">Direct Answer · Offline Bulk PDF Mail Merge</span>
+        <h2 id="aeo-heading">How to mail-merge a CSV spreadsheet into personalized PDFs offline</h2>
+        <p>
+          Upload your PDF template and CSV rows into <strong>PorkFolio Bulk CSV Mail-Merge PDF</strong>, click column pills to drag <code>{{column}}</code> fields onto the page preview, verify the formatting by stepping through live CSV rows, and click <strong>Generate ZIP of Individual PDFs</strong> or <strong>Generate Single Merged PDF</strong>. Everything runs locally via <code>pdf-lib</code> and <code>JSZip</code>.
+        </p>
+        <dl class="aeo-specs">
+          <div class="aeo-spec-item"><dt>Inputs</dt><dd>1 PDF Template + CSV</dd></div>
+          <div class="aeo-spec-item"><dt>Live Preview</dt><dd>Row-by-Row Visual Placement</dd></div>
+          <div class="aeo-spec-item"><dt>Exports</dt><dd>Named .ZIP or Merged .PDF</dd></div>
+          <div class="aeo-spec-item"><dt>Privacy</dt><dd>Zero Server Uploads</dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">🪜 3 Easy Steps to Bulk Mail-Merge PDFs</h2>
+        <ol class="howto-grid">
+          <li class="howto-step">
+            <span class="howto-num">1</span>
+            <h3>Load Template &amp; CSV</h3>
+            <p class="text-soft mb-0">Upload a certificate, letter, or badge PDF and paste or upload your CSV — or try our 5-student sample.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">2</span>
+            <h3>Drag Placeholders &amp; Preview</h3>
+            <p class="text-soft mb-0">Place <code>{{column}}</code> tags directly on the page, style font/size/color, and step through rows to check alignment.</p>
+          </li>
+          <li class="howto-step">
+            <span class="howto-num">3</span>
+            <h3>Download ZIP or Merged PDF</h3>
+            <p class="text-soft mb-0">Export individually named PDFs inside a single ZIP archive, or one print-ready merged multi-page PDF.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">❓ Bulk CSV Mail-Merge PDF — Common Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Can I preview how long names look before generating the batch?</summary>
+            <div class="faq-answer">
+              <p>Yes! Use the <strong>←</strong> and <strong>→</strong> Live Row Preview buttons to inspect every row directly on the template before exporting.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>When should I choose ZIP vs Single Merged PDF?</summary>
+            <div class="faq-answer">
+              <p>Choose <strong>ZIP of Individual PDFs</strong> when emailing each person their own named file, or <strong>Single Merged PDF</strong> when sending the whole stack straight to a printer.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I place fields on different pages of a multi-page template?</summary>
+            <div class="faq-answer">
+              <p>Yes! Use the Page selector dropdown to switch pages and drop placeholders on whichever page needs them.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does PorkFolio store our attendee or student CSV?</summary>
+            <div class="faq-answer">
+              <p>Never. Your CSV and generated PDFs exist only in local browser memory and vanish as soon as you close the tab.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div id="related-stalls"></div>
+    </div>
+  </main>
+
+  <footer id="barn-footer"></footer>
+
+  <script type="module" src="../assets/js/tools/csv-mail-merge-pdf.js"></script>
+</body>
+</html>
