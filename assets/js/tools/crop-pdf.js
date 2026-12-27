@@ -26,7 +26,7 @@ initBarnPage({ slug: 'crop-pdf' });
 
 renderSpeechTip(
   '#crop-tip',
-  '<strong>Barnaby’s Tip:</strong> Try clicking <strong>✨ Auto-Trim White Margins</strong> first to snap the crop box around your content automatically, then drag any handle to fine-tune!'
+  '<strong>Barnaby’s Tip:</strong> Try clicking <strong>Auto-Trim White Margins</strong> first to snap the crop box around your content automatically, then drag any handle to fine-tune!'
 );
 
 const workspaceEl = document.getElementById('crop-workspace');
@@ -435,7 +435,7 @@ applyBtn?.addEventListener('click', async () => {
     progress.done(`Cropped ${croppedCount} page${croppedCount === 1 ? '' : 's'}!`);
     downloadBlob(outBytes, outName, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Cropped ${croppedCount} of ${totalPages} page${totalPages === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Cropped ${croppedCount} of ${totalPages} page${totalPages === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

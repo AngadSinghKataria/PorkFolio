@@ -106,7 +106,7 @@ const state = {
 const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
 if (SpeechRecCtor) {
-  speechBadge.textContent = '🎙️ Voice Dictation Ready (Web Speech API)';
+  speechBadge.textContent = 'Voice Dictation Ready (Web Speech API)';
   speechBadge.className = 'vn-mic-status';
 } else {
   speechBadge.textContent = '⌨️ Typing Mode (Browser lacks Web Speech API)';
@@ -120,10 +120,10 @@ function stopDictation() {
   if (state.recognition) {
     try { state.recognition.stop(); } catch { /* ignore */ }
   }
-  dictateBtn.textContent = '🎙️ Start Dictation';
+  dictateBtn.textContent = 'Start Dictation';
   interimHint.textContent = '';
   if (SpeechRecCtor) {
-    speechBadge.textContent = '🎙️ Voice Dictation Ready (Web Speech API)';
+    speechBadge.textContent = 'Voice Dictation Ready (Web Speech API)';
     speechBadge.className = 'vn-mic-status';
   }
 }
@@ -144,7 +144,7 @@ dictateBtn?.addEventListener('click', () => {
     rec.onstart = () => {
       state.isDictating = true;
       dictateBtn.textContent = '⏹️ Stop Dictation';
-      speechBadge.textContent = '🔴 Listening… speak your sticky note';
+      speechBadge.textContent = 'Listening… speak your sticky note';
       speechBadge.className = 'vn-mic-status is-recording';
     };
 
@@ -439,11 +439,11 @@ function renderNotesOverlay() {
           style="left:${leftPct}%; top:${topPct}%; width:${widthPct}%; height:${heightPct}%; background:${pal.bgCss};"
         >
           <div class="vn-note-head" style="background:${pal.headCss};">
-            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📌 ${escapeHtml(n.author)}</span>
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(n.author)}</span>
             <button type="button" class="vn-del-btn" data-del="${n.id}" aria-label="Delete sticky note">✕</button>
           </div>
           <div class="vn-note-body">${escapeHtml(n.text)}</div>
-          <div class="vn-note-foot">${n.audioName ? `🔊 ${escapeHtml(n.audioName)}` : escapeHtml(n.timestamp)}</div>
+          <div class="vn-note-foot">${n.audioName ? `${escapeHtml(n.audioName)}` : escapeHtml(n.timestamp)}</div>
         </div>
       `;
     })
@@ -461,7 +461,7 @@ function renderNotesList() {
       (n) => `
       <div class="vn-notes-item ${n.id === state.selectedId ? 'is-selected' : ''}" data-jump="${n.id}">
         <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-          ${n.audioName ? '🔊' : '📌'} ${escapeHtml(n.text)}
+          ${n.audioName ? '' : ''} ${escapeHtml(n.text)}
         </span>
         <span class="mono text-muted">p.${n.page}</span>
       </div>
@@ -694,7 +694,7 @@ saveBtn?.addEventListener('click', async () => {
     const audioSummary = attachedAudioCount
       ? ` + ${attachedAudioCount} embedded audio attachment${attachedAudioCount === 1 ? '' : 's'}`
       : '';
-    resultHeadline.textContent = `🎉 Embedded ${state.notes.length} sticky note${state.notes.length === 1 ? '' : 's'}${audioSummary}!`;
+    resultHeadline.textContent = `Embedded ${state.notes.length} sticky note${state.notes.length === 1 ? '' : 's'}${audioSummary}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

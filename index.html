@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="42 free offline PDF tools with zero server uploads. Your papers stay inside your own barn.">
   <meta name="twitter:image" content="https://angadsinghkataria.github.io/PorkFolio/assets/img/og-barn.png">
 
-  <!-- Warm Storybook Fonts (graceful system fallbacks in barn-theme.css) -->
+  <!-- Rustic Woodcut & Vintage Almanac Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Courier+Prime:wght@400;700&family=Rye&display=swap" rel="stylesheet">
@@ -143,16 +143,20 @@
   <header id="barn-header"></header>
 
   <main id="main-content">
-    <div class="container">
-      <!-- Illustrated Storybook Barn Hero -->
-      <section class="home-hero" aria-labelledby="home-title">
-        <div>
-          <span class="home-hero-kicker">🐷 42 Free Offline PDF Stalls · Zero Server Uploads</span>
+    <!-- Full-Bleed Cartoon Woodcut Farmstead Panorama Hero -->
+    <section class="farmstead-hero" aria-labelledby="home-title">
+      <div class="farmstead-panorama-bg" id="home-hero-art" aria-hidden="true"></div>
+      <div class="container">
+        <div class="farmstead-hero-content">
+          <div class="woodcut-ribbon">
+            <span id="ribbon-icon"></span>
+            <span>42 Offline Barn Stalls &middot; Zero Server Uploads</span>
+          </div>
           <h1 id="home-title">Every PDF chore, done right inside your own barn.</h1>
-          <p class="home-hero-sub">
+          <p class="farmstead-hero-lead">
             No uploads! Your papers stay right inside your own browser from start to finish. Merge, split, compress, permanently redact PII, sign, OCR, and tidy up PDFs — free, fast, and kid-simple.
           </p>
-          <form class="home-search-bar" id="home-search-form" role="search">
+          <form class="feed-trough-search" id="home-search-form" role="search">
             <label for="tool-search" class="sr-only">Search 42 PDF tools</label>
             <input
               id="tool-search"
@@ -160,34 +164,34 @@
               placeholder="What do you want to do? Try “merge”, “Aadhaar”, “WhatsApp”, “sign”…"
               autocomplete="off"
             >
-            <button type="submit" class="btn btn-primary">🔍 Find Stall</button>
+            <button type="submit" class="btn btn-barn" id="search-submit-btn">Find Stall</button>
           </form>
         </div>
-        <div class="home-hero-art" id="home-hero-art" aria-hidden="true"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Quick-Drop Barn Shortcut Strip -->
-      <section class="section-tight" aria-label="Quick-start popular stalls">
-        <div class="wood-banner" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem;">
-          <div>
-            <strong style="font-family:var(--font-display); font-size:1.05rem;">🚪 Popular Barn Doors:</strong>
-            <span class="text-soft" style="font-size:0.93rem;">Jump right into a favorite stall — every page includes a 1-click sample PDF!</span>
-          </div>
-          <div class="toolbar-group">
-            <a class="btn btn-sm btn-barn" href="./tools/merge-pdf.html">Merge PDFs</a>
-            <a class="btn btn-sm btn-hay" href="./tools/whatsapp-telegram-compress.html">WhatsApp Compress</a>
-            <a class="btn btn-sm btn-pig" href="./tools/pii-auto-redact.html">PII Auto-Redact</a>
-            <a class="btn btn-sm btn-paper" href="./tools/sign-pdf.html">Sign PDF</a>
-            <a class="btn btn-sm btn-paper" href="./tools/dark-mode-reader.html">Dark Reader</a>
-          </div>
+    <!-- Split-Rail Timber Fence County-Fair Quick-Ticket Bar -->
+    <section class="fence-rail-bar" aria-label="Quick-start popular stalls">
+      <div class="container fence-rail-inner">
+        <div class="fence-rail-label" id="rail-label">
+          <span>Popular Barn Doors</span>
         </div>
-      </section>
+        <div class="ticket-strip">
+          <a class="wood-ticket is-red" href="./tools/merge-pdf.html">Merge PDFs</a>
+          <a class="wood-ticket" href="./tools/whatsapp-telegram-compress.html">WhatsApp Compress</a>
+          <a class="wood-ticket" href="./tools/pii-auto-redact.html">PII Auto-Redact</a>
+          <a class="wood-ticket" href="./tools/sign-pdf.html">Sign PDF</a>
+          <a class="wood-ticket" href="./tools/dark-mode-reader.html">Dark Reader</a>
+        </div>
+      </div>
+    </section>
 
-      <!-- All 42 Tool Stalls Directory -->
+    <div class="container">
+      <!-- Hanging Timber Barn Stall Plaques Directory -->
       <section class="section" id="stalls" aria-labelledby="stalls-heading">
         <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.75rem;">
           <div>
-            <h2 id="stalls-heading" class="mb-0">🏡 Explore All 42 Barn Stalls</h2>
+            <h2 id="stalls-heading" class="mb-0">Explore All 42 Barn Stalls</h2>
             <p class="text-soft mb-0" id="stall-count-label">Showing all 42 offline PDF tools</p>
           </div>
           <button type="button" class="btn btn-sm btn-paper hidden" id="reset-filters-btn">Show All 42 Tools</button>
@@ -196,7 +200,7 @@
         <div class="stall-tabs" id="stall-tabs" role="tablist" aria-label="Filter PDF tools by category"></div>
 
         <div class="tool-grid" id="tool-grid">
-          <!-- Static crawlable fallback links replaced/enhanced cleanly by home.js -->
+          <!-- Static crawlable fallback links enhanced by home.js -->
           <a class="tool-card" href="./tools/merge-pdf.html"><h3>Merge PDFs</h3><p>Stack multiple PDF files into one neat document in any order you like.</p></a>
           <a class="tool-card" href="./tools/split-pdf.html"><h3>Split PDF by Page Range</h3><p>Slice one big PDF into smaller files by custom page ranges or fixed chunks.</p></a>
           <a class="tool-card" href="./tools/organize-pages.html"><h3>Organize Pages Studio</h3><p>Reorder, duplicate, delete, or insert blank pages with live visual thumbnails.</p></a>
@@ -242,15 +246,17 @@
         </div>
 
         <div id="empty-search-state" class="barn-card text-center hidden mt-2">
-          <h3>🐷 Barnaby sniffed every stall and found no match!</h3>
+          <h3>Barnaby sniffed every stall and found no match!</h3>
           <p class="text-soft">Try a simpler word like <strong>merge</strong>, <strong>split</strong>, <strong>sign</strong>, <strong>redact</strong>, or <strong>compress</strong>.</p>
           <button type="button" class="btn btn-hay" id="empty-reset-btn">Show All 42 Stalls</button>
         </div>
       </section>
 
-      <!-- AEO Direct-Answer Overview -->
+      <div id="home-divider-1"></div>
+
+      <!-- Old Farmer's Almanac AEO Direct-Answer Spread -->
       <section class="aeo-box" aria-labelledby="aeo-home-heading">
-        <span class="aeo-kicker">Quick Answer · Honest Offline Promise</span>
+        <span class="aeo-kicker">Farmer's Almanac &middot; Honest Offline Promise</span>
         <h2 id="aeo-home-heading">How does PorkFolio edit PDFs without uploading your files?</h2>
         <p>
           PorkFolio runs real open-source PDF engines (<strong>pdf-lib</strong>, <strong>PDF.js</strong>, <strong>JSZip</strong>, and optional browser <strong>WebAssembly</strong> for OCR &amp; AES-256 encryption) directly inside your web browser tab. When you pick a PDF, your computer reads and edits it in local memory — zero bytes are ever sent over the internet.
@@ -258,14 +264,14 @@
         <dl class="aeo-specs">
           <div class="aeo-spec-item"><dt>Server Uploads</dt><dd>Zero (100% Browser Local)</dd></div>
           <div class="aeo-spec-item"><dt>Total Stalls</dt><dd>42 Dedicated Offline Tools</dd></div>
-          <div class="aeo-spec-item"><dt>Price &amp; Sign-Up</dt><dd>Free Forever · No Account</dd></div>
+          <div class="aeo-spec-item"><dt>Price &amp; Sign-Up</dt><dd>Free Forever &middot; No Account</dd></div>
           <div class="aeo-spec-item"><dt>Original Files</dt><dd>Never Altered or Overwritten</dd></div>
         </dl>
       </section>
 
-      <!-- Friendly FAQ -->
+      <!-- Hinged Wooden FAQ Almanac -->
       <section class="section" aria-labelledby="home-faq-heading">
-        <h2 id="home-faq-heading">❓ Frequently Asked Barn Questions</h2>
+        <h2 id="home-faq-heading">Frequently Asked Barn Questions</h2>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Does PorkFolio ever upload my PDF files to a server?</summary>

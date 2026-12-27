@@ -417,12 +417,12 @@ applyBtn?.addEventListener('click', async () => {
     progress.done(`Done! Permanently redacted ${redactedPages.length} page${redactedPages.length === 1 ? '' : 's'}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Permanently redacted ${boxes.length} region${boxes.length === 1 ? '' : 's'} across ${redactedPages.length} page${redactedPages.length === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Permanently redacted ${boxes.length} region${boxes.length === 1 ? '' : 's'} across ${redactedPages.length} page${redactedPages.length === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · ${dpi} DPI · Metadata ${scrubMetaCheck.checked ? 'scrubbed' : 'kept'}.`;
     verifyBadge.textContent =
       leakedChars === 0
-        ? `✅ Verified via PDF.js: 0 text characters remain on redacted page${redactedPages.length === 1 ? '' : 's'}!`
-        : `⚠️ Notice: ${leakedChars} characters detected on redacted pages.`;
+        ? `Verified via PDF.js: 0 text characters remain on redacted page${redactedPages.length === 1 ? '' : 's'}!`
+        : `Notice: ${leakedChars} characters detected on redacted pages.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded permanently redacted ${filename}!`, 'success');
   } catch (err) {

@@ -167,7 +167,7 @@ function redrawOverlay() {
   links
     .filter((l) => l.page === currentPage)
     .forEach((l, idx) => {
-      const lbl = l.kind === 'url' ? `#${idx + 1} 🌐 ${l.url.replace(/^https?:\/\//i, '')}` : `#${idx + 1} 📄 Page ${l.targetPage}`;
+      const lbl = l.kind === 'url' ? `#${idx + 1} ${l.url.replace(/^https?:\/\//i, '')}` : `#${idx + 1} Page ${l.targetPage}`;
       drawLinkBox(overlayCtx, l, W, H, lbl, false);
     });
   if (dragState?.draft) {
@@ -200,7 +200,7 @@ function renderLinksList() {
           </div>
         </div>
         <div class="mono" style="font-size:0.76rem; color:var(--ink-soft); word-break:break-all;">
-          ${lnk.kind === 'url' ? `🌐 ${escapeHtml(lnk.url)}` : `📄 Jump to Page ${lnk.targetPage}`}
+          ${lnk.kind === 'url' ? `${escapeHtml(lnk.url)}` : `Jump to Page ${lnk.targetPage}`}
         </div>
       </div>
     `
@@ -416,7 +416,7 @@ saveBtn?.addEventListener('click', async () => {
     progress.done(`Done! Embedded ${links.length} clickable link${links.length === 1 ? '' : 's'} into ${filename}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Added ${links.length} real clickable PDF link${links.length === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Added ${links.length} real clickable PDF link${links.length === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Works in Chrome, Acrobat & Preview.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

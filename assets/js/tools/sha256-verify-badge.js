@@ -456,11 +456,11 @@ function evaluateVerification() {
 
   if (matched) {
     verdictBox.classList.add('is-match');
-    verdictTitle.textContent = '✅ VERIFIED MATCH — Zero Tampering Detected!';
+    verdictTitle.textContent = 'VERIFIED MATCH — Zero Tampering Detected!';
     verdictDetail.textContent = `"${verifyFileName}" is byte-for-byte identical to the ${matched.label} fingerprint (${verifyComputedHash.slice(0, 16)}…).`;
   } else {
     verdictBox.classList.add('is-mismatch');
-    verdictTitle.textContent = '🚨 MISMATCH — File Does Not Match Expected Hash!';
+    verdictTitle.textContent = 'MISMATCH — File Does Not Match Expected Hash!';
     verdictDetail.textContent = `"${verifyFileName}" produced ${verifyComputedHash.slice(0, 16)}…, which differs from ${expectedCandidates[0].hash.slice(0, 16)}…. Even a 1-byte edit triggers this alert.`;
   }
 }

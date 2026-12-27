@@ -187,7 +187,7 @@ async function loadPdf(file) {
 
     currentFile = { name: file.name, bytes, pageCount };
     loadedNameEl.textContent = file.name;
-    loadedMetaEl.innerHTML = `<span>📄 ${pageCount} page${pageCount === 1 ? '' : 's'}</span><span>📦 ${formatBytes(bytes.byteLength)}</span>`;
+    loadedMetaEl.innerHTML = `<span>${pageCount} page${pageCount === 1 ? '' : 's'}</span><span>${formatBytes(bytes.byteLength)}</span>`;
     loadedThumbEl.innerHTML = thumbUrl
       ? `<img src="${thumbUrl}" alt="Page 1 preview of ${escapeHtml(file.name)}">`
       : `<span class="mono" style="font-size:0.75rem;">PDF</span>`;
@@ -443,10 +443,10 @@ hitTargetBtn?.addEventListener('click', async () => {
         : '0.0';
 
     if (hitTarget) {
-      resultHeadline.textContent = `🎉 Bullseye! Packed down to ${formatBytes(winner.bytes.byteLength)} (under ${formatBytes(targetBytes)})`;
+      resultHeadline.textContent = `Bullseye! Packed down to ${formatBytes(winner.bytes.byteLength)} (under ${formatBytes(targetBytes)})`;
       resultSummary.textContent = `Saved ${formatBytes(savedBytes)} (${savedPct}%) using ${winner.recipe}. Ready to drop straight into WhatsApp, Telegram, or upload portals.`;
     } else {
-      resultHeadline.textContent = `🌾 Reached smallest achievable size: ${formatBytes(winner.bytes.byteLength)}`;
+      resultHeadline.textContent = `Reached smallest achievable size: ${formatBytes(winner.bytes.byteLength)}`;
       resultSummary.textContent = `Even at minimum readable DPI and quality (${winner.recipe}), this ${currentFile.pageCount}-page PDF could not squeeze under ${formatBytes(targetBytes)}. We still saved ${formatBytes(savedBytes)} (${savedPct}%) and downloaded the smallest build for you — try splitting pages if your portal cap is strict.`;
     }
 

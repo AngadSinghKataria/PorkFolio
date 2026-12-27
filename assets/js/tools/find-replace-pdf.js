@@ -607,7 +607,7 @@ saveBtn?.addEventListener('click', async () => {
     progress.done(`Done! Applied ${chosen.length} replacement${chosen.length === 1 ? '' : 's'} into ${filename}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Replaced ${chosen.length} match${chosen.length === 1 ? '' : 'es'} across ${pagesToTouch.length} page${pagesToTouch.length === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Replaced ${chosen.length} match${chosen.length === 1 ? '' : 'es'} across ${pagesToTouch.length} page${pagesToTouch.length === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

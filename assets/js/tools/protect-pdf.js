@@ -84,7 +84,7 @@ function setupToggle(btn, input) {
   btn?.addEventListener('click', () => {
     const showing = input.type === 'text';
     input.type = showing ? 'password' : 'text';
-    btn.textContent = showing ? '👁️' : '🙈';
+    btn.textContent = showing ? '' : '';
   });
 }
 setupToggle(toggleUserPwBtn, userPwInput);
@@ -203,7 +203,7 @@ protectBtn?.addEventListener('click', async () => {
     progress.done(`AES-256 encryption complete! Saved ${filename}`);
     downloadBlob(res.bytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = '🔒 Your PDF is locked with AES-256!';
+    resultHeadline.textContent = 'Your PDF is locked with AES-256!';
     resultMeta.textContent = `${filename} · ${formatBytes(res.bytes.byteLength)} · ${appliedRules.join(' · ')}`;
     resultBox.classList.remove('hidden');
     showToast(`Encrypted & downloaded ${filename}!`, 'success');

@@ -1,39 +1,38 @@
 /* ==========================================================================
-   PorkFolio — Stepped Woodcut & Letterpress Printshop Animations
+   PorkFolio — Cartoon Rustic & Woodcut Flipbook / Letterpress Animations
    ========================================================================== */
 
-/* Stepped stop-motion / flipbook relief-print cadence */
 @keyframes woodcut-pig-bob {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(-1.2deg); }
 }
 
 @keyframes woodcut-ear-twitch {
   0%, 84%, 100% { transform: rotate(0deg); }
-  89% { transform: rotate(-11deg); }
-  94% { transform: rotate(7deg); }
+  89% { transform: rotate(-12deg); }
+  94% { transform: rotate(8deg); }
 }
 
 @keyframes woodcut-tail-flick {
   0%, 100% { transform: rotate(0deg); }
-  33% { transform: rotate(12deg); }
-  66% { transform: rotate(-10deg); }
+  33% { transform: rotate(13deg); }
+  66% { transform: rotate(-11deg); }
 }
 
 @keyframes woodcut-snout-sniff {
   0%, 80%, 100% { transform: translateY(0px); }
-  86% { transform: translateY(-1.5px); }
+  86% { transform: translateY(-1.8px); }
   93% { transform: translateY(1px); }
 }
 
 @keyframes woodcut-trot {
   0%, 100% { transform: translate(-50%, -56%) rotate(-6deg); }
-  50% { transform: translate(-50%, -68%) rotate(6deg); }
+  50% { transform: translate(-50%, -69%) rotate(6deg); }
 }
 
 @keyframes woodcut-cloud-step {
   0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(7px); }
+  50% { transform: translateX(10px); }
 }
 
 @keyframes woodcut-windmill-tick {
@@ -41,7 +40,21 @@
   to { transform: rotate(360deg); }
 }
 
-/* Heavy letterpress rubber-stamp impact */
+@keyframes woodcut-sun-tick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Hanging Wooden Nav Plaque Pendulum Swing */
+@keyframes sign-pendulum {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-4.5deg); }
+  55% { transform: rotate(3.2deg); }
+  80% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Heavy Letterpress Rubber-Stamp Down Impact */
 @keyframes letterpress-stamp-in {
   0% {
     opacity: 0;
@@ -49,7 +62,7 @@
   }
   70% {
     opacity: 1;
-    transform: translateY(1px) scale(0.98) rotate(0.4deg);
+    transform: translateY(1px) scale(0.98) rotate(0.5deg);
   }
   100% {
     opacity: 1;
@@ -86,17 +99,27 @@
 }
 
 .barn-cloud {
-  animation: woodcut-cloud-step 7.2s steps(6, end) infinite;
+  animation: woodcut-cloud-step 8s steps(6, end) infinite;
 }
 
 .woodcut-windmill-blades {
   transform-box: fill-box;
   transform-origin: center;
-  animation: woodcut-windmill-tick 9s steps(12, end) infinite;
+  animation: woodcut-windmill-tick 8.5s steps(12, end) infinite;
+}
+
+.woodcut-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: woodcut-sun-tick 28s steps(16, end) infinite;
+}
+
+.barn-nav-link:hover {
+  animation: sign-pendulum 0.55s steps(5, end);
 }
 
 .pig-trough-runner.is-trotting {
-  animation: woodcut-trot 0.38s steps(2, end) infinite;
+  animation: woodcut-trot 0.36s steps(2, end) infinite;
 }
 
 .barn-toast {
@@ -107,14 +130,12 @@
   animation: letterpress-stamp-in 0.26s steps(4, end);
 }
 
-.home-hero-kicker {
-  animation: letterpress-stamp-in 0.32s steps(4, end);
+.woodcut-ribbon {
+  animation: letterpress-stamp-in 0.3s steps(4, end);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
   .anim-pig-bob,
   .pig-ear-left,
   .pig-ear-right,
@@ -122,10 +143,12 @@
   .pig-tail,
   .barn-cloud,
   .woodcut-windmill-blades,
+  .woodcut-sun-rays,
+  .barn-nav-link:hover,
   .pig-trough-runner.is-trotting,
   .barn-toast,
   .wood-banner,
-  .home-hero-kicker {
+  .woodcut-ribbon {
     animation: none !important;
   }
   .barn-door-leaf,
@@ -134,6 +157,7 @@
   .tool-card,
   .signpost-card,
   .stall-tab,
+  .wood-ticket,
   .pig-trough-fill,
   .pig-trough-runner {
     transition: none !important;

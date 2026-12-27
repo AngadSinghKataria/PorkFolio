@@ -344,7 +344,7 @@ convertNowBtn?.addEventListener('click', async () => {
     progress.done(`Done! Saved ${filename} (${formatBytes(outBytes.byteLength)})`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Converted ${totalPages} page${totalPages > 1 ? 's' : ''} to crisp grayscale!`;
+    resultHeadline.textContent = `Converted ${totalPages} page${totalPages > 1 ? 's' : ''} to crisp grayscale!`;
     resultMeta.textContent = `${filename} · Original: ${formatBytes(currentBytes.byteLength)} → Grayscale: ${formatBytes(outBytes.byteLength)} (${dpi} DPI).`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

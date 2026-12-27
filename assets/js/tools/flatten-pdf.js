@@ -152,7 +152,7 @@ async function loadPdf(file) {
     };
 
     loadedNameEl.textContent = file.name;
-    loadedMetaEl.innerHTML = `<span>📄 ${pageCount} page${pageCount === 1 ? '' : 's'}</span><span>📦 ${formatBytes(bytes.byteLength)}</span>`;
+    loadedMetaEl.innerHTML = `<span>${pageCount} page${pageCount === 1 ? '' : 's'}</span><span>${formatBytes(bytes.byteLength)}</span>`;
     loadedThumbEl.innerHTML = thumbUrl
       ? `<img src="${thumbUrl}" alt="Page 1 preview of ${escapeHtml(file.name)}">`
       : `<span class="mono" style="font-size:0.75rem;">PDF</span>`;
@@ -165,10 +165,10 @@ async function loadPdf(file) {
     if (fields.length > 0) {
       const shown = fields.slice(0, 8);
       detectedFieldsList.innerHTML =
-        shown.map((f) => `<span class="field-pill">📝 ${escapeHtml(f.getName())}</span>`).join('') +
+        shown.map((f) => `<span class="field-pill">${escapeHtml(f.getName())}</span>`).join('') +
         (fields.length > 8 ? `<span class="field-pill">+${fields.length - 8} more</span>` : '');
     } else if (annotCount > 0) {
-      detectedFieldsList.innerHTML = `<span class="field-pill">📌 ${annotCount} annotation${annotCount === 1 ? '' : 's'} detected — Full Raster Flatten recommended</span>`;
+      detectedFieldsList.innerHTML = `<span class="field-pill">${annotCount} annotation${annotCount === 1 ? '' : 's'} detected — Full Raster Flatten recommended</span>`;
     } else {
       detectedFieldsList.innerHTML = `<span class="field-pill">No AcroForm fields detected — Raster Flatten still bakes all layers cleanly</span>`;
     }
@@ -277,7 +277,7 @@ flattenNowBtn?.addEventListener('click', async () => {
     progress.done(`Flattened! Verified ${remainingFields} editable form fields remaining.`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Flattened cleanly with ${modeSummary}!`;
+    resultHeadline.textContent = `Flattened cleanly with ${modeSummary}!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Form fields before: ${currentFile.fieldCount} → after: ${remainingFields}.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename} (${remainingFields} editable fields remaining)!`, 'success');

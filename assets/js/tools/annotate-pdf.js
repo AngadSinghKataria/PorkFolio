@@ -28,7 +28,7 @@ initBarnPage({ slug: 'annotate-pdf' });
 
 renderSpeechTip(
   '#ann-tip',
-  '<strong>Barnaby’s Tip:</strong> Pick <strong>📝 Sticky Note</strong>, type your comment in the right panel, and tap anywhere on the page to pin a numbered note that opens in Chrome, Preview, and Acrobat!'
+  '<strong>Barnaby’s Tip:</strong> Pick <strong>Sticky Note</strong>, type your comment in the right panel, and tap anywhere on the page to pin a numbered note that opens in Chrome, Preview, and Acrobat!'
 );
 
 function hexToRgb01(hex) {
@@ -214,11 +214,11 @@ function renderMarkupsList() {
   }
 
   const icons = {
-    highlight: '🖍️ Highlight',
+    highlight: 'Highlight',
     underline: 'U̲ Underline',
     strike: 'S̶ Strike',
-    pen: '✏️ Ink',
-    note: '📝 Note',
+    pen: 'Ink',
+    note: 'Note',
   };
 
   annItemsList.innerHTML = markups
@@ -577,7 +577,7 @@ saveBtn?.addEventListener('click', async () => {
     progress.done(`Done! Saved ${markups.length} markup${markups.length === 1 ? '' : 's'} into ${filename}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Saved ${markups.length} markup${markups.length === 1 ? '' : 's'} cleanly!`;
+    resultHeadline.textContent = `Saved ${markups.length} markup${markups.length === 1 ? '' : 's'} cleanly!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

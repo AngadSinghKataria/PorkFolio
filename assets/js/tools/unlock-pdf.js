@@ -99,7 +99,7 @@ changeBtn?.addEventListener('click', () => dropzone?.openPicker());
 togglePwBtn?.addEventListener('click', () => {
   const showing = pwInput.type === 'text';
   pwInput.type = showing ? 'password' : 'text';
-  togglePwBtn.textContent = showing ? '👁️' : '🙈';
+  togglePwBtn.textContent = showing ? '' : '';
 });
 
 async function handleFile(file, isSample = false) {
@@ -149,7 +149,7 @@ unlockForm?.addEventListener('submit', async (e) => {
       (res.exitCode === 2 && (!res.bytes || res.bytes.byteLength === 0))
     ) {
       progress.hide();
-      errorBox.innerHTML = '🐷 <strong>Oops — that password did not unlock this PDF.</strong> Double-check spelling, Caps Lock, or trailing spaces and try again.';
+      errorBox.innerHTML = '<strong>Oops — that password did not unlock this PDF.</strong> Double-check spelling, Caps Lock, or trailing spaces and try again.';
       errorBox.classList.remove('hidden');
       pwInput.select();
       showToast('Incorrect password — please try again.', 'error');
@@ -179,13 +179,13 @@ unlockForm?.addEventListener('submit', async (e) => {
     progress.done(`Unlocked! Saved ${filename}`);
     downloadBlob(res.bytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = '🎉 PDF unlocked successfully!';
+    resultHeadline.textContent = 'PDF unlocked successfully!';
     resultMeta.textContent = `${filename} · ${pageCountLabel}${formatBytes(res.bytes.byteLength)} · Password & restrictions removed.`;
     resultBox.classList.remove('hidden');
     showToast(`Unlocked and downloaded ${filename}!`, 'success');
   } catch (err) {
     progress.hide();
-    errorBox.textContent = `🐷 Barnaby couldn’t unlock that file: ${err?.message || err}`;
+    errorBox.textContent = `Barnaby couldn’t unlock that file: ${err?.message || err}`;
     errorBox.classList.remove('hidden');
     showToast('Could not unlock PDF.', 'error');
   } finally {

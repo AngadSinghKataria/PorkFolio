@@ -912,7 +912,7 @@ convertPdfBtn?.addEventListener('click', async () => {
     progress.done(`Compiled ${pageCount} page${pageCount === 1 ? '' : 's'} into ${filename}!`);
     downloadBlob(bytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Compiled ${pageCount} page${pageCount === 1 ? '' : 's'} into ${filename}!`;
+    resultHeadline.textContent = `Compiled ${pageCount} page${pageCount === 1 ? '' : 's'} into ${filename}!`;
     resultMeta.textContent = `${formatBytes(bytes.byteLength)} · ${pageSizeSelect.value.toUpperCase()} ${pageOrientSelect.value} · Selectable vector text · Zero uploads.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename} (${pageCount} page${pageCount === 1 ? '' : 's'})!`, 'success');

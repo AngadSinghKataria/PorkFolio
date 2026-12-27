@@ -264,7 +264,7 @@ convertNowBtn?.addEventListener('click', async () => {
     }
 
     const totalOutSize = exportedImages.reduce((s, x) => s + x.size, 0);
-    resultHeadline.textContent = `🎉 Converted ${exportedImages.length} page${exportedImages.length > 1 ? 's' : ''} to ${ext.toUpperCase()} (${dpi} DPI)!`;
+    resultHeadline.textContent = `Converted ${exportedImages.length} page${exportedImages.length > 1 ? 's' : ''} to ${ext.toUpperCase()} (${dpi} DPI)!`;
     resultMeta.textContent = `Combined image size: ${formatBytes(totalOutSize)} · Click any image below or grab everything in one ZIP.`;
 
     exportedGridEl.innerHTML = exportedImages
@@ -276,7 +276,7 @@ convertNowBtn?.addEventListener('click', async () => {
             <strong style="font-size:0.9rem; display:block;">Page ${img.pageNum} (${ext.toUpperCase()})</strong>
             <span class="exported-meta">${img.width}×${img.height}px · ${formatBytes(img.size)}</span>
           </div>
-          <button type="button" class="btn btn-sm btn-paper" data-dl-idx="${idx}">⬇️ Download Page ${img.pageNum}</button>
+          <button type="button" class="btn btn-sm btn-paper" data-dl-idx="${idx}">Download Page ${img.pageNum}</button>
         </div>
       `
       )

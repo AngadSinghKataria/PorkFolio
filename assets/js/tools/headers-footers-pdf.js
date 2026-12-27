@@ -420,7 +420,7 @@ applyBtn?.addEventListener('click', async () => {
     progress.done(`Done! Added headers & footers to ${stampedCount} page${stampedCount === 1 ? '' : 's'}.`);
     downloadBlob(outBytes, outName, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Added headers & footers to ${stampedCount} page${stampedCount === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Added headers & footers to ${stampedCount} page${stampedCount === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

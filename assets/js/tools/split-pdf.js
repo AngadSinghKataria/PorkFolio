@@ -349,18 +349,18 @@ splitNowBtn?.addEventListener('click', async () => {
       lastDownloadMode = 'single';
       progress.done(`Done! Created ${outputs[0].name}`);
       downloadBlob(outputs[0].data, outputs[0].name, 'application/pdf');
-      resultHeadline.textContent = `🎉 Split 1 crisp PDF (${outputs[0].pageCount} pages)!`;
+      resultHeadline.textContent = `Split 1 crisp PDF (${outputs[0].pageCount} pages)!`;
       resultMeta.textContent = `${outputs[0].name} · ${formatBytes(outputs[0].data.byteLength)} · Zero bytes uploaded.`;
-      downloadAgainBtn.textContent = '⬇️ Download Split PDF';
+      downloadAgainBtn.textContent = 'Download Split PDF';
     } else {
       lastDownloadMode = 'zip';
       lastZipName = `${prefix}-bundle.zip`;
       progress.update(94, `Packing ${outputs.length} PDFs into ${lastZipName}…`);
       await downloadZip(outputs, lastZipName);
       progress.done(`Done! Packed ${outputs.length} PDFs into ${lastZipName}`);
-      resultHeadline.textContent = `🎉 Split into ${outputs.length} PDFs inside a tidy ZIP!`;
+      resultHeadline.textContent = `Split into ${outputs.length} PDFs inside a tidy ZIP!`;
       resultMeta.textContent = `${lastZipName} · ${formatBytes(totalBytes)} total PDFs · Zero bytes uploaded.`;
-      downloadAgainBtn.textContent = '⬇️ Download ZIP Bundle';
+      downloadAgainBtn.textContent = 'Download ZIP Bundle';
     }
 
     // Individual part download buttons (up to 8 shown directly)
@@ -368,7 +368,7 @@ splitNowBtn?.addEventListener('click', async () => {
       .slice(0, 8)
       .map(
         (o, idx) =>
-          `<button type="button" class="btn btn-sm btn-paper" data-part-idx="${idx}">📄 ${escapeHtml(o.name)} (${o.pageCount}p)</button>`
+          `<button type="button" class="btn btn-sm btn-paper" data-part-idx="${idx}">${escapeHtml(o.name)} (${o.pageCount}p)</button>`
       )
       .join('');
     individualDownloadsEl.querySelectorAll('[data-part-idx]').forEach((btn) => {

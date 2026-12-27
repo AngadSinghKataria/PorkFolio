@@ -486,7 +486,7 @@ buildPdfBtn?.addEventListener('click', async () => {
     downloadBlob(outBytes, lastSearchableName, 'application/pdf');
     progress.done(`Searchable PDF ready with ${embeddedWordCount} selectable words!`);
 
-    resultHeadline.textContent = `🎉 Searchable PDF built (${ordered.length} page${ordered.length === 1 ? '' : 's'})!`;
+    resultHeadline.textContent = `Searchable PDF built (${ordered.length} page${ordered.length === 1 ? '' : 's'})!`;
     resultMeta.textContent = `${lastSearchableName} · ${formatBytes(outBytes.byteLength)} · ${embeddedWordCount} words indexed for Ctrl+F search.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${lastSearchableName}!`, 'success');

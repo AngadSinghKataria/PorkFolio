@@ -216,8 +216,8 @@ saveBtn?.addEventListener('click', async () => {
 
     resultHeadline.textContent =
       changed > 0
-        ? `🎉 Rotated ${changed} page${changed === 1 ? '' : 's'} permanently!`
-        : '🎉 Saved your PDF (no pages were rotated).';
+        ? `Rotated ${changed} page${changed === 1 ? '' : 's'} permanently!`
+        : 'Saved your PDF (no pages were rotated).';
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

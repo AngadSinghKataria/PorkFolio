@@ -379,7 +379,7 @@ applyBtn?.addEventListener('click', async () => {
 
     const unit = unitSelect.value;
     const { targetW, targetH } = resolveTargetDimsForPage(state.srcWidthPt, state.srcHeightPt);
-    resultHeadline.textContent = `🎉 Resized ${totalPages} page${totalPages === 1 ? '' : 's'} to ${fmtDim(targetW, unit)} × ${fmtDim(targetH, unit)} ${unit}!`;
+    resultHeadline.textContent = `Resized ${totalPages} page${totalPages === 1 ? '' : 's'} to ${fmtDim(targetW, unit)} × ${fmtDim(targetH, unit)} ${unit}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

@@ -537,7 +537,7 @@ async function runBulkExport(mode) {
       progress.update(94, 'Packing ZIP archive…');
       await downloadZip(entries, 'porkfolio-mail-merge.zip');
       progress.done(`Done! Packed ${entries.length} personalized PDFs into porkfolio-mail-merge.zip.`);
-      resultHeadline.textContent = `🎉 Generated ${entries.length} individual PDFs in a ZIP!`;
+      resultHeadline.textContent = `Generated ${entries.length} individual PDFs in a ZIP!`;
       resultMeta.textContent = `porkfolio-mail-merge.zip · ${entries.length} files named with "${filenamePatternInput.value}".`;
       resultBox.classList.remove('hidden');
       showToast(`Downloaded ZIP with ${entries.length} personalized PDFs!`, 'success');
@@ -578,7 +578,7 @@ async function runBulkExport(mode) {
       const outBytes = await mergedDoc.save();
       downloadBlob(outBytes, 'porkfolio-mail-merge-all.pdf', 'application/pdf');
       progress.done(`Done! Merged ${csvRows.length} records (${mergedDoc.getPageCount()} pages).`);
-      resultHeadline.textContent = `🎉 Generated 1 merged PDF with ${mergedDoc.getPageCount()} pages!`;
+      resultHeadline.textContent = `Generated 1 merged PDF with ${mergedDoc.getPageCount()} pages!`;
       resultMeta.textContent = `porkfolio-mail-merge-all.pdf · ${formatBytes(outBytes.byteLength)} · ${csvRows.length} personalized copies.`;
       resultBox.classList.remove('hidden');
       showToast(`Downloaded merged PDF (${mergedDoc.getPageCount()} pages)!`, 'success');

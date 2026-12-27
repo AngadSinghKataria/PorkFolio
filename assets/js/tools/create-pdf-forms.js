@@ -317,13 +317,13 @@ function renderFieldList() {
     fieldListEl.innerHTML = `<span class="field-hint">No fields placed yet. Click on the PDF page to add one!</span>`;
     return;
   }
-  const icons = { text: '🔤', checkbox: '☑️', radio: '🔘', dropdown: '🔽' };
+  const icons = { text: '', checkbox: '', radio: '', dropdown: '' };
   fieldListEl.innerHTML = state.fields
     .map(
       (f) => `
       <div class="fb-list-item ${f.id === state.selectedId ? 'is-selected' : ''}" data-select-id="${f.id}">
         <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-          ${icons[f.type] || '📝'} <strong>${escapeHtml(f.name)}</strong>${f.type === 'radio' ? ` (${escapeHtml(f.radioOption)})` : ''}
+          ${icons[f.type] || ''} <strong>${escapeHtml(f.name)}</strong>${f.type === 'radio' ? ` (${escapeHtml(f.radioOption)})` : ''}
         </span>
         <span class="mono text-muted">p.${f.page}</span>
       </div>
@@ -704,7 +704,7 @@ exportBtn?.addEventListener('click', async () => {
     progress.done(`Exported fillable PDF with ${createdCount} AcroForm field${createdCount === 1 ? '' : 's'}!`);
     downloadBlob(outBytes, outName, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Created fillable PDF with ${createdCount} interactive AcroForm field${createdCount === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Created fillable PDF with ${createdCount} interactive AcroForm field${createdCount === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

@@ -564,7 +564,7 @@ applyBtn?.addEventListener('click', async () => {
     progress.done(`Stamped ${targetPages.length} page${targetPages.length === 1 ? '' : 's'}!`);
     downloadBlob(outBytes, outName, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Watermarked ${targetPages.length} of ${totalPages} page${totalPages === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Watermarked ${targetPages.length} of ${totalPages} page${totalPages === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

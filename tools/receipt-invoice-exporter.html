@@ -202,7 +202,7 @@
 
       <section class="barn-card" aria-label="Receipt and Invoice CSV Exporter workspace">
         <div class="scope-notice">
-          <span class="scope-notice-icon" aria-hidden="true">🧾</span>
+          <span class="scope-notice-icon" aria-hidden="true"></span>
           <div>
             <strong>Honest Scoped Local Heuristic Notice:</strong>
             Extracts selectable text locally using <code>PDF.js</code> and client-side accounting heuristics — no cloud AI API touches your finances. Designed for <strong>digital PDFs</strong> (for scanned image receipts, run <a href="./ocr-pdf.html">OCR Text Recognition</a> first). Always review the editable table below before importing into QuickBooks, Xero, or Tally.
@@ -235,12 +235,12 @@
 
           <div class="barn-toolbar">
             <div class="toolbar-group">
-              <button type="button" class="btn btn-sm btn-paper" id="inv-add-more-btn">➕ Add More Invoices</button>
-              <button type="button" class="btn btn-sm btn-paper" id="inv-clear-btn">🧹 Clear Table</button>
+              <button type="button" class="btn btn-sm btn-paper" id="inv-add-more-btn">+ Add More Invoices</button>
+              <button type="button" class="btn btn-sm btn-paper" id="inv-clear-btn"> Clear Table</button>
             </div>
             <div class="toolbar-group">
-              <button type="button" class="btn btn-primary btn-sm" id="inv-export-csv-btn">📊 Export Accounting CSV</button>
-              <button type="button" class="btn btn-hay btn-sm" id="inv-export-lines-csv-btn">📋 Line-Items CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="inv-export-csv-btn"> Export Accounting CSV</button>
+              <button type="button" class="btn btn-hay btn-sm" id="inv-export-lines-csv-btn"> Line-Items CSV</button>
               <button type="button" class="btn btn-paper btn-sm" id="inv-export-json-btn">{ } Export JSON</button>
             </div>
           </div>
@@ -284,7 +284,12 @@
       </section>
 
       <section class="section" aria-labelledby="howto-heading">
-        <h2 id="howto-heading">🪜 3 Easy Steps to Export Invoices to CSV</h2>
+        <h2 id="howto-heading"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path d="M4 19 H9 V14 H14 V9 H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="15.5" r="1.3" fill="#9E2B1C"/>
+      <circle cx="11.5" cy="10.5" r="1.3" fill="#9E2B1C"/>
+      <circle cx="17" cy="5.5" r="1.3" fill="#9E2B1C"/>
+    </svg> 3 Easy Steps to Export Invoices to CSV</h2>
         <ol class="howto-grid">
           <li class="howto-step">
             <span class="howto-num">1</span>
@@ -305,7 +310,11 @@
       </section>
 
       <section class="section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">❓ Receipt &amp; Invoice Exporter — Common Questions</h2>
+        <h2 id="faq-heading"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="#EEDCB4" stroke="currentColor" stroke-width="2.1"/>
+      <path d="M9.2 9.2 C9.2 7.2 14.8 7.2 14.8 9.6 C14.8 11.4 12 11.6 12 13.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      <circle cx="12" cy="17" r="1.4" fill="currentColor"/>
+    </svg> Receipt &amp; Invoice Exporter — Common Questions</h2>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Which currencies and tax labels are recognized automatically?</summary>

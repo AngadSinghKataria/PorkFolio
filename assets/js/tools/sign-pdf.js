@@ -28,7 +28,7 @@ initBarnPage({ slug: 'sign-pdf' });
 
 renderSpeechTip(
   '#sig-tip',
-  '<strong>Barnaby’s Tip:</strong> Snap a photo of your real pen signature on white paper, switch to <strong>🖼️ Upload</strong>, and leave <strong>Auto-remove white paper background</strong> checked for a studio-clean transparent signature!'
+  '<strong>Barnaby’s Tip:</strong> Snap a photo of your real pen signature on white paper, switch to <strong>Upload</strong>, and leave <strong>Auto-remove white paper background</strong> checked for a studio-clean transparent signature!'
 );
 
 const workspaceEl = document.getElementById('sig-workspace');
@@ -726,7 +726,7 @@ applyBtn?.addEventListener('click', async () => {
     progress.done(`Embedded ${state.placements.length} signature/date item${state.placements.length === 1 ? '' : 's'}!`);
     downloadBlob(outBytes, outName, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Signed PDF ready (${state.placements.length} item${state.placements.length === 1 ? '' : 's'} embedded)!`;
+    resultHeadline.textContent = `Signed PDF ready (${state.placements.length} item${state.placements.length === 1 ? '' : 's'} embedded)!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

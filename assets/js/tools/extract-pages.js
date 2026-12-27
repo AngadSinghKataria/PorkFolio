@@ -296,7 +296,7 @@ extractBtn?.addEventListener('click', async () => {
       progress.done(`Done! Extracted ${chosen.length} pages into ${filename}`);
       downloadBlob(outBytes, filename, 'application/pdf');
 
-      resultHeadline.textContent = `🎉 Extracted ${chosen.length} page${chosen.length === 1 ? '' : 's'} into 1 PDF!`;
+      resultHeadline.textContent = `Extracted ${chosen.length} page${chosen.length === 1 ? '' : 's'} into 1 PDF!`;
       resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
       showToast(`Downloaded ${filename}!`, 'success');
     } else {
@@ -323,7 +323,7 @@ extractBtn?.addEventListener('click', async () => {
       progress.done(`Done! Packed ${entries.length} single-page PDFs into ${zipName}`);
 
       const totalBytes = entries.reduce((sum, e) => sum + e.data.byteLength, 0);
-      resultHeadline.textContent = `🎉 Extracted ${entries.length} separate PDFs into a ZIP!`;
+      resultHeadline.textContent = `Extracted ${entries.length} separate PDFs into a ZIP!`;
       resultMeta.textContent = `${zipName} · ${formatBytes(totalBytes)} total · Zero bytes uploaded.`;
       showToast(`Downloaded ${zipName}!`, 'success');
     }

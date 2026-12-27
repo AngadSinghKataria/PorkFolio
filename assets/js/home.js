@@ -1,15 +1,45 @@
 /**
- * PorkFolio — Homepage Barn Directory Controller
+ * PorkFolio — Homepage Cartoon Woodcut Farmstead Directory Controller
  */
 
 import { initBarnPage, renderToolCardHtml, TOOLS, CATEGORIES } from './barn-ui.js';
-import { getBarnHeroScene } from './mascots.js';
+import { getHomePanoramaSvg, getWoodcutIcon, getWoodcutDivider } from './mascots.js';
 
 initBarnPage({ slug: null, basePath: './' });
 
+// Inject Full-Bleed Cartoon Woodcut Farmstead Panorama
 const heroArt = document.getElementById('home-hero-art');
 if (heroArt) {
-  heroArt.innerHTML = getBarnHeroScene();
+  heroArt.innerHTML = getHomePanoramaSvg();
+}
+
+// Inject crisp custom woodcut SVG icons (zero raw emojis!)
+const ribbonIcon = document.getElementById('ribbon-icon');
+if (ribbonIcon) ribbonIcon.innerHTML = getWoodcutIcon('pig-seal', 18);
+
+const searchSubmitBtn = document.getElementById('search-submit-btn');
+if (searchSubmitBtn) {
+  searchSubmitBtn.innerHTML = `${getWoodcutIcon('magnifier', 18)} Find Stall`;
+}
+
+const railLabel = document.getElementById('rail-label');
+if (railLabel) {
+  railLabel.innerHTML = `${getWoodcutIcon('door', 20)} <span>Popular Barn Doors</span>`;
+}
+
+const stallsHeading = document.getElementById('stalls-heading');
+if (stallsHeading) {
+  stallsHeading.innerHTML = `${getWoodcutIcon('barn', 26)} Explore All 42 Barn Stalls`;
+}
+
+const faqHeading = document.getElementById('home-faq-heading');
+if (faqHeading) {
+  faqHeading.innerHTML = `${getWoodcutIcon('question', 24)} Frequently Asked Barn Questions`;
+}
+
+const divider1 = document.getElementById('home-divider-1');
+if (divider1) {
+  divider1.innerHTML = getWoodcutDivider();
 }
 
 const tabsEl = document.getElementById('stall-tabs');

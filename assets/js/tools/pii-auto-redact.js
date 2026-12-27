@@ -641,12 +641,12 @@ redactBtn?.addEventListener('click', async () => {
     progress.done(`Done! Destroyed ${chosen.length} PII match${chosen.length === 1 ? '' : 'es'} permanently`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Permanently destroyed ${chosen.length} PII item${chosen.length === 1 ? '' : 's'}!`;
+    resultHeadline.textContent = `Permanently destroyed ${chosen.length} PII item${chosen.length === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · ${redactedPages.length} page(s) pixel-burned at ${dpi} DPI.`;
     verifyBadge.textContent =
       remainingPiiHits === 0
-        ? `✅ Verified via PDF.js: 0 of ${chosen.length} redacted PII strings remain in output PDF!`
-        : `⚠️ ${remainingPiiHits} string(s) still detected — check output.`;
+        ? `Verified via PDF.js: 0 of ${chosen.length} redacted PII strings remain in output PDF!`
+        : `${remainingPiiHits} string(s) still detected — check output.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded PII-redacted ${filename}!`, 'success');
   } catch (err) {

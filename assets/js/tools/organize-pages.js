@@ -183,7 +183,7 @@ function renderGrid() {
           <div class="page-tile-canvas org-tile-canvas">
             ${
               item.kind === 'blank'
-                ? `<div class="org-blank-preview"><span>📄 Blank Page</span><span>${escapeHtml(item.blankLabel || 'A4')}</span></div>`
+                ? `<div class="org-blank-preview"><span>Blank Page</span><span>${escapeHtml(item.blankLabel || 'A4')}</span></div>`
                 : `<img src="${item.thumbUrl}" alt="Page ${idx + 1}" style="transform: rotate(${item.rotation}deg);">`
             }
           </div>
@@ -378,7 +378,7 @@ saveBtn?.addEventListener('click', async () => {
     progress.done(`Saved ${pages.length} organized pages into ${filename}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Organized ${pages.length} page${pages.length === 1 ? '' : 's'} cleanly!`;
+    resultHeadline.textContent = `Organized ${pages.length} page${pages.length === 1 ? '' : 's'} cleanly!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Source "${sourceName}" untouched.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

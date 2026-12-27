@@ -524,8 +524,8 @@ saveBtn?.addEventListener('click', async () => {
     downloadBlob(outBytes, outName, 'application/pdf');
 
     resultHeadline.textContent = shouldFlatten
-      ? `🎉 Filled & flattened ${state.fields.length} field${state.fields.length === 1 ? '' : 's'}!`
-      : `🎉 Saved ${state.fields.length} interactive AcroForm field${state.fields.length === 1 ? '' : 's'}!`;
+      ? `Filled & flattened ${state.fields.length} field${state.fields.length === 1 ? '' : 's'}!`
+      : `Saved ${state.fields.length} interactive AcroForm field${state.fields.length === 1 ? '' : 's'}!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

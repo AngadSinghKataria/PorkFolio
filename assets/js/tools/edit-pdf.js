@@ -28,7 +28,7 @@ initBarnPage({ slug: 'edit-pdf' });
 
 renderSpeechTip(
   '#edit-tip',
-  '<strong>Barnaby’s Tip:</strong> Switch to <strong>👆 Select / Move</strong> anytime to drag any text, cropped image, or shape around — grab the little gold corner square to resize it!'
+  '<strong>Barnaby’s Tip:</strong> Switch to <strong>Select / Move</strong> anytime to drag any text, cropped image, or shape around — grab the little gold corner square to resize it!'
 );
 
 function hexToRgb01(hex) {
@@ -356,13 +356,13 @@ function renderSidebarItems() {
     return;
   }
   const icons = {
-    text: '🔤',
-    image: '🖼️',
+    text: '',
+    image: '',
     rect: '▭',
     ellipse: '◯',
     line: '╱',
     arrow: '➜',
-    whiteout: '⬜',
+    whiteout: '',
   };
   pageItemsList.innerHTML = pageItems
     .map((it, idx) => {
@@ -892,7 +892,7 @@ saveBtn?.addEventListener('click', async () => {
     progress.done(`Done! Saved ${items.length} edit${items.length === 1 ? '' : 's'} into ${filename}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Saved ${items.length} edit${items.length === 1 ? '' : 's'} into your PDF!`;
+    resultHeadline.textContent = `Saved ${items.length} edit${items.length === 1 ? '' : 's'} into your PDF!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename}!`, 'success');

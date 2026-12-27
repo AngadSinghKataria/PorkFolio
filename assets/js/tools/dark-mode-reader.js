@@ -193,7 +193,7 @@ function adjustZoom(delta) {
 function toggleFocusMode(forceOff = false) {
   const isNowFocus = forceOff ? false : !shellEl.classList.contains('is-focus');
   shellEl.classList.toggle('is-focus', isNowFocus);
-  focusBtn.textContent = isNowFocus ? '✕ Exit Focus' : '🖥️ Focus Mode';
+  focusBtn.textContent = isNowFocus ? '✕ Exit Focus' : 'Focus Mode';
 }
 
 prevBtn?.addEventListener('click', () => goToPage(currentPage - 1));

@@ -1,9 +1,10 @@
 /**
- * PorkFolio — Shared Barn UI Shell, Animated Dropzone, Progress Trough & Helpers
+ * PorkFolio — Shared Cartoon Rustic & Woodcut Barn UI Shell
+ * Zero raw system emojis — all icons use custom hand-inked woodcut SVGs.
  */
 
 import { TOOLS, CATEGORIES, getToolBySlug, getCategoryById, getRelatedTools, BADGE_META } from './tools-registry.js';
-import { getMiniPigAvatar, getPigMascot, getTrottingPigSvg } from './mascots.js';
+import { getMiniPigAvatar, getPigMascot, getTrottingPigSvg, getWoodcutIcon } from './mascots.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -33,18 +34,18 @@ function ensureToastStack() {
 }
 
 /**
- * Show a friendly toast message in the corner.
+ * Show a nailed-parchment broadsheet toast notice with custom woodcut SVG icon.
  * @param {string} message
  * @param {'info'|'success'|'error'} type
  * @param {number} durationMs
  */
 export function showToast(message, type = 'info', durationMs = 4200) {
   const stack = ensureToastStack();
-  const icons = { success: '🎉', error: '🐷', info: '🌾' };
+  const iconName = type === 'success' ? 'pig-seal' : type === 'error' ? 'alert' : 'hay';
   const toast = document.createElement('div');
   toast.className = `barn-toast is-${type}`;
   toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
-  toast.innerHTML = `<span aria-hidden="true">${icons[type] || '🌾'}</span><span>${escapeHtml(message)}</span>`;
+  toast.innerHTML = `<span class="toast-seal">${getWoodcutIcon(iconName, 20)}</span><span>${escapeHtml(message)}</span>`;
   stack.appendChild(toast);
   window.setTimeout(() => {
     toast.style.opacity = '0';
@@ -54,7 +55,7 @@ export function showToast(message, type = 'info', durationMs = 4200) {
 }
 
 /**
- * Render Barnaby's friendly speech-bubble tip inside a container.
+ * Render Barnaby's woodcut speech-bubble helper tip inside a container.
  */
 export function renderSpeechTip(container, htmlOrText) {
   const el = typeof container === 'string' ? document.querySelector(container) : container;
@@ -68,22 +69,22 @@ export function renderSpeechTip(container, htmlOrText) {
 }
 
 /**
- * Initialize shared Barn Header, Breadcrumbs, Related Signposts, and Footer.
- * @param {{ slug?: string, basePath?: string }} options
+ * Initialize shared Weathered Timber Barn-Beam Header, Carved Breadcrumbs,
+ * Timber Arrow Signposts, and Woodblock Footer.
  */
 export function initBarnPage({ slug = null, basePath = null } = {}) {
   const isToolPage = Boolean(slug);
   const rootPrefix = basePath !== null ? basePath : isToolPage ? '../' : './';
   const currentTool = slug ? getToolBySlug(slug) : null;
 
-  // 1. Header
+  // 1. Weathered Timber Barn-Beam Marquee Header
   const headerMount = document.getElementById('barn-header');
   if (headerMount) {
     headerMount.className = 'barn-header';
     headerMount.innerHTML = `
       <div class="container barn-nav-inner">
         <a class="barn-brand" href="${rootPrefix}index.html">
-          <span class="barn-brand-logo">${getMiniPigAvatar(44)}</span>
+          <span class="barn-brand-logo">${getMiniPigAvatar(48)}</span>
           <span class="barn-brand-text">
             <span class="barn-brand-name">PorkFolio</span>
             <span class="barn-brand-tag">The Offline PDF Barn</span>
@@ -94,10 +95,10 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
           <span>No uploads! Your papers stay right inside your own barn.</span>
         </div>
         <button type="button" class="nav-toggle" id="barn-nav-toggle" aria-expanded="false" aria-controls="barn-nav-links">
-          ☰ Stalls
+          ${getWoodcutIcon('menu', 16)} Stalls
         </button>
         <nav class="barn-nav-links" id="barn-nav-links" aria-label="Main navigation">
-          <a class="barn-nav-link" href="${rootPrefix}index.html#stalls" ${!isToolPage ? 'aria-current="page"' : ''}>All 42 Tools</a>
+          <a class="barn-nav-link" href="${rootPrefix}index.html#stalls" ${!isToolPage ? 'aria-current="page"' : ''}>All 42 Stalls</a>
           <a class="barn-nav-link" href="${rootPrefix}tools/merge-pdf.html" ${slug === 'merge-pdf' ? 'aria-current="page"' : ''}>Merge</a>
           <a class="barn-nav-link" href="${rootPrefix}tools/compress-pdf.html" ${slug === 'compress-pdf' ? 'aria-current="page"' : ''}>Compress</a>
           <a class="barn-nav-link" href="${rootPrefix}tools/redact-pdf.html" ${slug === 'redact-pdf' ? 'aria-current="page"' : ''}>Redact</a>
@@ -115,45 +116,45 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
     }
   }
 
-  // 2. Breadcrumbs (on tool pages)
+  // 2. Carved Timber Breadcrumb Signpost
   const crumbMount = document.getElementById('barn-breadcrumbs');
   if (crumbMount && currentTool) {
     const cat = getCategoryById(currentTool.category);
     crumbMount.innerHTML = `
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="${rootPrefix}index.html">🏠 Home Barn</a>
-        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="${rootPrefix}index.html">${getWoodcutIcon('barn', 15)} Home Barn</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <a href="${rootPrefix}index.html?cat=${encodeURIComponent(cat.id)}#stalls">${escapeHtml(cat.shortLabel)}</a>
-        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
         <span aria-current="page">${escapeHtml(currentTool.title)}</span>
       </nav>
     `;
   }
 
-  // 3. Inject Mascot in Hero if mount exists
+  // 3. Inject Expressive Woodcut Barnaby Mascot in Tool Hero Medallion
   const mascotMount = document.getElementById('tool-hero-mascot');
   if (mascotMount && currentTool) {
     mascotMount.innerHTML = getPigMascot(currentTool.mascot, {
-      size: 108,
-      label: `Barnaby the pig helping with ${currentTool.title}`,
+      size: 112,
+      label: `Barnaby the cartoon woodcut pig helping with ${currentTool.title}`,
     });
   }
 
-  // 4. Related Barn-Signpost Cross-Links
+  // 4. Timber Arrow-Signpost Related Stalls
   const relatedMount = document.getElementById('related-stalls');
   if (relatedMount && currentTool) {
     const related = getRelatedTools(slug);
     if (related.length) {
       relatedMount.innerHTML = `
         <section class="signpost-section" aria-labelledby="signpost-heading">
-          <h2 id="signpost-heading">🪵 Nearby Barn Stalls</h2>
-          <p class="text-soft mb-0">Done here? Trot over to another offline PDF stall — still zero uploads.</p>
+          <h2 id="signpost-heading">${getWoodcutIcon('signpost', 24)} Nearby Barn Stalls</h2>
+          <p class="mb-0">Done here? Follow the timber signpost to another offline stall — still zero uploads.</p>
           <div class="signpost-grid">
             ${related
               .map(
                 (t) => `
               <a class="signpost-card" href="${rootPrefix}${t.file}">
-                <strong>${escapeHtml(t.title)} →</strong>
+                <strong>${escapeHtml(t.title)} &rarr;</strong>
                 <span>${escapeHtml(t.shortDesc)}</span>
               </a>
             `
@@ -165,7 +166,7 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
     }
   }
 
-  // 5. Shared Footer
+  // 5. Shared Timber Woodblock Footer
   const footerMount = document.getElementById('barn-footer');
   if (footerMount) {
     footerMount.className = 'barn-footer';
@@ -173,11 +174,11 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
       <div class="container">
         <div class="barn-footer-inner">
           <div>
-            <h3>🐷 PorkFolio — The Offline PDF Barn</h3>
-            <p class="mb-1" style="color:#EAE0D2;">
-              42 friendly PDF tools that run 100% inside your own browser. No servers, no cloud queues, no sign-ups, and no sneaking peeks at your papers.
+            <h3>${getWoodcutIcon('pig-seal', 22)} PorkFolio — The Offline PDF Barn</h3>
+            <p class="mb-1" style="color:#EADCC6;">
+              42 hand-crafted offline PDF stalls that run 100% inside your own browser. No servers, no cloud queues, no sign-ups, and no sneaking peeks at your papers.
             </p>
-            <p class="mb-0" style="font-size:0.86rem; color:#D8C9B8;">
+            <p class="mb-0" style="font-size:0.86rem; color:#D7C4A3;">
               Your original files are never overwritten — PorkFolio always hands back a fresh copy.
             </p>
           </div>
@@ -203,8 +204,8 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
           </div>
         </div>
         <div class="barn-footer-bottom">
-          <span>Built as a zero-backend static site for GitHub Pages · ${TOOLS.length} Offline Stalls</span>
-          <span><a href="${rootPrefix}index.html">Back to Home Barn</a> · <a href="${rootPrefix}sitemap.xml">Sitemap</a></span>
+          <span>Zero-backend static printshop for GitHub Pages &middot; ${TOOLS.length} Offline Stalls</span>
+          <span><a href="${rootPrefix}index.html">Back to Home Barn</a> &middot; <a href="${rootPrefix}sitemap.xml">Sitemap</a></span>
         </div>
       </div>
     `;
@@ -212,19 +213,7 @@ export function initBarnPage({ slug = null, basePath = null } = {}) {
 }
 
 /**
- * Mount the animated 3D barn-door dropzone with built-in "Try with a sample PDF" action.
- * @param {HTMLElement|string} container
- * @param {{
- *   accept?: string,
- *   multiple?: boolean,
- *   title?: string,
- *   subtitle?: string,
- *   buttonText?: string,
- *   sampleLabel?: string,
- *   mascot?: string,
- *   onFiles: (files: File[]) => void,
- *   onSample?: () => void|Promise<void>
- * }} options
+ * Mount the 3D Double Red-Timber Barn Door Dropzone with iron ring-latches & sample button.
  */
 export function mountDropzone(container, options) {
   const root = typeof container === 'string' ? document.querySelector(container) : container;
@@ -233,8 +222,8 @@ export function mountDropzone(container, options) {
   const {
     accept = '.pdf,application/pdf',
     multiple = false,
-    title = multiple ? 'Drop your PDFs through the barn doors' : 'Drop your PDF through the barn doors',
-    subtitle = 'No uploads! Everything happens right here in your browser.',
+    title = multiple ? 'Swing open the barn doors & drop your PDFs' : 'Swing open the barn doors & drop your PDF',
+    subtitle = 'No uploads! Everything happens right inside your own browser.',
     buttonText = multiple ? 'Choose PDF Files' : 'Choose a PDF File',
     sampleLabel = 'Try with a Sample PDF',
     mascot = 'wave',
@@ -257,23 +246,23 @@ export function mountDropzone(container, options) {
         <div class="barn-roof-cap"></div>
         <div class="barn-door-frame">
           <div class="barn-door-interior">
-            ${getPigMascot(mascot, { size: 96, label: '' })}
+            ${getPigMascot(mascot, { size: 112, label: '' })}
           </div>
-          <div class="barn-door-leaf barn-door-left"></div>
-          <div class="barn-door-leaf barn-door-right"></div>
+          <div class="barn-door-leaf barn-door-left"><span class="barn-door-latch"></span></div>
+          <div class="barn-door-leaf barn-door-right"><span class="barn-door-latch"></span></div>
         </div>
       </div>
       <div class="dropzone-title">${escapeHtml(title)}</div>
       <p class="dropzone-sub">${escapeHtml(subtitle)}</p>
       <div class="dropzone-actions">
-        <button type="button" class="btn btn-primary" data-dz-pick>📂 ${escapeHtml(buttonText)}</button>
+        <button type="button" class="btn btn-primary" data-dz-pick>${getWoodcutIcon('folder', 18)} ${escapeHtml(buttonText)}</button>
         ${
           onSample
-            ? `<button type="button" class="btn btn-hay" data-dz-sample>🐷 ${escapeHtml(sampleLabel)}</button>`
+            ? `<button type="button" class="btn btn-hay" data-dz-sample>${getWoodcutIcon('pig-seal', 18)} ${escapeHtml(sampleLabel)}</button>`
             : ''
         }
       </div>
-      <p class="dropzone-fineprint">Works completely offline · Original files are never altered</p>
+      <p class="dropzone-fineprint">100% Browser Local &middot; Original Files Never Altered</p>
     </div>
   `;
 
@@ -382,7 +371,7 @@ export function mountDropzone(container, options) {
 }
 
 /**
- * Create a trotting-pig progress trough controller inside a container.
+ * Create a trotting-pig woodcut progress trough controller inside a container.
  */
 export function createProgressTrough(container) {
   const el = typeof container === 'string' ? document.querySelector(container) : container;
@@ -393,7 +382,7 @@ export function createProgressTrough(container) {
   el.innerHTML = `
     <div class="pig-progress hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="pig-progress-head">
-        <span data-prog-label>Barnaby is warming up…</span>
+        <span data-prog-label>Barnaby is warming up the press&hellip;</span>
         <span class="mono" data-prog-pct>0%</span>
       </div>
       <div class="pig-trough-track">
@@ -428,7 +417,7 @@ export function createProgressTrough(container) {
       runnerEl.classList.add('is-trotting');
       setPct(pct, label);
     },
-    done(label = 'All done! Fresh out of the barn.') {
+    done(label = 'All done! Fresh off the barn press.') {
       runnerEl.classList.remove('is-trotting');
       setPct(100, label);
     },
@@ -440,24 +429,24 @@ export function createProgressTrough(container) {
 }
 
 /**
- * Helper to render tool cards (used on homepage directory).
+ * Render Hanging Timber Barn Stall Plaque Card (for homepage directory).
  */
 export function renderToolCardHtml(tool, rootPrefix = './') {
   const badge = BADGE_META[tool.badge] || BADGE_META.offline;
   return `
     <a class="tool-card" href="${rootPrefix}${tool.file}" data-category="${tool.category}" data-slug="${tool.slug}">
       <div class="tool-card-top">
-        <span class="tool-card-icon">${getPigMascot(tool.mascot, { size: 36, label: '' })}</span>
+        <span class="tool-card-icon">${getPigMascot(tool.mascot, { size: 56, label: '' })}</span>
         <span class="badge ${badge.className}">${escapeHtml(badge.label)}</span>
       </div>
       <h3>${escapeHtml(tool.title)}</h3>
       <p>${escapeHtml(tool.shortDesc)}</p>
       <div class="tool-card-footer">
-        <span>Open stall</span>
-        <span aria-hidden="true">→</span>
+        <span>Enter Stall</span>
+        <span aria-hidden="true">&rarr;</span>
       </div>
     </a>
   `;
 }
 
-export { TOOLS, CATEGORIES, BADGE_META };
+export { TOOLS, CATEGORIES, BADGE_META, getWoodcutIcon };

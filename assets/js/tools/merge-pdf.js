@@ -156,8 +156,8 @@ function renderQueue() {
             <span class="mono" style="color:var(--barn-red);">#${index + 1}</span> ${escapeHtml(item.name)}
           </div>
           <div class="file-item-meta">
-            <span>📄 ${item.pageCount} page${item.pageCount === 1 ? '' : 's'}</span>
-            <span>📦 ${formatBytes(item.size)}</span>
+            <span>${item.pageCount} page${item.pageCount === 1 ? '' : 's'}</span>
+            <span>${formatBytes(item.size)}</span>
           </div>
           <div style="margin-top:0.5rem; display:flex; align-items:center; gap:0.5rem; max-width:290px;">
             <label for="range-${item.id}" style="font-size:0.8rem; font-weight:700; white-space:nowrap;">Pages:</label>
@@ -327,7 +327,7 @@ mergeNowBtn?.addEventListener('click', async () => {
     progress.done(`Done! Combined ${totalCopied} pages into ${filename}`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Merged ${queue.length} PDFs into ${totalCopied} pages!`;
+    resultHeadline.textContent = `Merged ${queue.length} PDFs into ${totalCopied} pages!`;
     resultMeta.textContent = `${filename} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename} (${totalCopied} pages)!`, 'success');

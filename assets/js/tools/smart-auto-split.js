@@ -490,14 +490,14 @@ exportBtn?.addEventListener('click', async () => {
     progress.done(`Done! Packed ${entries.length} PDFs into ${zipName}`);
 
     const totalBytes = entries.reduce((sum, e) => sum + e.data.byteLength, 0);
-    resultHeadline.textContent = `🎉 Auto-split into ${entries.length} named PDFs!`;
+    resultHeadline.textContent = `Auto-split into ${entries.length} named PDFs!`;
     resultMeta.textContent = `${zipName} · ${formatBytes(totalBytes)} total · Zero bytes uploaded.`;
 
     individualLinksEl.innerHTML = entries
       .slice(0, 8)
       .map(
         (e, idx) =>
-          `<button type="button" class="btn btn-sm btn-paper" data-grp-dl="${idx}">📄 ${escapeHtml(e.name)} (${e.pageCount}p)</button>`
+          `<button type="button" class="btn btn-sm btn-paper" data-grp-dl="${idx}">${escapeHtml(e.name)} (${e.pageCount}p)</button>`
       )
       .join('');
     individualLinksEl.querySelectorAll('[data-grp-dl]').forEach((btn) => {

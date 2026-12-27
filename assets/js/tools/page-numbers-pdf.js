@@ -355,7 +355,7 @@ applyBtn?.addEventListener('click', async () => {
     progress.done(`Numbered ${stamped} page${stamped === 1 ? '' : 's'}!`);
     downloadBlob(outBytes, outName, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Added page numbers to ${stamped} of ${totalPages} pages!`;
+    resultHeadline.textContent = `Added page numbers to ${stamped} of ${totalPages} pages!`;
     resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${outName}!`, 'success');

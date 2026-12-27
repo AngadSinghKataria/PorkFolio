@@ -490,7 +490,7 @@ buildPdfBtn?.addEventListener('click', async () => {
     progress.done(`Done! Created ${filename} (${items.length} page${items.length > 1 ? 's' : ''})`);
     downloadBlob(outBytes, filename, 'application/pdf');
 
-    resultHeadline.textContent = `🎉 Packed ${items.length} image${items.length > 1 ? 's' : ''} into ${filename}!`;
+    resultHeadline.textContent = `Packed ${items.length} image${items.length > 1 ? 's' : ''} into ${filename}!`;
     resultMeta.textContent = `${formatBytes(outBytes.byteLength)} · ${sizeKey.toUpperCase()} layout · Zero images uploaded.`;
     resultBox.classList.remove('hidden');
     showToast(`Downloaded ${filename} (${formatBytes(outBytes.byteLength)})!`, 'success');

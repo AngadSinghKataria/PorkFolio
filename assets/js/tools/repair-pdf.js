@@ -165,7 +165,7 @@ repairBtn?.addEventListener('click', async () => {
 
   const preFindings = inspectRawPdf(inputBytes);
   if (preFindings.length) {
-    preFindings.forEach((f) => logEntries.push({ level: 'warn', text: `    ⚠ Pre-scan: ${f}` }));
+    preFindings.forEach((f) => logEntries.push({ level: 'warn', text: `    Pre-scan: ${f}` }));
   } else {
     logEntries.push({ level: 'ok', text: '    ✓ Basic %PDF header and %%EOF markers detected.' });
   }
@@ -205,7 +205,7 @@ repairBtn?.addEventListener('click', async () => {
     } else {
       logEntries.push({
         level: 'warn',
-        text: `    ⚠ qpdf-wasm could not complete repair (exit=${qRes.exitCode}). Trying pdf-lib structural rebuild fallback…`,
+        text: `    qpdf-wasm could not complete repair (exit=${qRes.exitCode}). Trying pdf-lib structural rebuild fallback…`,
       });
     }
     appendLog(logEntries);
@@ -261,7 +261,7 @@ repairBtn?.addEventListener('click', async () => {
     statsEl.classList.remove('hidden');
 
     previewCaption.textContent = `Page 1 of ${numPages} rendered cleanly`;
-    resultHeadline.textContent = `🎉 PDF repaired (${numPages} page${numPages === 1 ? '' : 's'} recovered)!`;
+    resultHeadline.textContent = `PDF repaired (${numPages} page${numPages === 1 ? '' : 's'} recovered)!`;
     resultMeta.textContent = `${lastRepairedName} · ${formatBytes(repairedBytes.byteLength)} · Engine: ${engineUsed}`;
     resultBox.classList.remove('hidden');
 

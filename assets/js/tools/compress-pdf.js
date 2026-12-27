@@ -244,7 +244,7 @@ async function loadPdf(file) {
 
     currentFile = { name: file.name, bytes, pageCount };
     loadedNameEl.textContent = file.name;
-    loadedMetaEl.innerHTML = `<span>📄 ${pageCount} page${pageCount === 1 ? '' : 's'}</span><span>📦 ${formatBytes(bytes.byteLength)}</span>`;
+    loadedMetaEl.innerHTML = `<span>${pageCount} page${pageCount === 1 ? '' : 's'}</span><span>${formatBytes(bytes.byteLength)}</span>`;
     loadedThumbEl.innerHTML = thumbUrl
       ? `<img src="${thumbUrl}" alt="Page 1 preview of ${escapeHtml(file.name)}">`
       : `<span class="mono" style="font-size:0.75rem;">PDF</span>`;
@@ -412,13 +412,13 @@ compressNowBtn?.addEventListener('click', async () => {
       statSaved.textContent = `${formatBytes(diff)} (${pctSaved.toFixed(1)}%)`;
       resultSavingsPill.textContent = `↓ ${pctSaved.toFixed(1)}% smaller`;
       resultSavingsPill.classList.remove('is-warn');
-      resultHeadline.textContent = `🎉 Shrank your PDF by ${pctSaved.toFixed(1)}%!`;
+      resultHeadline.textContent = `Shrank your PDF by ${pctSaved.toFixed(1)}%!`;
       resultNote.textContent = `${filename} is ${formatBytes(diff)} lighter than the original. Zero bytes ever left your device.`;
     } else {
       statSaved.textContent = `0 B (+${formatBytes(Math.abs(diff))})`;
       resultSavingsPill.textContent = 'Already compact';
       resultSavingsPill.classList.add('is-warn');
-      resultHeadline.textContent = '🌾 This PDF was already tightly packed!';
+      resultHeadline.textContent = 'This PDF was already tightly packed!';
       resultNote.textContent =
         cfg.type === 'lossless'
           ? 'Smart Lossless preserved vector text cleanly, but this file was already stream-packed. Try Balanced or Strong Bale mode to shrink embedded images further.'

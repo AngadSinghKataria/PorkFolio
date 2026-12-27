@@ -1,34 +1,37 @@
 /* ==========================================================================
-   PorkFolio — Rustic Woodcut & Vintage Farmhouse Almanac Design Tokens
+   PorkFolio — Cartoon Rustic & Woodcut Almanac Design Tokens
    ========================================================================== */
 
 :root {
-  /* Woodblock Print & Aged Rag Parchment Palette */
+  /* Woodblock Print, Timber Beam & Aged Rag Parchment Palette */
+  --timber-dark: #382114;
+  --timber-mid: #55331E;
+  --timber-warm: #7B4D2B;
+  --wood: #5C3A21;
+  --wood-light: #8F623C;
+  --wood-plank: #E5D0AB;
+
   --barn-red: #9E2B1C;
-  --barn-red-dark: #741D12;
+  --barn-red-dark: #721C11;
   --barn-red-soft: #EED5C7;
   --terracotta: #B8422A;
 
-  --pig-blush: #C86D5B;
-  --pig-snout: #E1A493;
-  --pig-cheek: #A94D3E;
-  --pig-tint: #EFE0D2;
+  --pig-blush: #D88977;
+  --pig-snout: #EBC0B3;
+  --pig-cheek: #B45443;
+  --pig-tint: #F1DFD0;
 
   --pasture: #3E5C3A;
-  --pasture-dark: #2B4228;
+  --pasture-dark: #294026;
   --pasture-light: #5C7B54;
-  --pasture-tint: #DDE4D0;
+  --pasture-tint: #DCE3CE;
 
   --hay-gold: #C48829;
-  --hay-bright: #D69E3B;
-  --hay-tint: #EEDCB4;
+  --hay-bright: #D9A03C;
+  --hay-tint: #EEDBB3;
 
-  --wood: #5C3A21;
-  --wood-light: #8A5E3B;
-  --wood-plank: #E5D2B0;
-
-  --parchment: #EFE2C6;
-  --parchment-deep: #E2CFA9;
+  --parchment: #EFE1C4;
+  --parchment-deep: #E1CDA6;
   --paper: #F7EEDB;
   --paper-bright: #FBF6EA;
 
@@ -36,7 +39,7 @@
   --ink-soft: #4B382A;
   --ink-muted: #6E5643;
 
-  /* Carved Woodblock Borders, Crisp Corners & Hard Letterpress Shadows */
+  /* Carved Woodblock Framing & Letterpress Offset Shadows */
   --border-w: 2.5px;
   --border-ink: var(--border-w) solid var(--ink);
   --border-soft: 1.5px solid #B79E7B;
@@ -49,7 +52,7 @@
   --shadow-xs: 2px 2px 0 var(--ink);
   --shadow-sm: 4px 4px 0 var(--ink);
   --shadow-md: 6px 6px 0 var(--ink);
-  --shadow-soft: 5px 5px 0 rgba(29, 21, 16, 0.22);
+  --shadow-soft: 5px 5px 0 rgba(29, 21, 16, 0.24);
 
   /* Authentic Rustic Woodcut & Almanac Typography */
   --font-woodcut: 'Rye', 'Rockwell', Georgia, 'Times New Roman', serif;
@@ -57,7 +60,7 @@
   --font-body: 'Bitter', Georgia, Cambria, 'Times New Roman', serif;
   --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
 
-  /* Woodgrain & Cross-Hatch Pure CSS Patterns */
+  /* Pure-CSS Engraving Cross-Hatch & Timber Grain Textures */
   --hatch-fine: repeating-linear-gradient(
     -45deg,
     rgba(29, 21, 16, 0.045) 0 1px,
@@ -75,16 +78,24 @@
     );
   --woodgrain-bg: repeating-linear-gradient(
       90deg,
-      rgba(92, 58, 33, 0.06) 0 2px,
-      transparent 2px 18px,
-      rgba(29, 21, 16, 0.04) 18px 19px,
-      transparent 19px 36px
+      rgba(92, 58, 33, 0.065) 0 2px,
+      transparent 2px 20px,
+      rgba(29, 21, 16, 0.045) 20px 21px,
+      transparent 21px 38px
     ),
     repeating-linear-gradient(
       180deg,
-      rgba(92, 58, 33, 0.04) 0 1px,
-      transparent 1px 6px
+      rgba(92, 58, 33, 0.05) 0 1px,
+      transparent 1px 7px
     );
+  --timber-beam-bg: repeating-linear-gradient(
+      180deg,
+      rgba(255, 240, 215, 0.06) 0 2px,
+      transparent 2px 9px,
+      rgba(0, 0, 0, 0.16) 9px 11px,
+      transparent 11px 22px
+    ),
+    linear-gradient(180deg, #4B2C19 0%, #371F12 100%);
 
   /* Layout */
   --container-max: 1180px;
@@ -115,7 +126,6 @@ body {
   line-height: 1.62;
   color: var(--ink);
   background-color: var(--parchment);
-  /* Antique laid rag paper texture + subtle printshop speckle */
   background-image:
     repeating-linear-gradient(
       0deg,
@@ -142,6 +152,12 @@ svg {
   display: block;
 }
 
+.wc-icon {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+}
+
 h1, h2 {
   font-family: var(--font-woodcut);
   color: var(--ink);
@@ -160,9 +176,9 @@ h3, h4 {
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: clamp(1.75rem, 3.6vw, 2.65rem); }
-h2 { font-size: clamp(1.32rem, 2.3vw, 1.8rem); }
-h3 { font-size: clamp(1.08rem, 1.6vw, 1.28rem); }
+h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+h2 { font-size: clamp(1.32rem, 2.3vw, 1.82rem); }
+h3 { font-size: clamp(1.06rem, 1.6vw, 1.26rem); }
 
 p {
   margin-top: 0;
@@ -197,7 +213,6 @@ code {
   border-radius: 2px;
 }
 
-/* Accessibility skip link */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -208,7 +223,7 @@ code {
   font-weight: 800;
   padding: 0.75rem 1.25rem;
   border: var(--border-ink);
-  border-radius: var(--radius-sm);
+  border-radius: 2px;
   box-shadow: var(--shadow-xs);
   z-index: 9999;
 }
@@ -228,6 +243,12 @@ code {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.woodcut-divider {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 1rem;
 }
 
 /* Container & spacing utilities */

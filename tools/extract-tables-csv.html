@@ -258,7 +258,11 @@
       <section class="barn-card" aria-label="PDF table extractor workspace">
         <!-- Honest Category B1 Scope Notice -->
         <div class="scope-notice" role="note">
-          <span class="scope-notice-icon" aria-hidden="true">🔍</span>
+          <span class="scope-notice-icon" aria-hidden="true"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="#F7EEDB" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M8 8.5 Q10 6.5 12.5 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M15.4 15.4 L21 21" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    </svg></span>
           <div>
             <strong>Digital-Text Table Extraction Scope</strong>
             This stall detects rows and columns from <strong>digital PDFs with selectable text</strong> using geometric X/Y coordinate clustering. For scanned image PDFs, run <a href="./ocr-pdf.html">OCR Text Recognition</a> first. Complex merged cells can be tuned live with the Column Tolerance slider and polished directly in the editable preview below.
@@ -275,7 +279,11 @@
               <span class="badge badge-offline" id="tables-summary-badge">0 tables</span>
             </div>
             <div class="toolbar-group">
-              <button type="button" class="btn btn-sm btn-paper" id="swap-pdf-btn">📂 Swap PDF</button>
+              <button type="button" class="btn btn-sm btn-paper" id="swap-pdf-btn"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M2.5 6.5 H9 L11 9 H21.5 V19.5 H2.5 Z" fill="#D69E3B" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+      <line x1="5" y1="13" x2="19" y2="13" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="5" y1="16.2" x2="15" y2="16.2" stroke="currentColor" stroke-width="1.4"/>
+    </svg> Swap PDF</button>
             </div>
           </div>
 
@@ -310,8 +318,8 @@
                 <input type="checkbox" id="header-row-chk" checked>
                 <span>Treat first row as column headers</span>
               </label>
-              <button type="button" class="btn btn-sm btn-paper" id="add-row-btn">➕ Add Row</button>
-              <button type="button" class="btn btn-sm btn-paper" id="delete-last-row-btn">➖ Remove Last Row</button>
+              <button type="button" class="btn btn-sm btn-paper" id="add-row-btn">+ Add Row</button>
+              <button type="button" class="btn btn-sm btn-paper" id="delete-last-row-btn"> Remove Last Row</button>
             </div>
           </div>
 
@@ -319,7 +327,7 @@
           <div class="table-tabs" id="table-tabs" role="tablist" aria-label="Detected tables by page"></div>
 
           <div id="empty-tables-notice" class="scope-notice hidden" role="status">
-            <span class="scope-notice-icon" aria-hidden="true">🐷</span>
+            <span class="scope-notice-icon" aria-hidden="true"></span>
             <div>
               <strong>No multi-column rows matched the current filter!</strong>
               Try switching <strong>Table Row Filter</strong> to “Include all lines” or adjusting <strong>Column Tolerance</strong>. If this PDF is a flat scan, run <a href="./ocr-pdf.html">OCR Text Recognition</a> first.
@@ -339,13 +347,22 @@
             <div class="wood-banner">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.85rem;">
                 <div class="toolbar-group">
-                  <button type="button" class="btn btn-primary" id="dl-csv-btn">⬇️ Download CSV</button>
-                  <button type="button" class="btn btn-hay" id="dl-tsv-btn">⬇️ Download TSV</button>
-                  <button type="button" class="btn btn-paper" id="dl-json-btn">⬇️ Download JSON</button>
-                  <button type="button" class="btn btn-paper" id="copy-csv-btn">📋 Copy CSV</button>
+                  <button type="button" class="btn btn-primary" id="dl-csv-btn"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M12 3 V14.5 M7.5 10.5 L12 15.2 L16.5 10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 17.5 V20 H20 V17.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg> Download CSV</button>
+                  <button type="button" class="btn btn-hay" id="dl-tsv-btn"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M12 3 V14.5 M7.5 10.5 L12 15.2 L16.5 10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 17.5 V20 H20 V17.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg> Download TSV</button>
+                  <button type="button" class="btn btn-paper" id="dl-json-btn"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M12 3 V14.5 M7.5 10.5 L12 15.2 L16.5 10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 17.5 V20 H20 V17.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg> Download JSON</button>
+                  <button type="button" class="btn btn-paper" id="copy-csv-btn"> Copy CSV</button>
                 </div>
                 <div class="toolbar-group">
-                  <button type="button" class="btn btn-barn" id="dl-zip-btn">📦 Download All Pages (ZIP)</button>
+                  <button type="button" class="btn btn-barn" id="dl-zip-btn"> Download All Pages (ZIP)</button>
                 </div>
               </div>
             </div>
@@ -372,7 +389,12 @@
 
       <!-- 3-Step Guide -->
       <section class="section" aria-labelledby="howto-heading">
-        <h2 id="howto-heading">🪜 3 Easy Steps to Pull PDF Tables into Spreadsheets</h2>
+        <h2 id="howto-heading"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path d="M4 19 H9 V14 H14 V9 H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="15.5" r="1.3" fill="#9E2B1C"/>
+      <circle cx="11.5" cy="10.5" r="1.3" fill="#9E2B1C"/>
+      <circle cx="17" cy="5.5" r="1.3" fill="#9E2B1C"/>
+    </svg> 3 Easy Steps to Pull PDF Tables into Spreadsheets</h2>
         <ol class="howto-grid">
           <li class="howto-step">
             <span class="howto-num">1</span>
@@ -394,7 +416,11 @@
 
       <!-- FAQ Accordion -->
       <section class="section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">❓ Extract Tables to CSV / JSON — Common Questions</h2>
+        <h2 id="faq-heading"><svg class="wc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="2" fill="#EEDCB4" stroke="currentColor" stroke-width="2.1"/>
+      <path d="M9.2 9.2 C9.2 7.2 14.8 7.2 14.8 9.6 C14.8 11.4 12 11.6 12 13.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      <circle cx="12" cy="17" r="1.4" fill="currentColor"/>
+    </svg> Extract Tables to CSV / JSON — Common Questions</h2>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Will the exported CSV open cleanly in Excel and Google Sheets?</summary>

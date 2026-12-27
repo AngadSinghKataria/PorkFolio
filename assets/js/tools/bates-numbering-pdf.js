@@ -521,7 +521,7 @@ applyBtn?.addEventListener('click', async () => {
 
       progress.done(`Stamped ${totalPages} pages (${firstCode} → ${lastCode})`);
       downloadBlob(outBytes, outName, 'application/pdf');
-      resultHeadline.textContent = `🎉 Stamped ${totalPages} pages (${firstCode} → ${lastCode})!`;
+      resultHeadline.textContent = `Stamped ${totalPages} pages (${firstCode} → ${lastCode})!`;
       resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     } else if (wantMerged) {
       const mergedDoc = await PDFDocument.create();
@@ -545,7 +545,7 @@ applyBtn?.addEventListener('click', async () => {
 
       progress.done(`Stamped ${totalPages} pages into ${outName}`);
       downloadBlob(outBytes, outName, 'application/pdf');
-      resultHeadline.textContent = `🎉 Stamped ${queue.length} PDFs (${firstCode} → ${lastCode}) into 1 PDF!`;
+      resultHeadline.textContent = `Stamped ${queue.length} PDFs (${firstCode} → ${lastCode}) into 1 PDF!`;
       resultMeta.textContent = `${outName} · ${formatBytes(outBytes.byteLength)} · Zero bytes uploaded.`;
     } else {
       const JSZip = await ensureJsZip();
@@ -574,7 +574,7 @@ applyBtn?.addEventListener('click', async () => {
 
       progress.done(`Stamped ${queue.length} PDFs (${firstCode} → ${lastCode})!`);
       downloadBlob(zipBlob, zipName, 'application/zip');
-      resultHeadline.textContent = `🎉 Stamped ${queue.length} PDFs (${firstCode} → ${lastCode})!`;
+      resultHeadline.textContent = `Stamped ${queue.length} PDFs (${firstCode} → ${lastCode})!`;
       resultMeta.textContent = `${zipName} · ${formatBytes(zipBlob.size)} (includes bates-index.csv) · Zero bytes uploaded.`;
     }
 
