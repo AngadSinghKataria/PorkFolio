@@ -304,7 +304,7 @@ export const PIPELINE_STEPS = {
     fields: [],
   },
   'pdf-to-text': {
-    rank: 62,
+    rank: 49,
     category: 'export',
     needsTextLayer: true,
     label: 'Export Plain Text (.txt artifact)',
@@ -381,11 +381,11 @@ export const STUDIO_RECIPES = [
   {
     id: 'legal-filing',
     name: 'Legal Filing Pack',
-    desc: 'Merge exhibits, stamp continuous Bates codes, add a Confidential watermark, and optimize losslessly.',
+    desc: 'Merge exhibits, add a Confidential watermark, stamp continuous Bates codes, and optimize losslessly.',
     steps: [
       { slug: 'merge-pdf', config: {} },
-      { slug: 'bates-numbering-pdf', config: { prefix: 'EXH-', start: '1', digits: '5' } },
       { slug: 'watermark-pdf', config: { text: 'CONFIDENTIAL EXHIBIT', opacity: '0.18' } },
+      { slug: 'bates-numbering-pdf', config: { prefix: 'EXH-', start: '1', digits: '5' } },
       { slug: 'compress-pdf', config: { mode: 'lossless', quality: '0.75' } },
     ],
   },

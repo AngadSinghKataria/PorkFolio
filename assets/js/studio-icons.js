@@ -69,6 +69,8 @@ export function getStudioIcon(name, size = 16) {
     extract: wrap(`<path d="M14 4h6v6M10 14L20 4"/><path d="M18 13v6.5H4.5V6H11"/>`),
     merge: wrap(`<path d="M6 4v6a4 4 0 0 0 4 4h8"/><path d="M6 20v-6"/><polyline points="15 10 19 14 15 18"/>`),
     compare: wrap(`<rect x="3" y="4.5" width="7.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="7.5" height="15" rx="1"/><path d="M10.5 12h3"/>`),
+    saveProject: wrap(`<path d="M4.5 4h12l3 3v13a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="currentColor" fill-opacity="0.14"/><path d="M8 4v5h7V4"/><rect x="7.5" y="13" width="9" height="7" rx="0.5"/>`),
+    loadProject: wrap(`<path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h5l2 2h8A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V7z" fill="#D9A03C" fill-opacity="0.3"/><path d="M12 16v-5M9.5 13.5L12 11l2.5 2.5"/>`),
   };
 
   return icons[name] || icons.info;

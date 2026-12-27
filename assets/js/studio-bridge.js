@@ -136,13 +136,20 @@ export function initStudioBridge({ slug }) {
     const file = new File([bytes], filename, { type: 'application/pdf' });
 
     const inputs = Array.from(document.querySelectorAll('input[type="file"]'));
-    const targetInput =
-      inputs.find((inp) => (inp.accept || '').toLowerCase().includes('pdf')) || inputs[0];
+    const pdfInputs = inputs.filter((inp) => {
+      const acc = (inp.accept || '').toLowerCase();
+      return !acc || acc.includes('pdf');
+    });
 
-    if (!targetInput) {
-      if (statusEl) statusEl.textContent = 'This tool uses direct text/markup input rather than PDF upload.';
+    if (!pdfInputs.length) {
+      if (statusEl) {
+        statusEl.textContent = 'This tool creates PDFs from images/HTML — exported PDFs still capture straight to Studio Vault!';
+      }
       return;
     }
+
+    // For dual-PDF tools like Compare Two PDFs, fill the first empty PDF input (or fall back to the first)
+    const targetInput = pdfInputs.find((inp) => !inp.files || inp.files.length === 0) || pdfInputs[0];
 
     try {
       const dt = new DataTransfer();

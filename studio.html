@@ -135,6 +135,7 @@
     <input id="ps-image-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
     <input id="ps-attach-input" type="file" class="sr-only">
     <input id="ps-sig-upload-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+    <input id="ps-load-project-input" type="file" accept=".porkfolio,application/zip" class="sr-only">
 
     <!-- FULL-VIEWPORT PRO DESKTOP STUDIO SHELL -->
     <section id="studio-app" class="ps-app" aria-label="PorkFolio Pro PDF Studio Workspace">
@@ -161,8 +162,14 @@
               Split Panes (<span id="ps-pane-count">0</span>)
             </button>
           </div>
+          <button type="button" class="ps-doc-action" id="ps-save-project-btn" title="Save complete Studio workspace as local .porkfolio project (Ctrl/Cmd+S)" disabled>
+            <span data-ico="saveProject"></span><span class="ps-hide-md">Save Project</span>
+          </button>
+          <button type="button" class="ps-doc-action" id="ps-load-project-btn" title="Load a saved .porkfolio project file">
+            <span data-ico="loadProject"></span><span class="ps-hide-md">Load Project</span>
+          </button>
           <button type="button" class="ps-doc-action" id="ps-merge-tabs-btn" title="Merge all open document tabs into one new PDF tab" disabled>
-            <span data-ico="merge"></span><span class="ps-hide-md">Merge Tabs</span>
+            <span data-ico="merge"></span><span class="ps-hide-md">Merge</span>
           </button>
           <button type="button" class="ps-doc-action" id="ps-compare-tabs-btn" title="Compare open tabs side-by-side" disabled>
             <span data-ico="compare"></span><span class="ps-hide-md">Compare</span>
@@ -437,6 +444,7 @@
               <div class="ps-empty-actions">
                 <button type="button" class="btn btn-primary" id="ps-empty-open-btn">Open PDF File(s)</button>
                 <button type="button" class="btn btn-hay" id="ps-empty-sample-btn">Load Sample Pack (2 PDFs)</button>
+                <button type="button" class="btn btn-paper" id="ps-empty-load-proj-btn">Load .porkfolio Project</button>
                 <button type="button" class="btn btn-paper" id="ps-empty-blank-btn">New Blank A4 PDF</button>
               </div>
               <div class="ps-empty-hints mono">
@@ -731,6 +739,7 @@
       <div class="ps-modal-body">
         <div class="ps-keys-grid mono">
           <div><kbd>Ctrl/⌘ K</kbd> Command Palette</div>
+          <div><kbd>Ctrl/⌘ S</kbd> Save .porkfolio Project</div>
           <div><kbd>Ctrl/⌘ F</kbd> Find in PDF</div>
           <div><kbd>Ctrl/⌘ Z</kbd> Undo Edit</div>
           <div><kbd>Ctrl/⌘ ⇧ Z</kbd> Redo Edit</div>

@@ -54,6 +54,11 @@ import {
   createBlankPdfBytes,
 } from './studio-pdf-export.js';
 
+import {
+  buildStudioProjectArchive,
+  parseStudioProjectArchive,
+} from './studio-project.js';
+
 // Keep standard PorkFolio site header & footer intact
 initBarnPage({ slug: 'studio', basePath: './' });
 
@@ -162,6 +167,7 @@ const insertPdfInput = $('ps-insert-pdf-input');
 const imageInput = $('ps-image-input');
 const attachInput = $('ps-attach-input');
 const sigUploadInput = $('ps-sig-upload-input');
+const loadProjectInput = $('ps-load-project-input');
 
 const studioAppEl = $('studio-app');
 const workspaceEl = $('ps-workspace');
@@ -169,6 +175,8 @@ const docTabsEl = $('ps-doctabs');
 const viewCanvasBtn = $('ps-view-canvas-btn');
 const viewPanesBtn = $('ps-view-panes-btn');
 const paneCountEl = $('ps-pane-count');
+const saveProjectBtn = $('ps-save-project-btn');
+const loadProjectBtn = $('ps-load-project-btn');
 const mergeTabsBtn = $('ps-merge-tabs-btn');
 const compareTabsBtn = $('ps-compare-tabs-btn');
 const ckptBtn = $('ps-ckpt-btn');
@@ -639,6 +647,7 @@ function updateGlobalControlsState() {
   scrubMetaBtn.disabled = !hasDoc;
   addAttachBtn.disabled = !hasDoc;
   pushAllPanesBtn.disabled = !hasDoc || openPanes.length === 0;
+  saveProjectBtn.disabled = !hasDoc && pipelineSteps.length === 0;
   mergeTabsBtn.disabled = docs.length < 2;
   compareTabsBtn.disabled = docs.length < 2;
 
@@ -2134,7 +2143,33 @@ function renderInspector() {
       `;
     }
 
+    let modeBarHtml = '';
+    if (activeTool === 'form') {
+      modeBarHtml = `
+        <div class="ps-insp-card" style="padding:0.45rem 0.55rem;">
+          <div class="ps-subhead" style="margin:0 0 0.25rem;"><strong>Draw Next Form Field</strong></div>
+          <div class="ps-chip-row" style="margin-top:0;">
+            ${['text', 'checkbox', 'dropdown', 'signature']
+              .map((ft) => `<button type="button" class="ps-chip${activeFormFieldType === ft ? ' is-active' : ''}" data-pick-ftype="${ft}">${ft.toUpperCase()}</button>`)
+              .join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeTool === 'shape') {
+      modeBarHtml = `
+        <div class="ps-insp-card" style="padding:0.45rem 0.55rem;">
+          <div class="ps-subhead" style="margin:0 0 0.25rem;"><strong>Draw Next Shape</strong></div>
+          <div class="ps-chip-row" style="margin-top:0;">
+            ${['rect', 'ellipse', 'line', 'arrow', 'callout']
+              .map((sh) => `<button type="button" class="ps-chip${activeShapeType === sh ? ' is-active' : ''}" data-pick-shape="${sh}">${sh.toUpperCase()}</button>`)
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
     inspectorContentEl.innerHTML = `
+      ${modeBarHtml}
       <div class="ps-insp-card">
         <h3 class="ps-insp-title">
           <span>Selected: ${escapeHtml(sel.type.toUpperCase())}</span>
@@ -2158,6 +2193,20 @@ function renderInspector() {
     `;
 
     bindSelectedInspectorHandlers(doc, sel);
+    inspectorContentEl.querySelectorAll('[data-pick-ftype]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFormFieldType = btn.getAttribute('data-pick-ftype');
+        renderInspector();
+        updateStatusBar();
+      });
+    });
+    inspectorContentEl.querySelectorAll('[data-pick-shape]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeShapeType = btn.getAttribute('data-pick-shape');
+        renderInspector();
+        updateStatusBar();
+      });
+    });
     return;
   }
 
@@ -2560,6 +2609,7 @@ function renderPipelinePreflight() {
 function renderPipelineQueue() {
   pipeCountEl.textContent = String(pipelineSteps.length);
   renderPipelinePreflight();
+  updateGlobalControlsState();
 
   if (!pipelineSteps.length) {
     pipeQueueEl.innerHTML = '<p class="ps-empty-note">Pick a preset recipe above or click <strong>+ Pipe</strong> on any batch-ready tool in the <strong>42 Tools</strong> tab.</p>';
@@ -3224,6 +3274,8 @@ function renderCheckpointModalList() {
 // Command Palette (Ctrl/Cmd+K)
 function getCommandCatalog() {
   const cmds = [
+    { label: 'Save Studio Project (.porkfolio) (Ctrl+S)', cat: 'Project', run: () => saveStudioProject() },
+    { label: 'Load Studio Project (.porkfolio)', cat: 'Project', run: () => loadProjectInput.click() },
     { label: 'Export / Save Active PDF', cat: 'Action', run: () => exportActiveDocument() },
     { label: 'Load Sample Pack (2 PDFs)', cat: 'Document', run: () => loadSamplePack() },
     { label: 'Open PDF File(s)', cat: 'Document', run: () => openPdfInput.click() },
@@ -3457,6 +3509,119 @@ function runFind(stepDelta = 0) {
   }
 }
 
+async function saveStudioProject() {
+  if (!docs.length && !pipelineSteps.length) {
+    showToast('Open a PDF or add pipeline steps before saving a project.', 'info');
+    return;
+  }
+  try {
+    const active = getActiveDoc();
+    const projectName = active ? active.name.replace(/\.pdf$/i, '') : 'porkfolio-workspace';
+    const { blob, filename } = await buildStudioProjectArchive({
+      projectName,
+      docs,
+      activeDocId,
+      pipelineSteps,
+      openPanes,
+      paneLayout,
+      zoom,
+      viewMode,
+      deskTheme,
+      stageMode,
+      activeLeftRail,
+      activeRightDock,
+      toolDefaults,
+    });
+    downloadBlob(blob, filename, 'application/zip');
+    showToast(`Saved local project "${filename}" (${formatBytes(blob.size)})!`, 'success');
+  } catch (err) {
+    showToast(`Could not save project: ${err?.message || err}`, 'error');
+  }
+}
+
+async function loadStudioProjectFile(file) {
+  if (!file) return;
+  try {
+    // Strictly validate & parse FIRST before mutating any current Studio state
+    const restored = await parseStudioProjectArchive(file);
+
+    // Tear down old pdf.js document handles only AFTER validation succeeds
+    for (const cached of pdfJsCache.values()) {
+      try { await cached.destroy(); } catch {}
+    }
+    pdfJsCache.clear();
+
+    docs = restored.docs;
+    activeDocId =
+      docs.find((d) => d.id === restored.ui.activeDocId)?.id || docs[0]?.id || null;
+    pipelineSteps = restored.pipelineSteps || [];
+
+    // Restore UI state cleanly
+    if (typeof restored.ui.zoom === 'number' && restored.ui.zoom >= 0.25 && restored.ui.zoom <= 3) {
+      zoom = restored.ui.zoom;
+      const valStr = String(zoom);
+      if (!Array.from(zoomSelect.options).some((o) => o.value === valStr)) {
+        const opt = document.createElement('option');
+        opt.value = valStr;
+        opt.textContent = `${Math.round(zoom * 100)}%`;
+        zoomSelect.appendChild(opt);
+      }
+      zoomSelect.value = valStr;
+    }
+    if (['single', 'continuous', 'facing'].includes(restored.ui.viewMode)) {
+      viewMode = restored.ui.viewMode;
+      document.querySelectorAll('[data-vmode]').forEach((b) =>
+        b.classList.toggle('is-active', b.getAttribute('data-vmode') === viewMode)
+      );
+    }
+    if (restored.ui.deskTheme === 'light' || restored.ui.deskTheme === 'dark') {
+      deskTheme = restored.ui.deskTheme;
+      canvasStageEl.dataset.desk = deskTheme;
+      deskIcoEl.innerHTML = getStudioIcon(deskTheme === 'dark' ? 'deskDark' : 'deskLight', 16);
+      deskToggleBtn.setAttribute('aria-pressed', String(deskTheme === 'dark'));
+    }
+    if (restored.ui.toolDefaults && typeof restored.ui.toolDefaults === 'object') {
+      toolDefaults = { ...toolDefaults, ...restored.ui.toolDefaults };
+    }
+
+    // Restore Split Panes cleanly
+    openPanes = [];
+    activePaneId = null;
+    panesGridEl.innerHTML = '';
+    if (restored.ui.paneLayout === 'split' || restored.ui.paneLayout === 'tabs') {
+      paneLayout = restored.ui.paneLayout;
+    }
+    for (const p of restored.ui.openPanes || []) {
+      const t = TOOLS.find((x) => x.slug === p.slug);
+      if (t) {
+        const paneObj = { id: uid('pane'), slug: t.slug, title: t.title, file: t.file, ready: false };
+        openPanes.push(paneObj);
+        if (!activePaneId) activePaneId = paneObj.id;
+      }
+    }
+
+    // Rebuild pdf.js documents + search indices for every restored tab
+    for (const d of docs) {
+      await refreshPdfJsForDoc(d);
+    }
+
+    selectedAnnId = null;
+    renderPipelineQueue();
+    renderPanes();
+    if (restored.ui.activeLeftRail) setLeftRailTab(restored.ui.activeLeftRail);
+    if (restored.ui.activeRightDock) setRightDockTab(restored.ui.activeRightDock);
+    setStageMode(restored.ui.stageMode === 'panes' && openPanes.length ? 'panes' : 'canvas');
+    await renderEntireWorkspace();
+
+    showToast(
+      `Loaded project "${restored.name}" (${docs.length} tab(s), ${pipelineSteps.length} pipeline step(s))!`,
+      'success'
+    );
+  } catch (err) {
+    showToast(err?.message || 'Could not load .porkfolio project file.', 'error', 5000);
+  }
+}
+
 async function exportActiveDocument() {
   const doc = getActiveDoc();
   if (!doc) return;
@@ -3498,6 +3663,14 @@ $('ps-open-btn').addEventListener('click', () => openPdfInput.click());
 $('ps-empty-open-btn').addEventListener('click', () => openPdfInput.click());
 $('ps-sample-btn').addEventListener('click', loadSamplePack);
 $('ps-empty-sample-btn').addEventListener('click', loadSamplePack);
+$('ps-empty-load-proj-btn').addEventListener('click', () => loadProjectInput.click());
+saveProjectBtn.addEventListener('click', saveStudioProject);
+loadProjectBtn.addEventListener('click', () => loadProjectInput.click());
+loadProjectInput.addEventListener('change', async () => {
+  const file = loadProjectInput.files?.[0];
+  loadProjectInput.value = '';
+  await loadStudioProjectFile(file);
+});
 $('ps-empty-blank-btn').addEventListener('click', async () => {
   const bytes = await createBlankPdfBytes('Untitled PorkFolio Document');
   await openPdfAsTab('untitled-a4.pdf', bytes, { activate: true });
@@ -3679,6 +3852,11 @@ window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     openModal('ps-cmd-modal');
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    saveStudioProject();
     return;
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
