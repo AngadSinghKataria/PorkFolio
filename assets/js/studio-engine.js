@@ -214,7 +214,7 @@ export const PIPELINE_STEPS = {
     rank: 48,
     category: 'stamp',
     label: 'Embed Static QR Code',
-    defaults: { data: 'https://angadsinghkataria.github.io/PorkFolio/', size: '72' },
+    defaults: { data: 'https://frolicking-piggy.github.io/PorkFolio/', size: '72' },
     fields: [
       { key: 'data', label: 'QR URL / Text', type: 'text', placeholder: 'https://...' },
       { key: 'size', label: 'QR size (pt)', type: 'number', min: 40, max: 160 },
@@ -944,7 +944,7 @@ export async function executePipelineStep(step, currentBytes, { vaultFiles = [],
 
     case 'qr-embed-pdf': {
       const qrcode = await ensureQrCode();
-      const data = String(cfg.data || 'https://angadsinghkataria.github.io/PorkFolio/');
+      const data = String(cfg.data || 'https://frolicking-piggy.github.io/PorkFolio/');
       const sizePt = Math.max(40, Math.min(180, Number(cfg.size || 72)));
       const qr = qrcode(0, 'M');
       qr.addData(data);

@@ -135,7 +135,7 @@ async function renderPreviewPage() {
 function getQrPayloadString() {
   const mode = typeSelect.value;
   if (mode === 'url') {
-    return (document.getElementById('qr-url-val').value || '').trim() || 'https://angadsinghkataria.github.io/PorkFolio/';
+    return (document.getElementById('qr-url-val').value || '').trim() || 'https://frolicking-piggy.github.io/PorkFolio/';
   }
   if (mode === 'text') {
     return (document.getElementById('qr-text-val').value || '').trim() || 'PorkFolio Offline QR';

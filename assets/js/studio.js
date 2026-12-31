@@ -1477,7 +1477,7 @@ function bindSvgPageInteractions(svg, wrap, pageNum) {
       fieldType: type === 'form-field' ? activeFormFieldType : undefined,
       options: type === 'form-field' ? 'Approved, Needs Review, Rejected' : undefined,
       linkMode: type === 'link' ? activeLinkMode : undefined,
-      url: type === 'link' ? 'https://angadsinghkataria.github.io/PorkFolio/' : undefined,
+      url: type === 'link' ? 'https://frolicking-piggy.github.io/PorkFolio/' : undefined,
       targetPage: type === 'link' ? 1 : undefined,
       author: toolDefaults.author,
       createdAt: nowTimeLabel(),

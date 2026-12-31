@@ -4,7 +4,7 @@
  * identically on GitHub Pages subpaths, custom domains, or localhost.
  */
 
-export const SITE_BASE_URL = 'https://angadsinghkataria.github.io/PorkFolio/';
+export const SITE_BASE_URL = 'https://frolicking-piggy.github.io/PorkFolio/';
 
 export const CATEGORIES = [
   { id: 'all', label: 'All 42 Stalls', shortLabel: 'All Tools' },
