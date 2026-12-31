@@ -3,7 +3,7 @@
 **42 free, 100% browser-local PDF tools with zero server uploads.**
 Every page runs directly in your browser using locally vendored JavaScript (`pdf-lib`, `PDF.js`, `JSZip`, `qrcode-generator`, `diff`) plus optional on-demand WebAssembly (`Tesseract.js` for OCR, `qpdf-wasm` for AES-256 encryption, decryption, and repair). No backend, no build step, no accounts, and no sneaking peeks at your papers — *your papers stay right inside your own barn*.
 
-- **Live GitHub Pages URL**: `https://angadsinghkataria.github.io/PorkFolio/`
+- **Live GitHub Pages URL**: `https://frolicking-piggy.github.io/PorkFolio/`
 - **Zero-backend static layout**: Strictly relative internal/asset paths (`./assets/...`, `../assets/...`) so the site runs identically on a GitHub Pages subpath, a custom domain, or any local static server.
 
 ---
@@ -102,4 +102,4 @@ Then open `http://localhost:8080/` in your browser.
 
 1. Ensure the repository is **public** (or hosted on GitHub Pro/Team/Enterprise, which supports private GitHub Pages).
 2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Merge your changes into `main`. The included `.github/workflows/pages.yml` workflow will automatically publish the static site (with `.nojekyll`, `robots.txt`, and `sitemap.xml`) to `https://angadsinghkataria.github.io/PorkFolio/`.
+3. Merge your changes into `main`. The included `.github/workflows/pages.yml` workflow will automatically publish the static site (with `.nojekyll`, `robots.txt`, and `sitemap.xml`) to `https://frolicking-piggy.github.io/PorkFolio/`.

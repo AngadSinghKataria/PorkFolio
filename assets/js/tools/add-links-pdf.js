@@ -226,7 +226,7 @@ function buildLinkRecord(x, y, w, h) {
   const kind = linkKindSelect.value;
   let url = linkUrlInput.value.trim();
   if (kind === 'url') {
-    if (!url) url = 'https://angadsinghkataria.github.io/PorkFolio/';
+    if (!url) url = 'https://frolicking-piggy.github.io/PorkFolio/';
     if (!/^(https?:|mailto:|tel:)/i.test(url)) url = `https://${url}`;
   }
   const targetPage = Math.max(1, Math.min(totalPages, parseInt(linkTargetPageInput.value, 10) || 1));
